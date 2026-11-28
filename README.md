@@ -149,8 +149,8 @@ Eight objects from outside the dataset (what the LLM saw, its answer, and the ac
 Tested with Python 3.12 on macOS (Apple M1 Pro, PyTorch MPS backend). CUDA or CPU also work; inference runs on CPU.
 
 ```bash
-git clone https://github.com/NakulSingh156/Trustworthy-3D-A-ordance-Detection-for-Known-and-Unknown-Objects.git
-cd Trustworthy-3D-A-ordance-Detection-for-Known-and-Unknown-Objects
+git clone https://github.com/NakulSingh156/Trustworthy-3D-Affordance-Detection-for-Known-and-Unknown-Objects.git
+cd Trustworthy-3D-Affordance-Detection-for-Known-and-Unknown-Objects
 python -m venv .venv && source .venv/bin/activate      # or: conda create -n affordance python=3.12
 pip install -r requirements.txt
 ```
@@ -343,7 +343,7 @@ cd paper && python gen_repeatability.py && python make_paper_figures.py && tecto
   author = {Singh, Nakul and Petkar, Surabhi and Yandigeri, Rohit and Tabib, Ramesh Ashok and Mudenagudi, Uma},
   year   = {2026},
   note   = {Senior Design Project, Center for Visual Intelligence (CEV), KLE Technological University, Hubballi},
-  howpublished = {\url{https://github.com/NakulSingh156/Trustworthy-3D-A-ordance-Detection-for-Known-and-Unknown-Objects}}
+  howpublished = {\url{https://github.com/NakulSingh156/Trustworthy-3D-Affordance-Detection-for-Known-and-Unknown-Objects}}
 }
 ```
 

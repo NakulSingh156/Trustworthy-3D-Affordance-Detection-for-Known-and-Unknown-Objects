@@ -639,7 +639,7 @@ def appendix(R: TexReport) -> None:
                r"seeds, one trust configuration (hash \texttt{954bbcf91900}) and cached answers of local open-source "
                r"LLMs. Re-scanning the cached answers reproduces the evaluations on 109/109 and 235/235 objects; IT-02 "
                r"reruns a complete object." + rep_txt + r" Code, checkpoints, cached LLM answers and logs are released at "
-               r"\url{https://github.com/NakulSingh156/Trustworthy-3D-A-ordance-Detection-for-Known-and-Unknown-Objects}; run the commands below from the repository root:" + "\n")
+               r"\url{https://github.com/NakulSingh156/Trustworthy-3D-Affordance-Detection-for-Known-and-Unknown-Objects}; run the commands below from the repository root:" + "\n")
     out.append(r"{\footnotesize\setstretch{1.0}\renewcommand{\arraystretch}{1.2}"
                r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}")
     out.append(r"\textbf{Command} & \textbf{What it reproduces} \\ \hline")
