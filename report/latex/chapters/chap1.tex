@@ -1,0 +1,96 @@
+\chapter{INTRODUCTION}
+
+An \emph{affordance} is what an object offers an agent: a mug affords grasping at its handle, containing liquid in its body and pouring from its rim; a knife affords grasping at its handle and cutting with its edge \cite{gibson}. For a robot, recognising an object is not enough. It must know \emph{where} on the object each action can be performed, at the level of individual surface points, before it can plan a grasp, a cut or a pour. 3D AffordanceNet \cite{deng} turned this into a benchmark: for every point of a 3D object, predict how strongly that point supports each of 18 actions.
+
+Deep networks for point clouds now reach useful accuracy on this task, and vision-language models (VLMs) such as CLIP \cite{clip} promise more: action words can be compared with geometry, so a model can in principle reason about actions and objects it was not trained on \cite{openad}. But a robot acts on these predictions. A wrong answer delivered with high confidence --- ``grasp here'' on the blade of a knife --- is far worse than an honest ``I am not sure''. This project therefore asks a question that accuracy alone does not answer: \textbf{can a robot trust a vision-language model that tells it where to grasp, cut and pour?} We measure whether the confidence of such models is honest, where it breaks, how it can be repaired, how scores can be turned into explainable act / don't-act decisions, and --- following the final review --- how the same trusted pipeline can be extended to objects the models have never seen, using feedback from a large language model (LLM).
+
+\section{Sustainable Development Goal (SDG)}
+
+The project contributes to \textbf{SDG 9 --- Industry, Innovation and Infrastructure} \cite{sdg}, target \textbf{9.5} (enhance scientific research and upgrade the technological capabilities of industrial sectors): it develops and evaluates trustworthy perception for robot manipulation, an enabling technology for assistive, domestic and industrial automation, and it runs entirely on a laptop with free, open-source models, which keeps the research reproducible in low-resource settings. It also supports \textbf{SDG 8 --- Decent Work and Economic Growth}, target \textbf{8.8} (safe and secure working environments): a robot that knows when not to act, and never grasps a blade, is a prerequisite for robots that share space with people.
+
+\section{Motivation}
+
+Three observations motivated the work. First, affordance models are trained on very unbalanced data: in 3D AffordanceNet only about 1\% of point--action pairs are positive, so training re-weights the rare positives --- and that re-weighting silently changes what the output scores mean. A model that says 0.8 may be right less than 10\% of the time. Second, robots rarely see a whole object: a single depth camera sees one side (a 2.5-D view), and handles or spouts are often hidden. Benchmarks report accuracy on complete shapes. Third, the open world is full of object types that no training set contains. Large vision-language models can name almost any object and list what it is used for, but they cannot point at the exact 3D region, and their answers are not calibrated either.
+
+A useful system must combine these strengths and guard against their weaknesses: use the LLM's broad knowledge to propose \emph{what} an unknown object affords, use a 3D model to find \emph{where}, and use a calibrated, rule-based trust layer to decide \emph{whether to act} --- and explain why.
+
+\section{Literature Review / Survey}
+
+\textbf{Affordance detection.} Early work detected affordances of tool parts from hand-crafted geometric features \cite{myers}; AffordanceNet \cite{affnet} learned pixel-level affordance masks in images. Where2Act \cite{where2act} predicts actionable points on articulated 3D objects from interaction. 3D AffordanceNet \cite{deng}, built on PartNet shapes \cite{partnet}, provides 22,949 shapes with per-point soft labels for 18 affordances and full-shape, partial-view and rotation settings; its baselines use PointNet++ and DGCNN backbones.
+
+\textbf{Point-cloud learning.} PointNet \cite{pointnet} and PointNet++ \cite{pointnet2} process unordered point sets directly; DGCNN \cite{dgcnn} builds a k-nearest-neighbour graph in feature space at each layer (EdgeConv) and captures local geometry well, which suits part-level tasks. We use DGCNN as the common backbone of all our models.
+
+\textbf{Vision-language models.} CLIP \cite{clip} aligns images and text in one embedding space through contrastive training on image--caption pairs; OpenCLIP \cite{openclip} provides open reproductions. MaskCLIP \cite{maskclip} extracts dense, per-pixel CLIP features without retraining. OpenAD \cite{openad} showed that a point-cloud network can be trained to match CLIP text embeddings of affordance words, so new words can be queried at test time. Language models have also been used to ground robot actions: SayCan \cite{saycan} combines an LLM's task knowledge with learned affordance values, and VoxPoser \cite{voxposer} composes 3D value maps from LLM-generated code. Small open vision-language models such as Gemma 3 \cite{gemma3} and Qwen2.5-VL \cite{qwen25vl} now run locally on a laptop through runtimes such as Ollama \cite{ollama}.
+
+\textbf{Calibration and uncertainty.} Guo \emph{et al.} \cite{guo} showed that modern networks are over-confident and that temperature scaling, a single learned divisor of the logits, fixes most of the error for multi-class classifiers; later work re-examined this for newer architectures \cite{minderer}. Calibration is measured with the expected calibration error (ECE) \cite{naeini}, proper scoring rules such as the Brier score \cite{brier} and log-loss, and fixed with Platt scaling \cite{platt} when labelled data is available. For rare events, King and Zeng \cite{kingzeng} derived the bias that case-weighting introduces into logistic regression, and logit adjustment \cite{menon} uses log class priors in long-tail learning; Saerens \emph{et al.} \cite{saerens} re-estimate priors under label shift with EM. Calib3D \cite{calib3d} studied calibration for 3D scene segmentation. For detecting failures, the maximum softmax probability \cite{hendrycks}, deep ensembles \cite{ensembles} and Bayesian uncertainty \cite{kendall} are standard baselines.
+
+Table 1.1 summarises the works closest to this project and the gap each leaves.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Related work and the gap addressed by this project]{Related work and the gap addressed by this project}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2417\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.3750\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.3833\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Work} & \hspace{0pt}\textbf{What it does} & \hspace{0pt}\textbf{Gap for a robot that must trust the output} \\ \hline
+\hspace{0pt}3D AffordanceNet \cite{deng} & \hspace{0pt}Benchmark, per-point affordance, PointNet++/DGCNN baselines & \hspace{0pt}Reports accuracy only; no confidence quality, no decisions \\ \hline
+\hspace{0pt}OpenAD \cite{openad} & \hspace{0pt}Points matched to CLIP text vectors; open vocabulary & \hspace{0pt}No calibration study; no safety rules; new words untested for trust \\ \hline
+\hspace{0pt}Guo et al. \cite{guo} & \hspace{0pt}Temperature scaling for over-confidence & \hspace{0pt}Assumes a stretch error; fails when the error is an offset (our case) \\ \hline
+\hspace{0pt}Menon et al. \cite{menon}, King \& Zeng \cite{kingzeng} & \hspace{0pt}Log-prior correction for weighted / rare-class training & \hspace{0pt}Not applied to multi-label 3D affordance or to robot decisions \\ \hline
+\hspace{0pt}Calib3D \cite{calib3d} & \hspace{0pt}Calibration of 3D scene segmentation & \hspace{0pt}Scenes, not part affordances; no single-view or unseen-object trust \\ \hline
+\hspace{0pt}SayCan \cite{saycan}, VoxPoser \cite{voxposer} & \hspace{0pt}LLM knowledge + affordance/value maps for robot actions & \hspace{0pt}Large cloud models; no per-point calibrated trust; no refusal rules \\ \hline
+\hspace{0pt}Gemma 3 \cite{gemma3}, Qwen2.5-VL \cite{qwen25vl} & \hspace{0pt}Open vision-language models that run locally & \hspace{0pt}Name objects and actions, but cannot localise regions in 3D \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Problem Statement}
+
+Given a 3D point cloud of an object --- complete or seen from a single camera, of a known or an unknown type --- produce, for each action the object affords, the region of points that supports it, together with a confidence that can be trusted and an explicit, explainable decision on whether a robot should act; and for an object type never seen in training, identify the object and derive its affordances using feedback from a large language model, while keeping the trust scores and safety rules unchanged.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.79\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig1_1_knife.png}
+\caption[Ground-truth affordances of a knife from 3D AffordanceNet]{Ground-truth affordances of a knife from 3D AffordanceNet: grasp on the handle, cut along the edge, stab at the tip. Grasping a point labelled cut is a safety failure, not a small error}
+\end{figure}
+
+\section{Problem Analysis}
+
+The problem decomposes into four questions: (i) are the models' scores honest probabilities; (ii) does that honesty survive the conditions a robot faces (single views, unseen objects); (iii) how should honest scores become decisions; and (iv) how can the system handle an object type it has never seen? Two design principles guided every answer.
+
+\subsection{Design principle 1: Trust is measured, not assumed}
+
+Every claim of confidence is checked against data held out from fitting: calibration is fitted on one half of the test set and reported on the other; trust-score weights are fitted on one half and checked on the other; each new idea is given an experiment that could disprove it, and two of our own ideas were rejected this way (Section 6.7). This principle is suitable because a robot cannot verify the model at run time; only evidence gathered beforehand can tell it how much a score of 0.6 is worth.
+
+\subsection{Design principle 2: Separate proposing, locating and deciding}
+
+The system keeps three roles apart. A large language model \emph{proposes} what an object might afford; a 3D model \emph{locates} where on the object each action is supported and with what probability; a fixed, rule-based decision layer \emph{decides} whether to act. Each part can be replaced or improved without touching the others --- the LLM can be swapped (Gemma, Qwen, Gemini) and new words can be added without retraining --- and the decision layer, its weights and its safety rules stay identical for known and unknown objects, as the review required. This is suitable because each role has a different failure mode: LLMs hallucinate plausible actions, 3D models mislocate, and only explicit rules can guarantee properties such as ``never grasp a blade''.
+
+\subsection{Scope and Constraints}
+
+\noindent \textbf{Scope}
+
+\begin{itemize}[itemsep=2pt,topsep=4pt]
+\item Per-point affordance detection on 3D AffordanceNet, all 18 actions, official split; 1,024 points per object.
+\item Three test conditions: complete objects, real single-camera (2.5-D) views (9,140 clouds) and object types held out of training (Knife, Mug, Bowl, Bottle).
+\item Trust measurement, post-hoc calibration, few-shot adaptation, single-view training and an explainable decision layer.
+\item Unknown-object module: local vision LLM for identification and affordance proposal, open-vocabulary scoring, evaluation on held-out types and a demonstration on ModelNet40 objects of types absent from 3D AffordanceNet.
+\end{itemize}
+
+\noindent \textbf{Constraints}
+
+\begin{itemize}[itemsep=2pt,topsep=4pt]
+\item Compute: one MacBook (Apple M1 Pro, 16 GB); a 25-epoch training run takes 3.6--7.5 hours, so every experiment had to be planned and queued.
+\item Cost: only free tools; the hosted Gemini API's free tier allows 20 requests per model per day, too few for evaluation, so open-source LLMs were run locally.
+\item No physical robot: decisions are evaluated against ground-truth labels, not executed.
+\item Ground truth exists only for the 18 trained actions; new LLM words can be checked only through their mapping to these actions.
+\end{itemize}
+
+\section{Objectives}
+
+\begin{enumerate}[itemsep=2pt,topsep=4pt]
+\item \textbf{Build} vision-language 3D affordance models --- shape-only, language-grounded and vision-language --- trained identically on all 18 actions of the official split.
+\item \textbf{Measure trust} with a full suite (calibration error, per-action calibration, log-loss, Brier score, promise curve and promise gap), not one number.
+\item \textbf{Stress-test} trust on complete objects, real single-camera views and object types never seen in training.
+\item \textbf{Repair} confidence where possible (calibration, single-view training, few-shot adaptation) and show where it cannot be repaired.
+\item \textbf{Decide and explain}: convert scores into regions, a 0--100 trust score, mandatory safety checks, verdicts and written explanations.
+\item \textbf{Extend to unknown objects}: identify an unseen object with LLM feedback, derive its affordances from the same feedback, and retain the trust scores unchanged; validate identification quality, affordance relevance, region quality and trust-layer behaviour.
+\end{enumerate}
+

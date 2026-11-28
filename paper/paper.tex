@@ -1,0 +1,300 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{url}
+\usepackage{pifont}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\textcolor{black!40}{--}}
+\def\UrlBreaks{\do\/\do-\do.}
+\newcommand{\repo}{\url{https://github.com/NakulSingh156/Trustworthy-3D-A-ordance-Detection-for-Known-and-Unknown-Objects}}
+\input{repeatability.tex}
+\renewcommand{\arraystretch}{1.08}
+
+\begin{document}
+
+\title{Know When Not to Act: Calibrated, Explainable\\3D Affordances with LLM Feedback for Unknown Objects}
+
+\author{\IEEEauthorblockN{Nakul Singh, Surabhi Petkar, Rohit Yandigeri, Ramesh Ashok Tabib and Uma Mudenagudi}
+\IEEEauthorblockA{Center for Visual Intelligence (CEV), KLE Technological University, Hubballi, India}}
+
+\IEEEaftertitletext{\vspace{-0.6\baselineskip}\noindent\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\textwidth]{figures/fig1_teaser.pdf}\\[2pt]
+\parbox{\textwidth}{\footnotesize Fig.~1.\quad An object type the 3D models never saw in training. (a) A ModelNet40 cup. (b) A local vision LLM names it and proposes six actions. (c) The language-grounded 3D model finds calibrated support only for \emph{pour} (rim) and \emph{contain} (inner floor). (d) The trust layer, unchanged from known objects, keeps those two with a trust score and a verdict that asks for confirmation, and reports the other four as Insufficient Evidence instead of inventing regions.}\end{minipage}\vspace{0.4\baselineskip}}
+\setcounter{figure}{1}
+\maketitle
+
+
+
+\begin{abstract}
+A robot that handles everyday objects must know which part of an object supports which action, and when that knowledge can be trusted. We study the trustworthiness of point-level 3D affordance detection and extend it to object types never seen in training. On 3D AffordanceNet (22,949 shapes, 23 types, 18 actions), three DGCNN models (shape-only, language-grounded with frozen CLIP text vectors, and vision-language) are all over-confident by an amount set by the class weighting used in training. Temperature scaling makes this worse, whereas subtracting the known logit offset removes 91\% of the calibration error with no data and no fitting. An explainable decision layer turns calibrated scores into candidate regions, a 0--100 trust score, mandatory safety checks and four verdicts, and refuses 98--99.9\% of requests for actions an object does not afford. For unknown objects, a free local vision LLM names the object and proposes actions, and only actions that the 3D model supports with a calibrated region are kept, while the trust configuration stays fixed. On 109 held-out objects, 85\% of the kept actions are correct. On six held-out asymmetric types, where the 3D model alone is right for only 21\% of what it marks, requiring LLM agreement removes 65--72\% of its wrong actions; no region on an unseen object is ever rated Trusted. A failure analysis shows that small parts, not symmetry, cause most misses. All results are reproducible from released code, cached LLM answers and a hashed trust configuration: \repo.
+\end{abstract}
+
+\section{Introduction}
+An \emph{affordance} is what an object offers an agent~\cite{gibson}: a mug affords grasping at its handle, containing in its body and pouring from its rim. Point-level 3D affordance detection predicts, for every point of an object, how strongly it supports each action~\cite{deng}, and recent work grounds such predictions in language and large language models (LLMs)~\cite{openad,laso,affllm3d,seqafford,great}. These methods are evaluated by accuracy. A robot, however, also needs to know \emph{how far to believe} a prediction: ``grasp here'' on the blade of a knife is far worse than an honest ``I am not sure''. Whether a model's confidence can be trusted, and what the system should do when it cannot, are rarely measured for 3D affordances.
+
+Unknown objects make the problem sharper. An LLM knows a great deal about what a never-seen object affords, but not where on its surface; a 3D model knows where, but only for what it was trained on. LLM-driven robot systems therefore increasingly ask for help when uncertain~\cite{knowno,introplan}, but they reason over text plans, not over 3D evidence.
+
+We ask whether a robot can trust a vision-language model that tells it where to grasp, cut and pour, and build the measurements and mechanisms to answer it (Fig.~\ref{fig:overview}). Our contributions are:
+\begin{enumerate}
+\item A \textbf{trust analysis} of three point-level affordance models on all 18 actions: over-confidence is predicted by the training class weights, temperature scaling worsens it, and a closed-form, zero-data \textbf{offset correction} removes 91--94\% of the calibration error. Trust degrades on single views and unseen types, where training on simulated views helps.
+\item An \textbf{explainable decision layer} that proposes connected regions, scores them with a fitted 0--100 trust score, applies mandatory safety checks (a hand-contact action may not overlap a blade) and returns one of four verdicts with a written justification, deferring rather than guessing.
+\item An \textbf{unknown-object module} in which a local vision LLM proposes the object type and actions, and an action is kept only if the 3D model agrees, with the trust configuration and code unchanged (one hash for all runs).
+\item An \textbf{evaluation of where and why it fails}: a sweep of the agreement threshold, a second hold-out set of six asymmetric types, 72 harder ModelNet40 meshes and a decomposition of every missed action. All code, cached LLM answers and logs are released.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_overview.pdf}
+\caption{Overview. Top: the shared 3D path for every object. A DGCNN backbone scores each point against frozen CLIP text vectors of the actions; scores are calibrated in closed form and passed to the decision layer. Bottom: for unknown objects, a local vision LLM proposes the object type and actions from four depth renders; its words are mapped to trained actions or CLIP-encoded directly, and only actions the decision layer supports enter the final map.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Related Work}
+\subsection{3D Affordance Detection}
+3D AffordanceNet~\cite{deng} provides point-level labels for 18 actions on 23 object types from PartNet~\cite{partnet}, with point-cloud backbones such as PointNet++ and DGCNN~\cite{dgcnn}. OpenAD~\cite{openad} matches point features to CLIP text embeddings~\cite{clip} so that new action words can be queried. LASO~\cite{laso} segments the part that answers a language question, and recent methods use multimodal LLMs to reason about instructions and decode masks: 3D-AffordanceLLM~\cite{affllm3d}, SeqAfford~\cite{seqafford} for multi-step tasks, GREAT~\cite{great} with interaction images, and LMAffordance3D~\cite{lmaff3d} with language, images and point clouds. Interaction-centred work such as Where2Act~\cite{where2act} learns actionable points from simulation. All of these report accuracy (mIoU, AUC); none measures whether the predicted probabilities can be trusted or lets the system abstain. Our language-grounded head follows OpenAD in design; our contribution is the trust analysis and decision layer around it.
+
+\subsection{Foundation Models for Manipulation}
+LLMs ground plans in robot affordances~\cite{saycan} and compose 3D value maps~\cite{voxposer}. RoboPoint~\cite{robopoint} predicts image keypoints for actions, RAM~\cite{ram} retrieves and transfers affordances from out-of-domain data, and AffordanceLLM~\cite{affordancellm} grounds affordances in images with a VLM. These systems use the foundation model's output directly. We instead treat the LLM's proposals as hypotheses that 3D evidence must confirm, and keep a fixed, audited trust layer between the LLM and the robot.
+
+\begin{table}[t]
+\centering
+\caption{Positioning. \cmark: addressed in the cited work; --: not addressed.}
+\label{tab:position}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method & 3D & Language & LLM & Calibrated & Abstain \\
+ & points & query & & probabilities & / defer \\
+\midrule
+3D AffordanceNet~\cite{deng} & \cmark & \xmark & \xmark & \xmark & \xmark \\
+OpenAD~\cite{openad} & \cmark & \cmark & \xmark & \xmark & \xmark \\
+LASO~\cite{laso} & \cmark & \cmark & \xmark & \xmark & \xmark \\
+3D-AffordanceLLM~\cite{affllm3d} & \cmark & \cmark & \cmark & \xmark & \xmark \\
+RoboPoint~\cite{robopoint} & \xmark & \cmark & \cmark & \xmark & \xmark \\
+KnowNo~\cite{knowno} & \xmark & \cmark & \cmark & \cmark & \cmark \\
+\textbf{Ours} & \cmark & \cmark & \cmark & \cmark & \cmark \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Calibration and Knowing When to Ask}
+Modern networks are over-confident~\cite{guo}; temperature scaling~\cite{guo} and Platt scaling~\cite{platt} are the standard post-hoc fixes, and calibration of 3D scene understanding has been benchmarked by Calib3D~\cite{calib3d}. Class-weighted training shifts logits by a known amount, a fact used for prior correction~\cite{kingzeng} and logit adjustment~\cite{menon}; we use it to calibrate in closed form. Selective prediction lets a model abstain~\cite{geifman}, and KnowNo~\cite{knowno} and introspective planning~\cite{introplan} let an LLM planner ask for help with conformal guarantees~\cite{conformal}. We bring abstention to the perception level: the robot is told to confirm, or that the evidence is insufficient, per 3D region.
+
+\section{Method}
+\subsection{Affordance Models}
+An object is a cloud of $N=1{,}024$ points, complete or seen from one camera. All models share a DGCNN backbone~\cite{dgcnn} ($k=20$, 512 features per point) and are trained on all 18 actions. The \emph{shape-only} model uses 18 learned detectors. The \emph{language-grounded} model scores point feature $h_i$ against the frozen CLIP~\cite{clip,openclip} text vector $t_a$ of action $a$ (mean of five prompt templates):
+\begin{equation}
+z_{i,a} = s\,\cos\!\big(g(h_i),\,t_a\big) + b,
+\label{eq:lang}
+\end{equation}
+with a learned projection $g$, scale $s$ and one shared bias $b$; it has no action-specific parameters, so any new word can be scored. The \emph{vision-language} model also fuses CLIP image features from four rendered views. Only about 1\% of point--action pairs are positive, so training uses binary cross-entropy with a positive weight $w_a=\min\!\big((1-\pi_a)/\pi_a,\,50\big)$, where $\pi_a$ is the positive rate of action $a$ (25 epochs, AdamW).
+
+\subsection{Offset Calibration}
+Weighting positives by $w_a$ makes the loss minimiser the true log-odds plus $\log w_a$~\cite{kingzeng,menon}: every logit is shifted up by a known amount, so every model is over-confident. Temperature scaling divides the logits by one fitted number and cannot remove a shift. We subtract it:
+\begin{equation}
+p_{i,a} = \sigma\big(z_{i,a} - \log w_a\big).
+\label{eq:offset}
+\end{equation}
+This needs no data and no fitting ($\log w_a\in[2.95, 3.91]$). Trust is measured with ECE~\cite{guo}, log-loss, Brier score and a \emph{promise curve}: for each level $t\in\{0.1,\dots,0.9\}$, the mean probability claimed by points scored $\geq t$ against the share of them that are true. The \emph{promise gap} is the mean absolute difference over levels with at least 200 claims.
+
+\subsection{Decision Layer}
+A request is an object and an action. \emph{Candidate regions} are connected components of $\{i : p_{i,a}\geq\tau\}$ on the 10-nearest-neighbour graph with at least $n_{\min}$ points ($\tau=0.3$, $n_{\min}=20$). Each region gets four factors in $[0,1]$: \emph{support} (mean probability), \emph{coherence} (share of neighbour links inside the region), \emph{corroboration} (share of the region an independently trained reference model also supports) and \emph{condition reliability} ($1-$ promise gap of the model in the current view). The trust score is
+\begin{equation}
+T = 100\textstyle\sum_f \lambda_f\,\phi_f,\quad \lambda=(0.848,\,0,\,0.067,\,0.085),
+\label{eq:trust}
+\end{equation}
+with weights fitted by logistic regression on 7,227 regions of the fit half, labelled correct if $\geq$50\% of their points truly afford the action. Six checks are evaluated. C1 (valid input), C2 (some evidence) and C3 (a hand-contact action may not place more than 5\% of its region on a cut/stab region) are \emph{mandatory}: a failed check cannot be outweighed by a high score. C4--C6 (unreliable view, unseen object type, missing factor) are advisory and cap the verdict. Verdict thresholds were fitted too: \emph{Trusted} requires a score band that was $\geq$80\% correct on the fit half. No band reached that, so the fitted layer never declares Trusted on score alone. Every decision returns the factor values, the checks, alternatives and a configuration hash in plain text.
+
+\subsection{Unknown Objects with LLM Feedback}
+For an object of unknown type, we render four depth views (front, side, top, three-quarter) and ask a local vision LLM, Gemma~3~4B~\cite{gemma3} or Qwen2.5-VL~7B~\cite{qwen25vl} through Ollama~\cite{ollama}, for the object type and at most six physical actions with the part involved, as JSON (temperature 0.2, fixed seed). The \emph{vocab} prompt lists the 18 trained actions; the \emph{free} prompt does not. Words are mapped to trained actions by an alias table; raw words are also CLIP-encoded and scored with (\ref{eq:lang}). The decision layer evaluates every proposed action and also scans all 18 actions. The \textbf{agreement rule} keeps an LLM-proposed action only if the scan supports it with a region that passes the checks: $\mathcal{A}_{\text{final}}=\{m(u): u\in\mathcal{U}_{\text{LLM}},\ \mathcal{R}_{m(u)}\neq\emptyset\}$. Grasp and wrap grasp form one family (the LLM says ``grasp'' for both); this rule was added after the first evaluation and both versions are logged. The trust configuration is not refitted: unknown objects are marked unseen (C5), new words have no reference score (C6), so every verdict on an unknown object is capped at Conditionally Trusted.
+
+\section{Experiments}
+\textbf{Data and protocol.} We use 3D AffordanceNet~\cite{deng}: 16,082 training shapes; the official validation split (2,285 shapes, plus 9,140 real single-camera views) is our test set, split into alternating \emph{fit} and \emph{test} halves; all numbers are on the test half. For unknown objects we train base models with types held out: a first set (Knife, Mug, Bowl, Bottle; 109 test objects) and an \textbf{asymmetric} set (Mug, Scissors, Faucet, Laptop, Display, Microwave; 235 test objects), chosen so that all 18 actions are still learned from the remaining types. An action is truly present if $\geq$0.5\% of the object's points carry it. We also run 72 ModelNet40~\cite{modelnet} test meshes of 18 types, 15 of which do not exist in 3D AffordanceNet. All training and inference ran on one Apple M1 Pro laptop (16\,GB).
+
+\subsection{Calibration}
+On complete objects the three models are equally accurate (mIoU@best 0.185/0.185/0.178, AUC 0.976/0.974/0.972), so the language head costs nothing. All are over-confident: at the 0.5 level the language model claims 79\% but is right 9\% of the time. Table~\ref{tab:ece} and Fig.~\ref{fig:ece} compare calibrators. Temperature scaling makes every model worse because the error is a shift, not a stretch; the offset correction (\ref{eq:offset}) removes 91\% of the error with no data, close to Platt scaling fitted on labels, and the promise gap falls from 0.67 to 0.09--0.17.
+
+\begin{table}[t]
+\centering
+\caption{ECE on complete objects ($\downarrow$). The offset fix uses no data. $^\dagger$As trained $\to$ offset fix.}
+\label{tab:ece}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & As trained & Temp. & Offset (ours) & Platt (fitted) & Promise gap$^\dagger$ \\
+\midrule
+Shape-only & 0.0811 & 0.0875 & \textbf{0.0074} & 0.0004 & 0.67 $\to$ 0.17 \\
+Language & 0.0877 & 0.0972 & \textbf{0.0080} & 0.0009 & 0.67 $\to$ 0.12 \\
+Vision-language & 0.0895 & 0.0991 & \textbf{0.0077} & 0.0007 & 0.67 $\to$ 0.09 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_1_ece.png}
+\caption{Calibration error of the three models: temperature scaling increases it; the zero-data offset correction removes about 91\%.}
+\label{fig:ece}
+\end{figure}
+
+\textbf{Where trust breaks.} On single views the language and vision-language models stay far from honest under every post-hoc calibrator (promise gap 0.32--0.40): their most confident points are often wrong, a ranking error no monotone recalibration can repair. Training with simulated single views (probability 0.5) raises the language model's single-view mIoU from 0.102 to 0.149 and cuts its promise gap from 0.319 to 0.142. On held-out types, the language model updating only its scoring layer reaches mIoU 0.190 from five examples per type, against 0.156 for shape-only, but remains over-confident (0.30--0.49 at the 0.5 level).
+
+\subsection{Decision Layer}
+The trust score ranks regions slightly better than the model's own confidence (AUROC 0.650 vs.\ 0.637 for support alone) and its bands are monotone on both halves. Over both models and views, requests for actions an object does not afford are refused 98--99.9\% of the time; genuine requests are deferred as Insufficient Evidence 37--61\% of the time; proposed regions are correct 37--44\% of the time and are all Conditionally Trusted. The layer thus prefers deferring to overclaiming. Fig.~\ref{fig:chair} shows one complete decision: for ``sit on a chair, the selected seat region scores $T = 100\,(0.848\cdot0.505 + 0\cdot0.839 + 0.067\cdot1.0 + 0.085\cdot0.869) = 56.9$, passes every check and is returned as Conditionally Trusted, to be confirmed before acting; 89\% of its points are truly sittable.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig5_6_chair_example.png}
+\caption{A complete decision of the explainable layer for ``sit on a chair: the selected region (left), the contribution of each factor to the trust score (centre) and the checklist behind the verdict (right). Every decision is returned with this record in plain text.}
+\label{fig:chair}
+\end{figure*}
+
+\subsection{Unknown Objects}
+Table~\ref{tab:unknown} summarises both hold-out sets. On the first set the LLMs name 81\% (Gemma) and 89\% (Qwen) of the objects, and their proposals cover 59\% and 75\% of the true actions, against 31\% for a scan of all 18 actions without an LLM: the LLM knows much more about what an object affords than the 3D model can locate. When the system commits to a map, 85--86\% of the actions it marks are correct. On these near-symmetric types the 3D model alone is already precise, and agreement changes little.
+
+\begin{table*}[t]
+\centering
+\caption{Unknown object types (complete objects, vocab prompt). ``Right'': share of marked actions that are true actions of the object, over objects with a map. Wrong actions: summed over objects, 3D scan alone $\to$ final map.}
+\label{tab:unknown}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Hold-out set (test objects) & LLM & Identified & LLM recall & Objects with a map & 3D alone: right & LLM $\cap$ 3D: right & Wrong actions & Trusted \\
+\midrule
+\multirow{2}{*}{Knife, Mug, Bowl, Bottle (109)} & Gemma 3 4B & 81\% & 59\% & 59 & 85\% & 85\% & 18 $\to$ 15 & 0 \\
+ & Qwen2.5-VL 7B & 89\% & 75\% & 67 & 85\% & 86\% & 18 $\to$ 16 & 0 \\
+\midrule
+\multirow{2}{*}{Six asymmetric types (235)} & Gemma 3 4B & 29\% & 36\% & 64 & 21\% & 38\% & 173 $\to$ \textbf{48} & 0 \\
+ & Qwen2.5-VL 7B & 63\% & 84\% & 72 & 21\% & 36\% & 173 $\to$ \textbf{60} & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\textbf{Asymmetric types.} The asymmetric models reach the same validation AUC (0.976/0.975) as the first hold-out models, yet on their held-out types the 3D scan alone is right for only 21\% of what it marks. It transfers actions from similar silhouettes: \emph{sit on} for 39 of 42 laptops (an open laptop has the profile of a chair), \emph{contain} on monitors, nothing on scissors. Here the LLM's answer matters most: requiring agreement removes 125 of 173 wrong actions with Gemma and 113 with Qwen, raising the share of correct marked actions to 36--38\%. Identification drops for box-like shapes: without colour or texture a microwave, a radio or a closed laptop is a ``box'' (Gemma 29\%, Qwen 63\%). Trust scores of right and wrong regions are almost equal (44.3 vs.\ 43.1); what protects the robot is the verdict, which C5 caps at Conditionally Trusted, and no region on any unseen object was rated Trusted.
+
+\textbf{Objects from outside the dataset.} On 72 ModelNet40 meshes, Gemma names 46\% of the objects (vehicles, guitars and lamps almost always; sinks, bathtubs, radios and stairs almost never). Of 359 proposed actions the system keeps 36 on 27 objects, all Conditionally Trusted: mostly sensible (\emph{sit on} sofas, \emph{support} benches and desks, \emph{pour}/\emph{contain} cups), some not (\emph{move} on a laptop); for airplanes, guitars and people it defers on every action (Fig.~\ref{fig:qual}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_qualitative.pdf}
+\caption{Objects of types absent from 3D AffordanceNet (asymmetric hold-out models, Gemma 3 4B). (a) A sofa, called an armchair, gets \emph{sit on} on its seat. (b) A guitar is named correctly but no proposed action has 3D support, so the system defers. (c) A failure: a laptop called a box receives \emph{move} on the screen edge, a chair-back cue; the verdict still requires confirmation.}
+\label{fig:qual}
+\end{figure*}
+
+\subsection{Agreement Threshold and Failure Analysis}
+The agreement rule has two hand-set parameters, $\tau=0.3$ and $n_{\min}=20$. We repeated the selection for every combination of $\tau\in[0.20,0.40]$ and $n_{\min}\in[5,80]$ on the 109 held-out objects (from cached LLM answers; at the configured setting it reproduces the evaluation on 109/109 objects) and on 210 known objects (Table~\ref{tab:sweep}, Fig.~\ref{fig:sweep}). The minimum part size matters little (recall 26\% at 5 points, 24\% at 20); the support level is the real control, trading precision for recall from 78\%/34\% at 0.20 to 89\%/8\% at 0.40. The configured 0.3/20 reaches 85\% precision on unknown and 92\% on known objects without giving up most detections, and is best for both LLMs.
+
+\begin{table}[t]
+\centering
+\caption{Agreement-threshold sweep: precision (P) when the system commits and recall (R) of true actions. Unknown: Gemma, 109 objects; known: 210 objects, 3D only. $^\ast$configured.}
+\label{tab:sweep}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$\tau$ & $n_{\min}$ & Unk. P & Unk. R & Maps & Known P & Known R \\
+\midrule
+0.20 & 20 & 78\% & 34\% & 68 & 88\% & 61\% \\
+0.30 & 5 & 83\% & 26\% & 63 & 91\% & 41\% \\
+0.30$^\ast$ & 20 & 85\% & 24\% & 59 & 92\% & 35\% \\
+0.30 & 80 & 88\% & 16\% & 50 & 95\% & 20\% \\
+0.40 & 20 & 89\% & 8\% & 31 & 95\% & 16\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_11_threshold_sweep.png}
+\caption{(a) Precision against recall for all 25 settings (circles: unknown objects with Gemma; squares: known objects). (b) Share of true actions found, by the size of the true part.}
+\label{fig:sweep}
+\end{figure}
+
+\textbf{Why actions are missed.} Table~\ref{tab:miss} decomposes every true action. The 20-point rule is almost never the cause (13 of 368). The large causes are an LLM that did not propose the action and, most often, a 3D model that gives no point of the object a probability of 0.3. These misses concentrate on \textbf{small parts}: on known objects, actions whose true part has fewer than 20 points are found 9\% of the time, against 52\% for parts of 100--199 points and 60\% above 200. A cup handle is about 3\% of its points; the model that never saw a mug gives it a grasp probability of at most 0.004, so the system defers rather than guessing. Symmetry, by contrast, barely matters on known types: the Spearman correlation between an object's asymmetry score (best rotational self-overlap) and the share of actions found is 0.18, and 0.00 with region correctness. The hardest types, symmetric or not (knife, clock, keyboard, door, scissors, faucet), share small action-bearing parts. On \emph{unseen} asymmetric types, the dominant failure becomes misleading silhouettes, which the agreement rule largely filters.
+
+\begin{table}[t]
+\centering
+\caption{Outcome of every true action at the configured threshold (G: Gemma, Q: Qwen; asym.: asymmetric hold-out set).}
+\label{tab:miss}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Outcome & G & Q & G asym. & Q asym. \\
+\midrule
+Found (in the final map) & 113 & 130 & 32 & 36 \\
+LLM did not propose it & 109 & 42 & 218 & 62 \\
+3D: no point reaches $p\geq0.3$ & 133 & 186 & 136 & 287 \\
+3D: part smaller than 20 points & 13 & 10 & 8 & 9 \\
+\midrule
+Total true actions & 368 & 368 & 394 & 394 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibility of the LLM Step}
+Every reported number is computed from cached LLM answers, so it reproduces exactly; a sanity re-scan matches the evaluation on 109/109 and 235/235 objects, and an automated test reruns an end-to-end object and requires identical output. To check the LLM itself, we re-asked each model, with the same rendering, prompt and seed, for a sample of held-out objects (\REPN{} with Gemma, \REPNQ{} with Qwen). \REPTEXT
+
+\section{Discussion}
+\textbf{Takeaways.} Honest confidence is cheap on complete objects: one subtraction removes about 91\% of the calibration error, while the field's default makes it worse. Trust breaks where robots operate, on single views and unseen types, because the ranking itself is wrong. For unknown objects, LLMs know \emph{what}, 3D models know \emph{where}, and a fixed rule layer decides \emph{whether}; the agreement is most valuable exactly where the 3D model is least reliable.
+
+\textbf{Limitations.} Accuracy is modest (mIoU $\approx$ 0.19 at 1,024 points) and each model was trained with one seed. The trust score improves only slightly on raw confidence and does not transfer to unseen types; safety on unknown objects comes from the verdict cap, not the score. Identification depends on rendering quality, the grasp-family rule was added after the first evaluation (both results are reported), and there is no physical robot experiment. On unseen asymmetric types about two thirds of the remaining actions are still wrong, so confirmation before acting is necessary.
+
+\textbf{Future work.} Part-aware sampling or segmentation for small parts; giving the LLM candidate regions to choose among, so that its knowledge informs \emph{where}; conformal guarantees~\cite{conformal} on the verdicts; and closing the loop on a real robot, where an action's outcome labels the trust score online.
+
+\section{Conclusion}
+We measured and repaired the trustworthiness of point-level 3D affordance detection, built a decision layer that explains its verdicts and defers instead of guessing, and extended it to unknown objects with feedback from a free local LLM while keeping the trust configuration fixed. Agreement between LLM and 3D evidence removes most wrong actions on hard, unseen shapes, small parts remain the main cause of misses, and no unseen-object region is ever declared Trusted.
+
+\section*{Reproducibility Statement}
+Code, configuration, cached LLM answers, logs and the scripts that generate every table and figure are available at \repo. All results come from fixed seeds, an alternating fit/test split, a trust configuration identified by a hash (\texttt{954bbcf91900} in every run) and locally run open-source LLMs (no API needed). The test suite (32 tests, including an end-to-end rerun) runs with one command. Hardware: one Apple M1 Pro laptop, 16\,GB; a model trains in about 3.6--4\,h.
+
+\section*{Acknowledgment}
+We thank the Center for Visual Intelligence (CEV), KLE Technological University, for review sessions and guidance. The authors used generative AI tools to assist with code development and language editing; all methods, experiments and results were designed, checked and are the responsibility of the authors.
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{99}
+\bibitem{gibson} J.~J. Gibson, \emph{The Ecological Approach to Visual Perception}. Boston, MA, USA: Houghton Mifflin, 1979.
+\bibitem{deng} S.~Deng, X.~Xu, C.~Wu, K.~Chen, and K.~Jia, ``3D AffordanceNet: A benchmark for visual object affordance understanding,'' in \emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2021, pp. 1778--1787.
+\bibitem{openad} T.~Nguyen, M.~N. Vu, A.~Vuong, D.~Nguyen, T.~Vo, N.~Le, and A.~Nguyen, ``Open-vocabulary affordance detection in 3D point clouds,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, 2023, pp. 5692--5698.
+\bibitem{laso} Y.~Li, N.~Zhao, J.~Xiao, C.~Feng, X.~Wang, and T.-S. Chua, ``LASO: Language-guided affordance segmentation on 3D object,'' in \emph{Proc. CVPR}, 2024, pp. 14251--14260.
+\bibitem{affllm3d} H.~Chu \emph{et al.}, ``3D-AffordanceLLM: Harnessing large language models for open-vocabulary affordance detection in 3D worlds,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025.
+\bibitem{seqafford} C.~Yu, H.~Wang \emph{et al.}, ``SeqAfford: Sequential 3D affordance reasoning via multimodal large language model,'' in \emph{Proc. CVPR}, 2025, pp. 1691--1701.
+\bibitem{great} Y.~Shao, W.~Zhai, Y.~Yang, H.~Luo, Y.~Cao, and Z.-J. Zha, ``GREAT: Geometry-intention collaborative inference for open-vocabulary 3D object affordance grounding,'' in \emph{Proc. CVPR}, 2025.
+\bibitem{lmaff3d} H.~Zhu \emph{et al.}, ``Grounding 3D object affordance with language instructions, visual observations and interactions,'' in \emph{Proc. CVPR}, 2025, pp. 17337--17346.
+\bibitem{knowno} A.~Z. Ren \emph{et al.}, ``Robots that ask for help: Uncertainty alignment for large language model planners,'' in \emph{Proc. Conf. Robot Learn. (CoRL)}, PMLR 229, 2023, pp. 661--682.
+\bibitem{introplan} K.~Liang, Z.~Zhang, and J.~F. Fisac, ``Introspective planning: Aligning robots' uncertainty with inherent task ambiguity,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2024.
+\bibitem{partnet} K.~Mo, S.~Zhu, A.~X. Chang, L.~Yi, S.~Tripathi, L.~J. Guibas, and H.~Su, ``PartNet: A large-scale benchmark for fine-grained and hierarchical part-level 3D object understanding,'' in \emph{Proc. CVPR}, 2019, pp. 909--918.
+\bibitem{dgcnn} Y.~Wang, Y.~Sun, Z.~Liu, S.~E. Sarma, M.~M. Bronstein, and J.~M. Solomon, ``Dynamic graph CNN for learning on point clouds,'' \emph{ACM Trans. Graph.}, vol.~38, no.~5, pp. 146:1--146:12, 2019.
+\bibitem{clip} A.~Radford \emph{et al.}, ``Learning transferable visual models from natural language supervision,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, 2021, pp. 8748--8763.
+\bibitem{where2act} K.~Mo, L.~J. Guibas, M.~Mukadam, A.~Gupta, and S.~Tulsiani, ``Where2Act: From pixels to actions for articulated 3D objects,'' in \emph{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2021, pp. 6813--6823.
+\bibitem{saycan} M.~Ahn \emph{et al.}, ``Do as I can, not as I say: Grounding language in robotic affordances,'' in \emph{Proc. CoRL}, 2022.
+\bibitem{voxposer} W.~Huang, C.~Wang, R.~Zhang, Y.~Li, J.~Wu, and L.~Fei-Fei, ``VoxPoser: Composable 3D value maps for robotic manipulation with language models,'' in \emph{Proc. CoRL}, 2023.
+\bibitem{robopoint} W.~Yuan \emph{et al.}, ``RoboPoint: A vision-language model for spatial affordance prediction in robotics,'' in \emph{Proc. CoRL}, PMLR 270, 2024.
+\bibitem{ram} Y.~Kuang, J.~Ye, H.~Geng \emph{et al.}, ``RAM: Retrieval-based affordance transfer for generalizable zero-shot robotic manipulation,'' in \emph{Proc. CoRL}, PMLR 270, 2024, pp. 547--565.
+\bibitem{affordancellm} S.~Qian, W.~Chen, M.~Bai, X.~Zhou, Z.~Tu, and L.~E. Li, ``AffordanceLLM: Grounding affordance from vision language models,'' in \emph{Proc. CVPR Workshops}, 2024, pp. 7587--7597.
+\bibitem{guo} C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger, ``On calibration of modern neural networks,'' in \emph{Proc. ICML}, 2017, pp. 1321--1330.
+\bibitem{platt} J.~Platt, ``Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods,'' in \emph{Advances in Large Margin Classifiers}. Cambridge, MA, USA: MIT Press, 1999, pp. 61--74.
+\bibitem{calib3d} L.~Kong, X.~Xu, J.~Cen, W.~Zhang, L.~Pan, K.~Chen, and Z.~Liu, ``Calib3D: Calibrating model preferences for reliable 3D scene understanding,'' in \emph{Proc. IEEE/CVF Winter Conf. Appl. Comput. Vis. (WACV)}, 2025.
+\bibitem{kingzeng} G.~King and L.~Zeng, ``Logistic regression in rare events data,'' \emph{Political Analysis}, vol.~9, no.~2, pp. 137--163, 2001.
+\bibitem{menon} A.~K. Menon, S.~Jayasumana, A.~S. Rawat, H.~Jain, A.~Veit, and S.~Kumar, ``Long-tail learning via logit adjustment,'' in \emph{Proc. ICLR}, 2021.
+\bibitem{geifman} Y.~Geifman and R.~El-Yaniv, ``Selective classification for deep neural networks,'' in \emph{Adv. NeurIPS}, 2017.
+\bibitem{conformal} A.~N. Angelopoulos and S.~Bates, ``A gentle introduction to conformal prediction and distribution-free uncertainty quantification,'' arXiv:2107.07511, 2021.
+\bibitem{openclip} M.~Cherti \emph{et al.}, ``Reproducible scaling laws for contrastive language-image learning,'' in \emph{Proc. CVPR}, 2023, pp. 2818--2829.
+\bibitem{gemma3} Gemma Team, Google DeepMind, ``Gemma 3 technical report,'' arXiv:2503.19786, 2025.
+\bibitem{qwen25vl} S.~Bai \emph{et al.}, ``Qwen2.5-VL technical report,'' arXiv:2502.13923, 2025.
+\bibitem{ollama} Ollama, ``Ollama: Run large language models locally,'' 2026. [Online]. Available: \url{https://ollama.com}
+\bibitem{modelnet} Z.~Wu, S.~Song, A.~Khosla, F.~Yu, L.~Zhang, X.~Tang, and J.~Xiao, ``3D ShapeNets: A deep representation for volumetric shapes,'' in \emph{Proc. CVPR}, 2015, pp. 1912--1920.
+\end{thebibliography}
+
+\end{document}

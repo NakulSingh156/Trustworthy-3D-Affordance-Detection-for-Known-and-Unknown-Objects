@@ -1,0 +1,71 @@
+\chapter{REQUIREMENT ANALYSIS}
+
+This chapter lists what the system must do, the qualities it must have, and the hardware and software it was built on. The requirements come from the objectives (Section 1.6) and the points raised at each review.
+
+\section{Functional Requirements}
+
+\noindent\hangindent=1.4cm\hangafter=1\makebox[1.4cm][l]{\textbf{FR1}}Load a 3D object as a point cloud (3D AffordanceNet arrays, or OFF/OBJ meshes sampled by surface area) and normalise it to the model's convention (1,024 points, y axis up).\par\smallskip
+\noindent\hangindent=1.4cm\hangafter=1\makebox[1.4cm][l]{\textbf{FR2}}For every point, output a score in [0, 1] for each of the 18 trained actions, with each of the three models.\par\smallskip
+\noindent\hangindent=1.4cm\hangafter=1\makebox[1.4cm][l]{\textbf{FR3}}Convert raw scores into calibrated probabilities (offset correction; temperature and Platt scaling for comparison).\par\smallskip
+\noindent\hangindent=1.4cm\hangafter=1\makebox[1.4cm][l]{\textbf{FR4}}Measure trust: ECE, per-action ECE, log-loss, Brier score, promise curve, promise gap and over-promise@0.5, per model and per condition.\par\smallskip
+\noindent\hangindent=1.4cm\hangafter=1\makebox[1.4cm][l]{\textbf{FR5}}For a request (object, action), find candidate regions, compute the four trust factors and the trust score, apply the mandatory checks C1--C3 and advisory checks C4--C6, and return a verdict, a decision and a written explanation with alternatives.\par\smallskip
+\noindent\hangindent=1.4cm\hangafter=1\makebox[1.4cm][l]{\textbf{FR6}}Adapt a trained model to a new object type from k examples (k = 0--50) by updating only the scoring layer or the whole model.\par\smallskip
+\noindent\hangindent=1.4cm\hangafter=1\makebox[1.4cm][l]{\textbf{FR7}}For an unknown object: render four views, obtain the object type and up to six action words from a vision LLM, map words to trained actions, score raw words in open vocabulary, scan all 18 actions, and output the affordance map (LLM $\cap$ scan) with trust scores and explanations.\par\smallskip
+\noindent\hangindent=1.4cm\hangafter=1\makebox[1.4cm][l]{\textbf{FR8}}Evaluate the unknown-object module on held-out object types: identification accuracy, affordance relevance, region quality, open-vocabulary behaviour and an unchanged trust configuration.\par\smallskip
+\noindent\hangindent=1.4cm\hangafter=1\makebox[1.4cm][l]{\textbf{FR9}}Cache every LLM answer per model and prompt, so that every result can be reproduced without asking again.\par\smallskip
+\section{Use Case Model}
+
+Figure 2.1 shows who uses the system and for what. A robot or operator requests an action on an object and receives a verdict with its explanation; scoring, calibration and the trust checks are always included. When the object type is not in the training data, the unknown-object use case extends the request and includes the local vision LLM, a secondary actor. A Conditionally Trusted verdict is extended by a confirmation step (another view or a human supervisor). The researcher trains the models, runs the calibration and trust suite, fits the trust-score weights and reproduces results from the cached LLM answers.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.74\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig2_1_use_case.png}
+\caption[Use case diagram: actors, use cases and their include/extend relations]{Use case diagram: actors, use cases and their include/extend relations}
+\end{figure}
+
+\section{Non Functional Requirements}
+
+\begin{itemize}[itemsep=2pt,topsep=4pt]
+\item \textbf{NFR1 --- Honesty (calibration):} after correction, calibration error on complete objects should be at least 80\% lower than as trained; the promise gap is reported for every condition.
+\item \textbf{NFR2 --- Safety:} a hand-contact action must never be proposed on a region that overlaps a cutting or stabbing part ($\leq$ 5\% of region points); a failed mandatory check cannot be outweighed by a high score.
+\item \textbf{NFR3 --- Explainability:} every decision carries the factor values, the checks and their outcomes, the configuration hash and alternative regions, in plain text.
+\item \textbf{NFR4 --- Reproducibility:} fixed seeds, alternating fit/test split, configuration hashes, cached LLM answers, and every reported number traceable to a log file.
+\item \textbf{NFR5 --- Privacy and cost:} inference runs offline on the laptop with free open-source models; no object data leaves the machine when the local LLM is used.
+\item \textbf{NFR6 --- Responsiveness:} one unknown object is processed in seconds (LLM about 7--10 s with Gemma 3 4B, 3D scoring and 18-action scan under 2 s on CPU).
+\item \textbf{NFR7 --- Maintainability:} modular code (data, models, trust, decision, LLM) with 32 automated tests (30 unit and 2 integration tests, pytest).
+\end{itemize}
+
+\section{Hardware Requirements}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Hardware used and suggested]{Hardware used and suggested}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.4333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.3333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Component} & \hspace{0pt}\textbf{Used in this project} & \hspace{0pt}\textbf{Minimum suggested} \\ \hline
+\hspace{0pt}Processor / GPU & \hspace{0pt}Apple M1 Pro (10-core CPU, 16-core GPU, Metal/MPS) & \hspace{0pt}Any CUDA or MPS GPU; CPU-only for inference \\ \hline
+\hspace{0pt}Memory & \hspace{0pt}16 GB unified memory & \hspace{0pt}16 GB (8 GB for inference only) \\ \hline
+\hspace{0pt}Storage & \hspace{0pt}\textasciitilde{}6 GB data (raw 2.6 GB + processed 2.5 GB), \textasciitilde{}1 GB checkpoints, 9.4 GB LLM weights & \hspace{0pt}20 GB free \\ \hline
+\hspace{0pt}LLM runtime & \hspace{0pt}Gemma 3 4B (3.4 GB), Qwen2.5-VL 7B (6.0 GB) in Ollama & \hspace{0pt}8 GB memory for the 4B model \\ \hline
+\hspace{0pt}Sensor (deployment) & \hspace{0pt}Not used --- real single-camera views from the dataset & \hspace{0pt}One RGB-D / depth camera \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Software Requirements}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Software stack]{Software stack}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2667\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.4333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Software} & \hspace{0pt}\textbf{Version} & \hspace{0pt}\textbf{Purpose} \\ \hline
+\hspace{0pt}macOS & \hspace{0pt}27.2 & \hspace{0pt}Operating system \\ \hline
+\hspace{0pt}Python (miniforge) & \hspace{0pt}3.12 & \hspace{0pt}All code \\ \hline
+\hspace{0pt}PyTorch \cite{pytorch} & \hspace{0pt}2.7.0 (MPS backend) & \hspace{0pt}Models, training, inference \\ \hline
+\hspace{0pt}open\_clip\_torch & \hspace{0pt}3.3.0 & \hspace{0pt}CLIP ViT-B/32 (LAION-2B weights) for text and image features \\ \hline
+\hspace{0pt}NumPy / SciPy / scikit-learn & \hspace{0pt}2.4.6 / 1.16.2 / 1.7.2 & \hspace{0pt}Arrays, statistics, logistic regression, AUROC \\ \hline
+\hspace{0pt}Matplotlib / Pillow & \hspace{0pt}3.11.1 / 11.3.0 & \hspace{0pt}Figures, renders for the LLM \\ \hline
+\hspace{0pt}Ollama & \hspace{0pt}0.40.16 & \hspace{0pt}Local LLM server (gemma3:4b, qwen2.5vl:7b) \\ \hline
+\hspace{0pt}pytest & \hspace{0pt}7.1.2 & \hspace{0pt}Unit tests of the decision layer \\ \hline
+\hspace{0pt}python-pptx, LibreOffice & \hspace{0pt}1.0.2, 25.x & \hspace{0pt}Review decks and reports \\ \hline
+\end{tabular}
+\end{table}
+

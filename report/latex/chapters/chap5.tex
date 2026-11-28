@@ -1,0 +1,123 @@
+\chapter{TESTING}
+
+Testing checks that every module does what Chapter 2 requires, and that the reported results can be reproduced. Four levels of testing were used: \textbf{unit tests} on small hand-built inputs whose expected values can be worked out on paper, \textbf{integration tests} that run the trained checkpoints and the full unknown-object pipeline, \textbf{system tests}, which are the scripted evaluations on held-out data in Chapter 6, and \textbf{acceptance tests}, which check each functional and non-functional requirement against a measured criterion. Unit and integration tests are automated with \texttt{pytest} (Python \texttt{unittest} test classes) and run with one command, \texttt{python -m pytest tests/ -v}. The run writes a JUnit XML report (\texttt{outputs/logs/pytest\_report.xml}); the status and time columns below are generated from that file, not typed by hand. The run reported here was executed on 2026-11-28 on the Apple M1 Pro laptop of Table 2.1 (Python 3.12, pytest 7.1.2, CPU only).
+
+\section{Test Plan}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Test plan: levels, tools and pass criteria]{Test plan: levels, tools and pass criteria}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1587\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2063\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.3810\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2540\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Level} & \hspace{0pt}\textbf{Tool} & \hspace{0pt}\textbf{What is tested} & \hspace{0pt}\textbf{Pass criterion} \\ \hline
+\hspace{0pt}Unit & \hspace{0pt}pytest & \hspace{0pt}Data handling, calibration, metrics, region proposal, LLM interface, configuration, model shapes, decision layer & \hspace{0pt}Exact hand-computed value or behaviour \\ \hline
+\hspace{0pt}Integration & \hspace{0pt}pytest & \hspace{0pt}Trained checkpoints on real data; the unknown-object pipeline end to end & \hspace{0pt}Accuracy floor; identical output to the saved run \\ \hline
+\hspace{0pt}System & \hspace{0pt}Python scripts (Chapter 6) & \hspace{0pt}Calibration, few-shot, decision layer and unknown objects on held-out data & \hspace{0pt}Numbers logged and traceable \\ \hline
+\hspace{0pt}Regression & \hspace{0pt}Config hash, cached LLM answers, sanity re-scans & \hspace{0pt}Nothing changes between runs & \hspace{0pt}Hash 954bbcf91900; re-scans match 100\% \\ \hline
+\hspace{0pt}Acceptance & \hspace{0pt}Requirement checklist (Table 5.4) & \hspace{0pt}Each FR and NFR of Chapter 2 & \hspace{0pt}Criterion met \\ \hline
+\end{tabular}
+\end{table}
+
+\noindent Unit tests need no trained model or dataset: the decision-layer tests build a synthetic ``knife'' (points along a bar, handle at $x<0$, blade at $x\geq0$) so that every expected verdict, region and score is known in advance. Integration tests are skipped automatically when the checkpoints or processed data are absent, so the suite also runs on a fresh clone.
+
+\section{Unit Test Cases}
+
+{\footnotesize\setstretch{1.05}\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1088\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1284\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3172\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3399\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1057\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\caption{Unit test cases (tests/test\_trust\_decision.py and tests/test\_modules.py)} \\
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{ID} & \hspace{0pt}\textbf{Module} & \hspace{0pt}\textbf{Test case (input)} & \hspace{0pt}\textbf{Expected result} & \hspace{0pt}\textbf{Status} \\ \hline
+\endfirsthead
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{ID} & \hspace{0pt}\textbf{Module} & \hspace{0pt}\textbf{Test case (input)} & \hspace{0pt}\textbf{Expected result} & \hspace{0pt}\textbf{Status} \\ \hline
+\endhead
+\hspace{0pt}UT-01 & \hspace{0pt}decision & \hspace{0pt}Grasp 0.9 on the handle of a synthetic knife, cut 0.9 on the blade & \hspace{0pt}Region = handle, all checks pass, score $\geq$ 60, verdict Trusted & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-02 & \hspace{0pt}decision & \hspace{0pt}Grasp 0.95 predicted on the blade (cut 0.95) & \hspace{0pt}C3 fails; verdict Not Trusted despite a score $\geq$ 60; nothing selected & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-03 & \hspace{0pt}decision & \hspace{0pt}Grasp 0.32, scattered points, reference model sees nothing & \hspace{0pt}Corroboration 0; score below the Trusted level; not Trusted & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-04 & \hspace{0pt}decision & \hspace{0pt}No reference model; object type unknown & \hspace{0pt}Corroboration not measured, contributes 0; C5/\allowbreak{}C6 cap at Conditionally Trusted & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-05 & \hspace{0pt}decision & \hspace{0pt}Only pour is supported; grasp requested & \hspace{0pt}C2 fails; verdict Insufficient Evidence; no candidates & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-06 & \hspace{0pt}decision & \hspace{0pt}A NaN coordinate; the unknown action "fly" & \hspace{0pt}C1 fails with the reason stated; Insufficient Evidence & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-07 & \hspace{0pt}decision & \hspace{0pt}Grasp 0.6 on the handle, 0.95 on a stabbing blade & \hspace{0pt}Handle selected; the blade's rejection names C3 & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-08 & \hspace{0pt}decision & \hspace{0pt}Two safe regions with grasp 0.9 and 0.4 & \hspace{0pt}Higher region selected; the other's reason names support & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-09 & \hspace{0pt}decision & \hspace{0pt}Same object, full 3D vs single view; then cut added on the handle & \hspace{0pt}Score drops by exactly $w\times(0.9-0.6)$; C4 caps; hazard gives Not Trusted & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-10 & \hspace{0pt}decision & \hspace{0pt}The same request evaluated twice & \hspace{0pt}Identical records; configuration hash recorded & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-11 & \hspace{0pt}decision & \hspace{0pt}Grasp 0.7 on the handle & \hspace{0pt}Score = $100\times\sum$ weight $\times$ factor; factors in [0, 1] & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-12 & \hspace{0pt}config & \hspace{0pt}Weights summing to 1.1; a negative weight & \hspace{0pt}ValueError raised in both cases & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-13 & \hspace{0pt}explain & \hspace{0pt}Explanation text of a Trusted decision & \hspace{0pt}Same verdict, region and score as the record; no "guaranteed" & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-14 & \hspace{0pt}data & \hspace{0pt}1,024 random points, shifted and stretched & \hspace{0pt}Centroid 0; furthest point at radius 1 & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-15 & \hspace{0pt}data & \hspace{0pt}Training rotation of a normalised cloud & \hspace{0pt}y (up) coordinates and point norms unchanged & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-16 & \hspace{0pt}data & \hspace{0pt}Simulated camera on 4,096 points of a sphere & \hspace{0pt}Valid unique indices; 10--70\% of the points visible & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-17 & \hspace{0pt}calibration & \hspace{0pt}$z=\log 4$ and $z=0$ with $w=4$ & \hspace{0pt}$p = 0.5$ and $p = 0.2$ exactly & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-18 & \hspace{0pt}calibration & \hspace{0pt}200,000 outcomes; logits shifted by $\log 20$ as in weighted training & \hspace{0pt}ECE $>$ 0.2 before; $<$ 0.01 after the offset correction & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-19 & \hspace{0pt}metrics & \hspace{0pt}Constant 1.0 and constant 0.5 on half-positive labels & \hspace{0pt}ECE = 0.5 and ECE = 0 & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-20 & \hspace{0pt}metrics & \hspace{0pt}4-point prediction/\allowbreak{}label pair; an empty channel & \hspace{0pt}IoU = 1/\allowbreak{}3; empty channel NaN (excluded) & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-21 & \hspace{0pt}metrics & \hspace{0pt}Perfect and reversed rankings & \hspace{0pt}AUC = 1.0 and 0.0 & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-22 & \hspace{0pt}evidence & \hspace{0pt}Supported clusters of 30 and 12 points; minimum 20 & \hspace{0pt}One region of 30 points; fragment of 12 set aside & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-23 & \hspace{0pt}evidence & \hspace{0pt}30 points at p = 0.3, then at p = 0.299 & \hspace{0pt}One region, then none & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-24 & \hspace{0pt}discovery & \hspace{0pt}"pick up", "Pour out", "slice", "sit on", "fly", "" & \hspace{0pt}grasp, pourable, cut, sittable, none, none & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-25 & \hspace{0pt}discovery & \hspace{0pt}Mixed string/\allowbreak{}dict answer with a duplicate & \hspace{0pt}Two distinct actions with rationale and mapping & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-26 & \hspace{0pt}llm & \hspace{0pt}JSON inside a code fence; JSON without affordances; plain text & \hspace{0pt}Parsed; RuntimeError; RuntimeError & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-27 & \hspace{0pt}llm & \hspace{0pt}"foo:bar", "ollama:", "gemma3" & \hspace{0pt}ValueError for each & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-28 & \hspace{0pt}llm & \hspace{0pt}A cached answer and an LLM that fails if called & \hspace{0pt}Cached answer returned; LLM never called & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-29 & \hspace{0pt}config & \hspace{0pt}configs/\allowbreak{}trust\_\allowbreak{}config.json & \hspace{0pt}Valid; weights sum to 1; 0.3 /\allowbreak{} 20; hash 954bbcf91900 & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}UT-30 & \hspace{0pt}models & \hspace{0pt}Random batch of 2 clouds $\times$ 256 points & \hspace{0pt}Logits of shape [2, 256, 18], all finite & \hspace{0pt}Pass \\ \hline
+\end{longtable}}
+
+\section{Integration Test Cases}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Integration test cases}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0951\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1457\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3221\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3067\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1304\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{ID} & \hspace{0pt}\textbf{Scope} & \hspace{0pt}\textbf{Procedure} & \hspace{0pt}\textbf{Expected result} & \hspace{0pt}\textbf{Status} \\ \hline
+\hspace{0pt}IT-01 & \hspace{0pt}Trained checkpoints + processed data & \hspace{0pt}One validation object of each of the 23 types through language\_\allowbreak{}fix and baseline\_\allowbreak{}fix, offset-calibrated & \hspace{0pt}Probabilities in [0, 1]; mean AUC $>$ 0.9 (observed 0.976 and 0.973) & \hspace{0pt}Pass (2 s) \\ \hline
+\hspace{0pt}IT-02 & \hspace{0pt}Full unknown-object pipeline & \hspace{0pt}scripts/\allowbreak{}18\_\allowbreak{}unknown\_\allowbreak{}affordance.py on the ModelNet40 cup\_\allowbreak{}0091 with the saved Gemma answer, in a fresh folder & \hspace{0pt}Same kept actions, points, trust scores, verdicts and deferrals as the report run; hash 954bbcf91900; nothing Trusted & \hspace{0pt}Pass (12 s) \\ \hline
+\end{tabular}
+\end{table}
+
+\noindent IT-02 is the strongest regression check in the suite: it reruns the complete unknown-object module (mesh sampling, open-vocabulary scoring, 18-action scan and the trust layer) and requires the output to match the run reported in Chapter 6 exactly.
+
+\section{System and Acceptance Testing}
+
+System tests are the evaluation scripts of Chapter 6; each writes a log and a JSON file from which the tables of that chapter are generated. Table 5.4 checks every requirement of Chapter 2 against a measured result.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Acceptance tests against the requirements of Chapter 2}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1054\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.0961\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2558\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2171\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.2171\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1085\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{ID} & \hspace{0pt}\textbf{Req.} & \hspace{0pt}\textbf{Procedure} & \hspace{0pt}\textbf{Acceptance criterion} & \hspace{0pt}\textbf{Observed} & \hspace{0pt}\textbf{Status} \\ \hline
+\hspace{0pt}AT-01 & \hspace{0pt}FR1, FR7 & \hspace{0pt}Run the unknown-object module on 72 harder ModelNet40 meshes (18 types) & \hspace{0pt}Every mesh gives a map or an explicit deferral & \hspace{0pt}72/\allowbreak{}72 completed; 27 with a map, rest deferred & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-02 & \hspace{0pt}FR2 & \hspace{0pt}Score the 23 known types with the trained models (IT-01) & \hspace{0pt}Mean AUC $>$ 0.9 & \hspace{0pt}0.976 (language), 0.973 (shape-only) & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-03 & \hspace{0pt}FR3, NFR1 & \hspace{0pt}Calibration error before and after the offset correction (Table 6.2) & \hspace{0pt}$\geq$ 80\% lower & \hspace{0pt}91--94\% lower & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-04 & \hspace{0pt}FR4 & \hspace{0pt}Trust report per model and condition (Section 6.2) & \hspace{0pt}ECE, Brier, log-loss, promise gap reported & \hspace{0pt}All reported for 3 models $\times$ 2 views & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-05 & \hspace{0pt}FR5, NFR2 & \hspace{0pt}Impossible requests (e.g. cut on a chair) and hazard scenarios (UT-02, UT-07) & \hspace{0pt}Refused; a failed mandatory check is never outweighed & \hspace{0pt}Refused 98--99.9\%; UT-02/\allowbreak{}07 pass & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-06 & \hspace{0pt}FR5, NFR3 & \hspace{0pt}Explanation of every decision (UT-13, Appendix A) & \hspace{0pt}Factors, checks, hash and alternatives stated & \hspace{0pt}Present in every record & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-07 & \hspace{0pt}FR6 & \hspace{0pt}Few-shot adaptation to a new type (Section 6.4) & \hspace{0pt}Language model better than shape-only at 5 examples & \hspace{0pt}mIoU 0.190 vs 0.156 & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-08 & \hspace{0pt}FR8 & \hspace{0pt}Held-out evaluation on 109 + 235 unknown objects (Sections 6.6--6.7) & \hspace{0pt}Unknown objects never rated Trusted & \hspace{0pt}Identification 81\% (Gemma); 0 Trusted & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-09 & \hspace{0pt}FR9, NFR4 & \hspace{0pt}Re-scan the evaluations from cached LLM answers; rerun cup\_\allowbreak{}0091 (IT-02) & \hspace{0pt}Identical results & \hspace{0pt}109/\allowbreak{}109 and 235/\allowbreak{}235 match; IT-02 identical & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-10 & \hspace{0pt}NFR5 & \hspace{0pt}Run the evaluations and the demo with the local Ollama server & \hspace{0pt}No object data leaves the laptop & \hspace{0pt}All reported answers from localhost (only the 8-object pilot used Gemini); OFFLINE mode works & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-11 & \hspace{0pt}NFR6 & \hspace{0pt}Time per unknown object with Gemma 3 4B & \hspace{0pt}Seconds, not minutes & \hspace{0pt}LLM median 8.6 s; 3D scoring under 2 s & \hspace{0pt}Pass \\ \hline
+\hspace{0pt}AT-12 & \hspace{0pt}NFR7 & \hspace{0pt}Run the automated suite & \hspace{0pt}All tests pass & \hspace{0pt}32/\allowbreak{}32 passed & \hspace{0pt}Pass \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Test Results}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Summary of the automated test run}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.4333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1083\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1083\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1167\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Suite} & \hspace{0pt}\textbf{Tests} & \hspace{0pt}\textbf{Passed} & \hspace{0pt}\textbf{Failed} & \hspace{0pt}\textbf{Skipped} & \hspace{0pt}\textbf{Time (s)} \\ \hline
+\hspace{0pt}Unit (decision layer) & \hspace{0pt}13 & \hspace{0pt}13 & \hspace{0pt}0 & \hspace{0pt}0 & \hspace{0pt}0.5 \\ \hline
+\hspace{0pt}Unit (data, calibration, metrics, evidence, LLM, config, models) & \hspace{0pt}17 & \hspace{0pt}17 & \hspace{0pt}0 & \hspace{0pt}0 & \hspace{0pt}0.1 \\ \hline
+\hspace{0pt}Integration & \hspace{0pt}2 & \hspace{0pt}2 & \hspace{0pt}0 & \hspace{0pt}0 & \hspace{0pt}14.2 \\ \hline
+\hspace{0pt}\textbf{Total} & \hspace{0pt}\textbf{32} & \hspace{0pt}\textbf{32} & \hspace{0pt}\textbf{0} & \hspace{0pt}\textbf{0} & \hspace{0pt}\textbf{16.5} \\ \hline
+\end{tabular}
+\end{table}
+
+All 32 automated tests passed (Table 5.5; the terminal output is Figure A.4), and all twelve acceptance tests were met. Testing and evaluation also found real defects, which were fixed before the final runs:
+
+\begin{itemize}[itemsep=2pt,topsep=4pt]
+\item \textbf{Training rotation axis:} augmentation rotated shapes about a horizontal axis, so training objects were tipped over while validation objects were upright. It was fixed to rotate about the vertical axis, all models were retrained; UT-15 now guards it.
+\item \textbf{Grasp vs wrap grasp:} the first held-out evaluation showed that an LLM says ``grasp'' for every hand grasp, while the dataset separates handle grasps from wrap grasps. Action families were added; both versions are reported (Section 6.6.2).
+\item \textbf{LLM server errors:} for some images Ollama returned HTTP 500 for a fixed seed. The client now retries with the next seed and records which seed answered, and every answer is cached (UT-28).
+\item \textbf{Cup-handle diagnosis:} the agreement-threshold analysis showed that the handle is missed because its probability is near zero, not because it has too few points; the demonstration notes were corrected.
+\end{itemize}
+

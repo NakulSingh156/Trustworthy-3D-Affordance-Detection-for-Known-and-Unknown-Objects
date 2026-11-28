@@ -1,0 +1,15 @@
+\chapter{CONCLUSION AND FUTURE SCOPE OF THE WORK}
+
+This project asked whether a robot can trust a vision-language model that tells it where to grasp, cut and pour. Three models were trained on all 18 actions of 3D AffordanceNet. All are over-confident by an amount the rare-label weighting predicts; temperature scaling makes this worse, and a zero-data offset correction removes 91--94\% of the calibration error. Trust breaks on single views and unseen types because the ranking itself is wrong; training on simulated single views repairs much of it (promise gap 0.32 $\rightarrow$ 0.14). The language-grounded model learns a new type from five examples. An explainable decision layer with mandatory safety rules refuses impossible requests 98--99.9\% of the time and defers rather than guesses. Following the review, a free, local vision LLM now names unknown objects and proposes actions, the language-grounded model locates them in 3D, and the unchanged trust layer decides. The final-review tests --- the agreement threshold, six asymmetric held-out types and 72 harder meshes --- confirmed the threshold, located the main failures (small parts, misleading silhouettes, box-like shapes) and showed that no region on an unseen object is ever rated Trusted.
+
+\noindent \textbf{Future scope.}
+
+\begin{itemize}[itemsep=2pt,topsep=4pt]
+\item \textbf{Part-aware evidence for small parts:} sample more points on thin parts (handles, blades, knobs) or use part segmentation, since small parts are the main cause of missed actions.
+\item \textbf{Better LLM grounding:} give the LLM coloured part segments or the candidate regions themselves, and let it choose among them, so that its knowledge is used for \emph{where} as well as \emph{what}.
+\item \textbf{Learning unseen actions:} collect a few labelled examples for actions such as ``strum'' or ``switch on'' and use the open-vocabulary head with few-shot updates, measuring trust as in Chapter 6.
+\item \textbf{Trust on unseen objects:} reduce forgetting (15--25\%) with parameter-efficient adapters, and calibrate new types with a few labelled examples.
+\item \textbf{Stronger backbones and more points:} 2,048 points and point-transformer backbones to close the accuracy gap to the benchmark, with the same trust suite.
+\item \textbf{Real robot and real sensors:} run on a depth camera and a robot arm, where an action's outcome provides the label that refines the trust score online.
+\end{itemize}
+

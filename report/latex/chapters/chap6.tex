@@ -1,0 +1,464 @@
+\chapter{RESULTS AND DISCUSSIONS}
+
+All results below are on the held-out half of the official test split unless stated otherwise; every number comes from a log file in \emph{outputs/logs/}. Accuracy is the mean intersection-over-union at the best per-action threshold (mIoU@best), reported because a threshold of 0.5 is meaningless for an over-confident model; ranking quality is the AUC.
+
+\section{Accuracy of the Three Models}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Accuracy of the three models]{Accuracy of the three models (test half)}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.4000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{} & \hspace{0pt}\textbf{Shape-only} & \hspace{0pt}\textbf{Language-grounded} & \hspace{0pt}\textbf{Vision-language} \\ \hline
+\hspace{0pt}mIoU@best, complete objects & \hspace{0pt}0.185 & \hspace{0pt}0.185 & \hspace{0pt}0.178 \\ \hline
+\hspace{0pt}mIoU@best, single view (2.5-D) & \hspace{0pt}0.121 & \hspace{0pt}0.102 & \hspace{0pt}0.093 \\ \hline
+\hspace{0pt}AUC, complete / single view & \hspace{0pt}0.976 / 0.938 & \hspace{0pt}0.974 / 0.927 & \hspace{0pt}0.972 / 0.926 \\ \hline
+\hspace{0pt}Trainable parameters & \hspace{0pt}0.95 M & \hspace{0pt}1.60 M & \hspace{0pt}1.87 M \\ \hline
+\end{tabular}
+\end{table}
+
+On complete objects the language-grounded model ties the shape-only baseline while having no action-specific detectors, so language grounding comes at no cost. A single camera view costs a third to a half of the accuracy, and the language and vision-language models lose more (16\% and 24\% behind shape-only). CLIP's image side does not help with ViT-B/32 on grey depth renders: zero-shot, its per-action AUC is 0.47--0.51, a coin flip. Our absolute accuracy is not directly comparable with the original benchmark, which uses 2,048 points and a different IoU protocol.
+
+\section{Calibration: Over-confidence and the Offset Fix}
+
+Every model, as trained, is over-confident. At the 0.5 level the language model claims 79\% but is right 9\% of the time (over-promise +0.69), and about 10\% of all point--action pairs score above 0.5 against a true positive rate of about 1\%. Table 6.2 and Figure 6.1 compare the calibration methods.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Expected calibration error]{Expected calibration error (ECE) by calibration method}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2667\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1417\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1583\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1417\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1583\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Model} & \hspace{0pt}\textbf{As trained} & \hspace{0pt}\textbf{Temperature} & \hspace{0pt}\textbf{Offset fix (ours)} & \hspace{0pt}\textbf{Platt (fitted)} & \hspace{0pt}\textbf{Reduction by offset fix} \\ \hline
+\hspace{0pt}Shape-only & \hspace{0pt}0.0811 & \hspace{0pt}0.0875 & \hspace{0pt}\textbf{0.0074} & \hspace{0pt}0.0004 & \hspace{0pt}$-$91\% \\ \hline
+\hspace{0pt}Language-grounded & \hspace{0pt}0.0877 & \hspace{0pt}0.0972 & \hspace{0pt}\textbf{0.0080} & \hspace{0pt}0.0009 & \hspace{0pt}$-$91\% \\ \hline
+\hspace{0pt}Vision-language & \hspace{0pt}0.0895 & \hspace{0pt}0.0991 & \hspace{0pt}\textbf{0.0077} & \hspace{0pt}0.0007 & \hspace{0pt}$-$91\% \\ \hline
+\hspace{0pt}Earlier runs (7 models, all settings) & \hspace{0pt}0.088--0.102 & \hspace{0pt}0.096--0.111 & \hspace{0pt}0.0070--0.0086 & \hspace{0pt}0.0005--0.0010 & \hspace{0pt}$-$91\% to $-$94\% \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.77\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_1_ece.png}
+\caption[Calibration error of the three bug-fixed models]{Calibration error of the three bug-fixed models: temperature scaling makes every model worse; the zero-data offset fix removes about 91\% of the error}
+\end{figure}
+
+Figure 6.2 shows the same effect on individual test objects (for each of six types, the first validation object with the action labelled, not a hand-picked one). As trained, the language model paints large parts of every object: points without the action average 0.22--0.80. After the offset fix those points fall to 0.01--0.14, and the labelled part still scores higher in all six (0.10--0.53 on average). The shape-only and vision-language models give the same picture. The last column shows one camera view: the chair seat and the laptop screen are still found, but the bottle's mouth almost disappears, the single-view weakness measured in the next section.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.66\textheight,keepaspectratio]{figures/fig6_known_gallery.png}
+\caption[Visual results on objects of known types]{Visual results on objects of known types: ground truth and the per-point probability of each model for one action per object; the raw language-grounded scores (third column) over-promise, the calibrated ones do not}
+\end{figure}
+
+Temperature scaling, the field's default \cite{guo}, makes every model worse, because the error is a shift, not a stretch. The offset fix needs no data: the predicted shift log w (2.95--3.91) points in the same direction as the shift Platt scaling learns from labels (3.9--6.6, scale $\approx$ 1), and recovers most of the gain. The result holds under stricter tests (Table 6.3): log-loss falls from 0.17 to 0.03 and the promise gap from 0.67 to 0.09--0.17 on complete objects. After the fix, the models rarely exceed 0.5 (0.17--0.22\% of points): honest means cautious, and the robot can choose its own confidence level knowing that the level means what it says.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Stricter honesty tests on complete objects]{Stricter honesty tests on complete objects}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.4000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Complete objects} & \hspace{0pt}\textbf{Shape-only} & \hspace{0pt}\textbf{Language-grounded} & \hspace{0pt}\textbf{Vision-language} \\ \hline
+\hspace{0pt}Log-loss, as trained $\rightarrow$ offset fix & \hspace{0pt}0.166 $\rightarrow$ 0.030 & \hspace{0pt}0.174 $\rightarrow$ 0.030 & \hspace{0pt}0.176 $\rightarrow$ 0.030 \\ \hline
+\hspace{0pt}Promise gap, as trained $\rightarrow$ offset fix & \hspace{0pt}0.667 $\rightarrow$ 0.165 & \hspace{0pt}0.671 $\rightarrow$ 0.122 & \hspace{0pt}0.669 $\rightarrow$ 0.091 \\ \hline
+\hspace{0pt}Points scored $\geq$ 0.5, as trained $\rightarrow$ fix & \hspace{0pt}9.6\% $\rightarrow$ 0.22\% & \hspace{0pt}9.9\% $\rightarrow$ 0.17\% & \hspace{0pt}10.0\% $\rightarrow$ 0.17\% \\ \hline
+\hspace{0pt}Mistake-catching AUROC (own confidence) & \hspace{0pt}0.845 & \hspace{0pt}0.861 & \hspace{0pt}0.854 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_2_promise_curves.png}
+\caption[Promise curves for complete objects and single views]{Promise curves (claimed vs delivered) for complete objects (top) and single views (bottom). The diagonal is perfect honesty}
+\end{figure}
+
+\section{Trust on Single Views and Single-view Training}
+
+Figure 6.3 (bottom row) shows that on single views the vision-language models stay far from honest under every calibrator (promise gap 0.32--0.40), while the shape-only model can still be calibrated (Platt 0.075). Their most confident points are often the wrong ones --- the curves fall at high claims --- which is a ranking error that no monotone post-hoc calibration can repair. The remedy therefore has to act in training. Table 6.4 compares models trained with simulated single views (final epoch) with the original models.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Effect of single-view training]{Effect of single-view training (view augmentation p = 0.5)}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1583\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1750\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1833\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1833\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Model} & \hspace{0pt}\textbf{mIoU complete} & \hspace{0pt}\textbf{mIoU single view} & \hspace{0pt}\textbf{Promise gap single, offset} & \hspace{0pt}\textbf{Promise gap single, Platt} \\ \hline
+\hspace{0pt}Shape-only, original & \hspace{0pt}0.185 & \hspace{0pt}0.121 & \hspace{0pt}0.237 & \hspace{0pt}0.075 \\ \hline
+\hspace{0pt}Shape-only, view-trained & \hspace{0pt}0.181 & \hspace{0pt}0.150 & \hspace{0pt}0.306 & \hspace{0pt}0.078 \\ \hline
+\hspace{0pt}Language, original & \hspace{0pt}0.185 & \hspace{0pt}0.102 & \hspace{0pt}0.319 & \hspace{0pt}0.354 \\ \hline
+\hspace{0pt}\textbf{Language, view-trained} & \hspace{0pt}0.180 & \hspace{0pt}\textbf{0.149} & \hspace{0pt}\textbf{0.142} & \hspace{0pt}\textbf{0.145} \\ \hline
+\end{tabular}
+\end{table}
+
+Single-view training improves single-view accuracy by 24\% for shape-only and 46\% for the language model (0.102 $\rightarrow$ 0.149) at a small cost on complete objects ($-$0.004 to $-$0.005), and it more than halves the language model's single-view promise gap (0.319 $\rightarrow$ 0.142 with the zero-data fix), meeting the target of $\leq$ 0.20 we set at the third review. For the shape-only model, Platt scaling remains the better calibrator. Figure 6.4 shows the corresponding promise curves.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.71\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_3_viewaug_promise.png}
+\caption[Promise curves of the view-trained models]{Promise curves of the view-trained models (final epoch); the language model's single-view curve now follows the diagonal up to claims of about 0.6}
+\end{figure}
+
+\section{Learning New Object Types from Few Examples}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Few-shot adaptation to held-out types (mIoU@best)]{Few-shot adaptation to held-out types, complete objects, mIoU@best (mean of 3 seeds)}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2167\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2167\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{k} & \hspace{0pt}\textbf{Shape head} & \hspace{0pt}\textbf{Shape full} & \hspace{0pt}\textbf{Language head} & \hspace{0pt}\textbf{Language full} \\ \hline
+\hspace{0pt}0 & \hspace{0pt}0.100 & \hspace{0pt}0.100 & \hspace{0pt}0.098 & \hspace{0pt}0.098 \\ \hline
+\hspace{0pt}1 & \hspace{0pt}0.153 & \hspace{0pt}0.152 & \hspace{0pt}0.167 & \hspace{0pt}0.159 \\ \hline
+\hspace{0pt}2 & \hspace{0pt}0.155 & \hspace{0pt}0.163 & \hspace{0pt}0.155 & \hspace{0pt}0.149 \\ \hline
+\hspace{0pt}5 & \hspace{0pt}0.156 & \hspace{0pt}0.169 & \hspace{0pt}\textbf{0.190} & \hspace{0pt}0.157 \\ \hline
+\hspace{0pt}10 & \hspace{0pt}0.148 & \hspace{0pt}0.165 & \hspace{0pt}0.173 & \hspace{0pt}0.163 \\ \hline
+\hspace{0pt}20 & \hspace{0pt}0.164 & \hspace{0pt}0.176 & \hspace{0pt}\textbf{0.194} & \hspace{0pt}0.169 \\ \hline
+\hspace{0pt}50 & \hspace{0pt}0.163 & \hspace{0pt}0.173 & \hspace{0pt}\textbf{0.194} & \hspace{0pt}0.171 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.68\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_4_fewshot.png}
+\caption[Few-shot adaptation of the language-grounded model]{Few-shot adaptation: the language-grounded model with only its scoring layer updated reaches its known-object level from five examples}
+\end{figure}
+
+Never seen (k = 0), both models reach only 0.10 on the held-out types. With five examples per type, the language-grounded model updating only its scoring layer reaches 0.190 --- its level on known objects --- against 0.156 for shape-only (+22\%); one example already gives most of the gain. The language model wins or ties on every held-out type, most clearly on knives (0.197 vs 0.131 at k = 50) and bowls (0.226 vs 0.163). Two problems remain: trust on new objects (after the offset fix the models still over-promise by 0.30--0.49 at the 0.5 level) and forgetting (accuracy on known objects drops from about 0.20 to 0.14--0.17 despite replay).
+
+\section{Decision Layer}
+
+The trust score ranks regions better than the model's own confidence, though modestly: AUROC 0.650 against 0.637 for support alone (corroboration 0.586, coherence 0.488, condition reliability 0.488). Its bands are honest and monotone, and they agree between the fit and test halves (Figure 6.6).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.63\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_5_trust_bands.png}
+\caption[Share of correct regions per trust-score band on the fit and test halves]{Share of correct regions per trust-score band on the fit and test halves}
+\end{figure}
+
+End to end, over both models and both conditions, requests for actions an object does not afford are refused 98--99.9\% of the time; genuine requests are deferred as Insufficient Evidence 37--61\% of the time; and the regions that are proposed (all Conditionally Trusted) are correct 37--44\% of the time. No band reaches 80\% correct, so nothing is ever declared Trusted outright --- the layer asks for confirmation instead of overclaiming. Figure 6.7 shows a complete decision: for ``sit on this chair'' the layer selects the seat with trust 56.9 = 100 $\times$ (0.848 $\times$ 0.505 + 0 $\times$ 0.839 + 0.067 $\times$ 1.0 + 0.085 $\times$ 0.869), passes every check and returns \emph{Conditionally Trusted --- act after confirmation}; 89\% of the selected points are truly sittable. For grasping knives and mugs, the models produce no handle region above 0.3, so the layer defers rather than guess.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_6_chair_example.png}
+\caption[Worked example: ``sit on'' a chair]{Worked example: ``sit on'' a chair --- selected region, factor contributions and the checklist behind the verdict}
+\end{figure}
+
+\section{Unknown-object Affordance Discovery}
+
+\subsection{Choice of LLM}
+
+A pilot on eight held-out objects (two per type) compared hosted Gemini models and local open models. Gemini 3 Flash (preview) answered all eight in about 6 s and identified five; most other Gemini variants were blocked by the free-tier quota (20 requests per model per day). Locally, Gemma 3 4B was the fastest (about 8 s per object) and proposed more of the true actions than Qwen2.5-VL 7B (about 19 s), so it was chosen as the primary model. The pilot also exposed a rendering problem: sparse, edge-on views made the LLMs see a cup as a shotgun and a guitar as a key. Rendering v2 --- dense points and an added three-quarter view --- fixed this (Section 6.6.3).
+
+\subsection{Evaluation on held-out object types}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Identification accuracy of the LLM on the 109 held-out objects]{Identification accuracy of the LLM on the 109 held-out objects}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0917\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0917\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0917\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0917\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1083\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0917\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{LLM, prompt, view} & \hspace{0pt}\textbf{Knife} & \hspace{0pt}\textbf{Mug} & \hspace{0pt}\textbf{Bowl} & \hspace{0pt}\textbf{Bottle} & \hspace{0pt}\textbf{All} & \hspace{0pt}\textbf{Median s} & \hspace{0pt}\textbf{No answer} \\ \hline
+\hspace{0pt}Gemma 3 4B, vocab prompt, full 3D & \hspace{0pt}90\% & \hspace{0pt}74\% & \hspace{0pt}72\% & \hspace{0pt}80\% & \hspace{0pt}81\% & \hspace{0pt}8.6 & \hspace{0pt}0 \\ \hline
+\hspace{0pt}Gemma 3 4B, vocab prompt, single view & \hspace{0pt}94\% & \hspace{0pt}42\% & \hspace{0pt}61\% & \hspace{0pt}88\% & \hspace{0pt}77\% & \hspace{0pt}8.7 & \hspace{0pt}0 \\ \hline
+\hspace{0pt}Gemma 3 4B, free prompt, full 3D & \hspace{0pt}87\% & \hspace{0pt}74\% & \hspace{0pt}72\% & \hspace{0pt}83\% & \hspace{0pt}81\% & \hspace{0pt}9.4 & \hspace{0pt}0 \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, vocab prompt, full 3D & \hspace{0pt}84\% & \hspace{0pt}100\% & \hspace{0pt}89\% & \hspace{0pt}88\% & \hspace{0pt}89\% & \hspace{0pt}18.2 & \hspace{0pt}0 \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, free prompt, full 3D & \hspace{0pt}71\% & \hspace{0pt}89\% & \hspace{0pt}56\% & \hspace{0pt}85\% & \hspace{0pt}77\% & \hspace{0pt}18.7 & \hspace{0pt}0 \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, vocab prompt, single view & \hspace{0pt}90\% & \hspace{0pt}95\% & \hspace{0pt}61\% & \hspace{0pt}88\% & \hspace{0pt}85\% & \hspace{0pt}18.7 & \hspace{0pt}0 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Affordance relevance against ground truth]{Affordance relevance against ground truth (Gemma 3 4B, vocab prompt, complete objects)}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.4500\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1833\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1833\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1833\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Action set} & \hspace{0pt}\textbf{Precision} & \hspace{0pt}\textbf{Recall} & \hspace{0pt}\textbf{Actions / object} \\ \hline
+\hspace{0pt}scan (no LLM) & \hspace{0pt}0.56 & \hspace{0pt}0.31 & \hspace{0pt}1.3 \\ \hline
+\hspace{0pt}oracle (perfect LLM) $\cap$ scan & \hspace{0pt}0.61 & \hspace{0pt}0.31 & \hspace{0pt}1.1 \\ \hline
+\hspace{0pt}LLM proposals & \hspace{0pt}0.35 & \hspace{0pt}0.59 & \hspace{0pt}4.9 \\ \hline
+\hspace{0pt}LLM $\cap$ scan (final map) & \hspace{0pt}0.46 & \hspace{0pt}0.24 & \hspace{0pt}1.0 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Region quality of supported regions]{Region quality of supported regions (Gemma 3 4B, vocab prompt, complete objects)}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2667\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0667\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1167\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2833\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Regions} & \hspace{0pt}\textbf{n} & \hspace{0pt}\textbf{Mean precision} & \hspace{0pt}\textbf{$\geq$ 50\% correct} & \hspace{0pt}\textbf{Mean trust} & \hspace{0pt}\textbf{Verdicts} \\ \hline
+\hspace{0pt}all supported regions (scan) & \hspace{0pt}137 & \hspace{0pt}0.30 & \hspace{0pt}26\% & \hspace{0pt}40.8 & \hspace{0pt}Cond. Trusted 137 \\ \hline
+\hspace{0pt}regions for true actions & \hspace{0pt}119 & \hspace{0pt}0.35 & \hspace{0pt}29\% & \hspace{0pt}40.7 & \hspace{0pt}Cond. Trusted 119 \\ \hline
+\hspace{0pt}regions for false actions & \hspace{0pt}18 & \hspace{0pt}0.01 & \hspace{0pt}0\% & \hspace{0pt}41.1 & \hspace{0pt}Cond. Trusted 18 \\ \hline
+\hspace{0pt}final map (LLM $\cap$ scan) & \hspace{0pt}107 & \hspace{0pt}0.29 & \hspace{0pt}24\% & \hspace{0pt}40.7 & \hspace{0pt}Cond. Trusted 107 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[All configurations]{All configurations: precision (P) and recall (R) of the scan, the LLM's proposals and the final map}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1667\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{LLM, prompt, view} & \hspace{0pt}\textbf{Scan P} & \hspace{0pt}\textbf{LLM P} & \hspace{0pt}\textbf{LLM R} & \hspace{0pt}\textbf{Final P} & \hspace{0pt}\textbf{Final R} & \hspace{0pt}\textbf{Final regions correct} \\ \hline
+\hspace{0pt}Gemma 3 4B, vocab, full 3D & \hspace{0pt}0.56 & \hspace{0pt}0.35 & \hspace{0pt}0.59 & \hspace{0pt}0.46 & \hspace{0pt}0.24 & \hspace{0pt}24\% \\ \hline
+\hspace{0pt}Gemma 3 4B, vocab, single view & \hspace{0pt}0.14 & \hspace{0pt}0.34 & \hspace{0pt}0.62 & \hspace{0pt}0.14 & \hspace{0pt}0.11 & \hspace{0pt}5\% \\ \hline
+\hspace{0pt}Gemma 3 4B, free, full 3D & \hspace{0pt}0.56 & \hspace{0pt}0.46 & \hspace{0pt}0.44 & \hspace{0pt}0.44 & \hspace{0pt}0.18 & \hspace{0pt}18\% \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, vocab, full 3D & \hspace{0pt}0.56 & \hspace{0pt}0.44 & \hspace{0pt}0.75 & \hspace{0pt}0.53 & \hspace{0pt}0.28 & \hspace{0pt}23\% \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, free, full 3D & \hspace{0pt}0.56 & \hspace{0pt}0.57 & \hspace{0pt}0.36 & \hspace{0pt}0.33 & \hspace{0pt}0.14 & \hspace{0pt}13\% \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, vocab, single view & \hspace{0pt}0.14 & \hspace{0pt}0.39 & \hspace{0pt}0.76 & \hspace{0pt}0.14 & \hspace{0pt}0.12 & \hspace{0pt}7\% \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Open-vocabulary scoring of the LLM's raw words]{Open-vocabulary scoring of the LLM's raw words}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.2833\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0917\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1083\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1250\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1333\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1417\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1167\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{LLM, prompt, view} & \hspace{0pt}\textbf{Words} & \hspace{0pt}\textbf{Mapped} & \hspace{0pt}\textbf{Not mapped} & \hspace{0pt}\textbf{Supported, mapped} & \hspace{0pt}\textbf{Supported, not mapped} & \hspace{0pt}\textbf{IoU vs mapped} \\ \hline
+\hspace{0pt}Gemma 3 4B, vocab, full 3D & \hspace{0pt}538 & \hspace{0pt}535 & \hspace{0pt}3 & \hspace{0pt}13\% & \hspace{0pt}0\% & \hspace{0pt}1.00 \\ \hline
+\hspace{0pt}Gemma 3 4B, vocab, single view & \hspace{0pt}543 & \hspace{0pt}541 & \hspace{0pt}2 & \hspace{0pt}3\% & \hspace{0pt}50\% & \hspace{0pt}0.97 \\ \hline
+\hspace{0pt}Gemma 3 4B, free, full 3D & \hspace{0pt}623 & \hspace{0pt}322 & \hspace{0pt}301 & \hspace{0pt}13\% & \hspace{0pt}0\% & \hspace{0pt}1.00 \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, vocab, full 3D & \hspace{0pt}640 & \hspace{0pt}629 & \hspace{0pt}11 & \hspace{0pt}14\% & \hspace{0pt}0\% & \hspace{0pt}1.00 \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, free, full 3D & \hspace{0pt}637 & \hspace{0pt}244 & \hspace{0pt}393 & \hspace{0pt}3\% & \hspace{0pt}0\% & \hspace{0pt}1.00 \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, vocab, single view & \hspace{0pt}649 & \hspace{0pt}645 & \hspace{0pt}4 & \hspace{0pt}3\% & \hspace{0pt}0\% & \hspace{0pt}0.90 \\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{Identification.} On complete objects the LLMs named 81\% (Gemma 3 4B) and 89\% (Qwen2.5-VL 7B) of the 109 held-out objects correctly with the vocabulary prompt, and 81\% and 77\% with the free prompt; on single views the rates were 77\% and 85\%. Most errors are near misses rather than nonsense: 9 of the 31 knives were called a sword or a dagger, bowls a ball, mugs a jar or a pot. Naming the object is therefore the part of the brief the LLM does well.
+
+\textbf{What the LLM's answer adds.} The LLM's proposals cover 59\% (Gemma) and 75\% (Qwen) of the true actions of each object, against 31\% for a scan of all 18 actions by the 3D model alone: the LLM knows much more about what an object affords than the 3D model can locate. Its proposals are broad, however --- about 5 actions per object with precision 0.35 --- so the final map keeps only proposed actions that the 3D model supports. Its precision in Table 6.7 is lower than the scan's because an empty map counts as 0. Counted over the objects where the system does commit (59 of 109 for Gemma, 67 for Qwen), 85\% and 86\% of the actions it marks are true actions of the object --- the same level as the scan alone (85\% on 72 objects).
+
+\textbf{Where the LLM acts as a filter.} On complete objects the LLM rarely removes a wrong region: Gemma's final map keeps 92 of 119 regions for true actions and 15 of 18 for false ones, because the scan already makes few mistakes there. On single views the scan is far noisier (26 of 54 supported regions belong to actions the object does not afford), and here the LLM's answer does filter: it removes 12 of the 26 wrong regions while keeping 23 of 28 right ones, raising the precision of committed maps from 47\% to 57\% (Gemma; 52\% with Qwen).
+
+\textbf{Trust on unknown objects.} Regions for true actions overlap the ground truth far better than regions for false actions (mean point precision 0.35 against 0.01), yet their trust scores are almost identical (40.7 against 41.1): the score was fitted on known object types and does not transfer to new ones --- the situation the unseen-object check C5 was designed for. Every supported region on an unknown object was rated Conditionally Trusted (no region was rated Trusted in six runs), so the robot is always told to confirm before acting.
+
+\textbf{Open vocabulary.} With the vocabulary prompt almost every LLM word maps onto one of the 18 trained actions, and scoring the raw word through CLIP gives the same region as the mapped action. With the free prompt the LLMs use their own words, and 301 of 623 (Gemma) and 393 of 637 (Qwen) fall outside the trained actions; on complete objects none of these produced a supported region: with only 18 training actions the text space does not yet reach beyond them, so listing the vocabulary in the prompt is the better choice.
+
+\textbf{Choice of model.} Qwen2.5-VL 7B identifies more objects (89\% against 81\%) and proposes more of the true actions; Gemma 3 4B answers faster (median 9 s per object against 18 s); both run locally at no cost. Gemma is used for the demonstration, Qwen when accuracy matters. The trust configuration hash is 954bbcf91900 in every run, so the trust scores are retained as is.
+
+\textbf{Grasp family (added after the first evaluation).} The first run of this evaluation mapped the LLM's ``grasp'' only to the dataset's \emph{grasp} label. Inspecting the outputs showed that the 3D model often found \emph{wrap grasp} on bottles and bowls while the LLM had said ``grasp'' --- the same action in everyday language. We therefore let the 3D model choose the supported member of the grasp family and re-ran all six configurations from the cached LLM answers. Because this change was made after seeing test results, Table 6.11 reports both versions; the earlier results are kept in \emph{outputs/logs/v1\_grasp\_only/}. The trust configuration is the same in both. On complete objects the rule increases how often the system commits and how many true actions it finds, at the same precision; on single views, where the scan is noisier, the extra commitments come at a cost in precision.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Effect of the grasp family]{Effect of the grasp family: first run (grasp $\rightarrow$ grasp only) $\rightarrow$ final run (grasp or wrap grasp)}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.3934\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1967\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1967\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2131\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{LLM, prompt, view} & \hspace{0pt}\textbf{Objects with a map} & \hspace{0pt}\textbf{Final-map recall} & \hspace{0pt}\textbf{Right when it commits} \\ \hline
+\hspace{0pt}Gemma 3 4B, vocab, full 3D & \hspace{0pt}54 $\rightarrow$ 59 & \hspace{0pt}0.16 $\rightarrow$ 0.24 & \hspace{0pt}85\% $\rightarrow$ 85\% \\ \hline
+\hspace{0pt}Gemma 3 4B, vocab, single view & \hspace{0pt}16 $\rightarrow$ 23 & \hspace{0pt}0.07 $\rightarrow$ 0.11 & \hspace{0pt}62\% $\rightarrow$ 57\% \\ \hline
+\hspace{0pt}Gemma 3 4B, free, full 3D & \hspace{0pt}44 $\rightarrow$ 54 & \hspace{0pt}0.10 $\rightarrow$ 0.18 & \hspace{0pt}86\% $\rightarrow$ 88\% \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, vocab, full 3D & \hspace{0pt}60 $\rightarrow$ 67 & \hspace{0pt}0.21 $\rightarrow$ 0.28 & \hspace{0pt}87\% $\rightarrow$ 86\% \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, free, full 3D & \hspace{0pt}20 $\rightarrow$ 39 & \hspace{0pt}0.06 $\rightarrow$ 0.14 & \hspace{0pt}90\% $\rightarrow$ 91\% \\ \hline
+\hspace{0pt}Qwen2.5-VL 7B, vocab, single view & \hspace{0pt}19 $\rightarrow$ 27 & \hspace{0pt}0.08 $\rightarrow$ 0.12 & \hspace{0pt}63\% $\rightarrow$ 52\% \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Demonstration on objects from outside the dataset}
+
+To test the module on objects from outside our dataset, thirteen meshes were taken from the ModelNet40 test split \cite{modelnet} and run end to end with Gemma 3 4B and the \emph{language\_base} / \emph{baseline\_base} models --- the checkpoints trained without Knife, Mug, Bowl and Bottle --- so the cups, bottles and bowl are unseen both as instances and as object types. The guitars, lamp, toilet, bench, stool, vase and laptop are types that 3D AffordanceNet does not contain at all. Table 6.12 summarises what the LLM proposed and what the system accepted; Figures 6.8 and 5.9 show the input and the map for one cup, and Figure 6.10 shows eight objects side by side.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Objects from ModelNet40]{Objects from ModelNet40 (models trained without knife, mug, bowl and bottle): LLM proposals versus 3D-supported affordances; every supported region is Conditionally Trusted}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1667\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1167\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.3250\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2000\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1917\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{ModelNet40 object} & \hspace{0pt}\textbf{LLM says} & \hspace{0pt}\textbf{LLM proposes} & \hspace{0pt}\textbf{Final map (trust)} & \hspace{0pt}\textbf{Scan without LLM} \\ \hline
+\hspace{0pt}cup\_0091 & \hspace{0pt}mug & \hspace{0pt}grasp, lift, pour, contain, lay on, support & \hspace{0pt}pour (40), contain (47) & \hspace{0pt}contain, pourable \\ \hline
+\hspace{0pt}cup\_0099 & \hspace{0pt}mug & \hspace{0pt}grasp, lift, pour, contain, lay on, support & \hspace{0pt}pour (42), contain (40) & \hspace{0pt}contain, pourable \\ \hline
+\hspace{0pt}bottle\_0340 & \hspace{0pt}bottle & \hspace{0pt}grasp, lift, open, pour, contain, lay on & \hspace{0pt}wrap grasp (35), pour (38) & \hspace{0pt}wrap\_grasp, pourable \\ \hline
+\hspace{0pt}bottle\_0360 & \hspace{0pt}bottle & \hspace{0pt}grasp, lift, pour, contain, lay on, display & \hspace{0pt}pour (36) & \hspace{0pt}pourable \\ \hline
+\hspace{0pt}bowl\_0074 & \hspace{0pt}vase & \hspace{0pt}grasp, lift, contain, pour, support & \hspace{0pt}wrap grasp (37), contain (45), pour (46) & \hspace{0pt}contain, wrap\_grasp, pourable \\ \hline
+\hspace{0pt}vase\_0480 & \hspace{0pt}cylinder & \hspace{0pt}grasp, lift, pour, support, lay on, contain & \hspace{0pt}pour (38), contain (50) & \hspace{0pt}contain, pourable \\ \hline
+\hspace{0pt}stool\_0099 & \hspace{0pt}chair & \hspace{0pt}lift, sit on, support, grasp, lay on, push & \hspace{0pt}sit on (44), support (39) & \hspace{0pt}sittable, support, move \\ \hline
+\hspace{0pt}toilet\_0420 & \hspace{0pt}toilet & \hspace{0pt}grasp, lift, sit on, pour, support, lay on & \hspace{0pt}support (46) & \hspace{0pt}support \\ \hline
+\hspace{0pt}guitar\_0176 & \hspace{0pt}guitar & \hspace{0pt}grasp, lift, press, support, lay on, contain & \hspace{0pt}none --- defer & \hspace{0pt}none \\ \hline
+\hspace{0pt}guitar\_0224 & \hspace{0pt}guitar & \hspace{0pt}grasp, lift, press, support, lay on, contain & \hspace{0pt}none --- defer & \hspace{0pt}none \\ \hline
+\hspace{0pt}lamp\_0139 & \hspace{0pt}lamp & \hspace{0pt}lay on & \hspace{0pt}none --- defer & \hspace{0pt}wrap\_grasp \\ \hline
+\hspace{0pt}bench\_0175 & \hspace{0pt}box & \hspace{0pt}lift & \hspace{0pt}none --- defer & \hspace{0pt}support \\ \hline
+\hspace{0pt}laptop\_0168 & \hspace{0pt}box & \hspace{0pt}lift, grasp, lay on, push, contain, support & \hspace{0pt}none --- defer & \hspace{0pt}displaY, press \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.36\linewidth,height=0.42\textheight,keepaspectratio]{figures/demo_cup_0091_views.png}
+\caption[Rendering sent to the LLM for an unseen cup]{Rendering sent to the LLM for an unseen cup (front, side, top, 3/4 view; darker = closer); Gemma 3 4B answers ``mug''}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/demo_cup_0091_map.png}
+\caption[Affordance map of the unseen cup]{Affordance map of the unseen cup: pour at the rim and contain on the inner floor (the raw LLM word gives the same region, IoU 1.00); the LLM's other proposals have no 3D support and are reported as Insufficient Evidence}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig6_unknown_gallery.png}
+\caption[Eight objects from outside the dataset]{Eight objects from outside the dataset: the rendering the LLM saw, its answer, and the actions kept by the agreement rule (one colour per action, with trust score); the guitar and the laptop (called a box) get no 3D support and every proposal is deferred}
+\end{figure}
+
+The containers --- two cups, two bottles, a bowl and a vase --- behave consistently: pour is found at the rim or mouth and contain on the inner floor, by models that never saw these types, even when the LLM misnames them (the bowl is called a vase). The stool gets sit on and support on its seat. For the guitars and the lamp the names are correct but no proposed action reaches the threshold, so the system defers. The bench and the laptop are both called a box; for the laptop the scan alone finds display and press, but the LLM never proposed them. Lift and lay on, often proposed, are not labelled on these types in 3D AffordanceNet, so not drawing them is correct.
+
+\section{Agreement Threshold, Asymmetric Objects and Failure Analysis}
+
+The final review asked how much 3D evidence is needed before an LLM action is accepted, whether the results hold for asymmetric objects, and where and why the system fails. Three further experiments answer this: a sweep of the agreement threshold, a hold-out set of six asymmetric types with new models, and 72 harder ModelNet40 meshes. The trust configuration was not changed.
+
+\subsection{The agreement threshold}
+
+An action proposed by the LLM enters the final map only if the 3D model supports it: the trust layer must find a connected part of at least \textbf{20 points} (joined on the 10-nearest-neighbour graph) whose calibrated probability for that action is at least \textbf{0.3}, and for hand-contact actions the part must also pass the blade check C3. Both numbers were set by hand before the unknown-object module existed. The selection was therefore repeated for every support level (0.20--0.40) and minimum part size (5--80 points) on the 109 held-out objects (cached LLM answers) and on 210 known objects; at the configured setting it reproduces the evaluation exactly (109 of 109).
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Agreement-threshold sweep]{Agreement-threshold sweep: precision when the system commits (P) and share of true actions found (R); unknown objects with each LLM, known objects with the 3D model alone; $\blacktriangleleft$ = configured setting}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1261\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1261\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1092\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1092\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0924\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1092\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1092\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1092\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1092\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Support $\geq$} & \hspace{0pt}\textbf{Min. points} & \hspace{0pt}\textbf{Gemma P} & \hspace{0pt}\textbf{Gemma R} & \hspace{0pt}\textbf{Maps} & \hspace{0pt}\textbf{Qwen P} & \hspace{0pt}\textbf{Qwen R} & \hspace{0pt}\textbf{Known P} & \hspace{0pt}\textbf{Known R} \\ \hline
+\hspace{0pt}0.20 & \hspace{0pt}20 & \hspace{0pt}78\% & \hspace{0pt}34\% & \hspace{0pt}68 & \hspace{0pt}77\% & \hspace{0pt}36\% & \hspace{0pt}88\% & \hspace{0pt}61\% \\ \hline
+\hspace{0pt}0.25 & \hspace{0pt}20 & \hspace{0pt}80\% & \hspace{0pt}29\% & \hspace{0pt}66 & \hspace{0pt}82\% & \hspace{0pt}33\% & \hspace{0pt}89\% & \hspace{0pt}49\% \\ \hline
+\hspace{0pt}0.30 & \hspace{0pt}5 & \hspace{0pt}83\% & \hspace{0pt}26\% & \hspace{0pt}63 & \hspace{0pt}85\% & \hspace{0pt}30\% & \hspace{0pt}91\% & \hspace{0pt}41\% \\ \hline
+\hspace{0pt}0.30 & \hspace{0pt}10 & \hspace{0pt}83\% & \hspace{0pt}25\% & \hspace{0pt}62 & \hspace{0pt}85\% & \hspace{0pt}29\% & \hspace{0pt}92\% & \hspace{0pt}39\% \\ \hline
+\hspace{0pt}0.30 $\blacktriangleleft$ & \hspace{0pt}20 & \hspace{0pt}85\% & \hspace{0pt}24\% & \hspace{0pt}59 & \hspace{0pt}86\% & \hspace{0pt}28\% & \hspace{0pt}92\% & \hspace{0pt}35\% \\ \hline
+\hspace{0pt}0.30 & \hspace{0pt}40 & \hspace{0pt}84\% & \hspace{0pt}21\% & \hspace{0pt}55 & \hspace{0pt}86\% & \hspace{0pt}25\% & \hspace{0pt}92\% & \hspace{0pt}30\% \\ \hline
+\hspace{0pt}0.30 & \hspace{0pt}80 & \hspace{0pt}88\% & \hspace{0pt}16\% & \hspace{0pt}50 & \hspace{0pt}88\% & \hspace{0pt}19\% & \hspace{0pt}95\% & \hspace{0pt}20\% \\ \hline
+\hspace{0pt}0.35 & \hspace{0pt}20 & \hspace{0pt}85\% & \hspace{0pt}15\% & \hspace{0pt}50 & \hspace{0pt}86\% & \hspace{0pt}17\% & \hspace{0pt}95\% & \hspace{0pt}23\% \\ \hline
+\hspace{0pt}0.40 & \hspace{0pt}20 & \hspace{0pt}89\% & \hspace{0pt}8\% & \hspace{0pt}31 & \hspace{0pt}89\% & \hspace{0pt}8\% & \hspace{0pt}95\% & \hspace{0pt}16\% \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_11_threshold_sweep.png}
+\caption[Agreement threshold: precision against recall, and recall by part size]{(a) Precision against recall for all 25 settings (circles: unknown objects with Gemma 3 4B; squares: known objects; marker size = minimum points). (b) Share of true actions the 3D model finds, by the size of the true part}
+\end{figure}
+
+Two findings follow (Figure 6.11). First, \textbf{the minimum part size matters little}: lowering it from 20 to 5 points raises recall only from 24\% to 26\%, and raising it to 80 costs recall (16\%) for a small gain in precision. Its job is to discard scattered points, and 20 does that. Second, \textbf{the support level is the real control}: at 0.20 the system finds 34\% of the true actions but only 78\% of what it marks is right; at 0.40 it is right 89\% of the time but finds only 8\% and draws a map for 31 objects instead of 59. The configured 0.3 / 20 is the point where precision reaches 85\% on unknown objects and 92\% on known ones without giving up most detections; the same setting is best for both LLMs and for known objects, so it was kept.
+
+\subsection{Where and why the system fails}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Why true actions are missed, at the configured threshold]{Why true actions are missed, at the configured threshold (first hold-out set; asym. = asymmetric set, Section 6.7.4)}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.4062\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1484\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1484\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1484\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1484\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Outcome of each true action} & \hspace{0pt}\textbf{Gemma} & \hspace{0pt}\textbf{Qwen} & \hspace{0pt}\textbf{Gemma, asym.} & \hspace{0pt}\textbf{Qwen, asym.} \\ \hline
+\hspace{0pt}Found (in the final map) & \hspace{0pt}113 & \hspace{0pt}130 & \hspace{0pt}32 & \hspace{0pt}36 \\ \hline
+\hspace{0pt}LLM did not propose it & \hspace{0pt}109 & \hspace{0pt}42 & \hspace{0pt}218 & \hspace{0pt}62 \\ \hline
+\hspace{0pt}3D model: no point reaches 0.3 & \hspace{0pt}133 & \hspace{0pt}186 & \hspace{0pt}136 & \hspace{0pt}287 \\ \hline
+\hspace{0pt}3D model: part smaller than 20 points & \hspace{0pt}13 & \hspace{0pt}10 & \hspace{0pt}8 & \hspace{0pt}9 \\ \hline
+\hspace{0pt}\textbf{Total true actions} & \hspace{0pt}\textbf{368} & \hspace{0pt}\textbf{368} & \hspace{0pt}\textbf{394} & \hspace{0pt}\textbf{394} \\ \hline
+\end{tabular}
+\end{table}
+
+The 20-point rule is almost never the reason for a miss (13 of 368 true actions with Gemma). The two large causes are that the LLM did not propose the action (109) and, most often, that the 3D model gives no point of the object a probability of 0.3 for it (133). These misses concentrate on \textbf{small parts}: on known objects the 3D model finds 9\% of the actions whose true part has fewer than 20 points, against 52\% for parts of 100--199 points and 60\% above 200 (Figure 6.11b). The cup handle in the demonstration is a typical case. The handle is about 3\% of the cup's points; the model that never saw a mug gives it a grasp probability of at most 0.004, and wrap grasp peaks at 0.275, so no point reaches 0.3 and the 20-point rule never comes into play. Lowering the threshold would not recover it without also accepting many wrong regions.
+
+\subsection{Does symmetry matter?}
+
+To make ``asymmetric'' measurable, every object was given an \textbf{asymmetry score}: the shape is rotated by 90$^\circ$, 180$^\circ$ and 270$^\circ$ about each of its principal axes, the mean nearest-neighbour distance between the original and each rotated copy is taken, the most symmetric axis is kept, and the result is divided by the object's size. A solid of revolution such as a bottle scores near 0; a handle, a hinge or a spout raises it.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Known object types]{Known object types (language model trained on all types, ten test objects per type), sorted by asymmetry: share of true actions found and of regions that are $\geq$ 50\% correct}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1842\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0965\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0965\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1228\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1842\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0965\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0965\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1228\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Type} & \hspace{0pt}\textbf{Asym.} & \hspace{0pt}\textbf{Found} & \hspace{0pt}\textbf{Regions OK} & \hspace{0pt}\textbf{Type} & \hspace{0pt}\textbf{Asym.} & \hspace{0pt}\textbf{Found} & \hspace{0pt}\textbf{Regions OK} \\ \hline
+\hspace{0pt}Knife & \hspace{0pt}0.015 & \hspace{0pt}17\% & \hspace{0pt}0\% & \hspace{0pt}StorageFurniture & \hspace{0pt}0.038 & \hspace{0pt}30\% & \hspace{0pt}75\% \\ \hline
+\hspace{0pt}Bottle & \hspace{0pt}0.015 & \hspace{0pt}11\% & \hspace{0pt}80\% & \hspace{0pt}Display & \hspace{0pt}0.041 & \hspace{0pt}60\% & \hspace{0pt}17\% \\ \hline
+\hspace{0pt}Clock & \hspace{0pt}0.024 & \hspace{0pt}0\% & \hspace{0pt}0\% & \hspace{0pt}Keyboard & \hspace{0pt}0.043 & \hspace{0pt}0\% & \hspace{0pt}0\% \\ \hline
+\hspace{0pt}Bowl & \hspace{0pt}0.024 & \hspace{0pt}44\% & \hspace{0pt}18\% & \hspace{0pt}Bed & \hspace{0pt}0.044 & \hspace{0pt}26\% & \hspace{0pt}14\% \\ \hline
+\hspace{0pt}TrashCan & \hspace{0pt}0.026 & \hspace{0pt}37\% & \hspace{0pt}33\% & \hspace{0pt}Table & \hspace{0pt}0.046 & \hspace{0pt}65\% & \hspace{0pt}25\% \\ \hline
+\hspace{0pt}Vase & \hspace{0pt}0.026 & \hspace{0pt}27\% & \hspace{0pt}50\% & \hspace{0pt}Door & \hspace{0pt}0.047 & \hspace{0pt}0\% & \hspace{0pt}0\% \\ \hline
+\hspace{0pt}Hat & \hspace{0pt}0.029 & \hspace{0pt}15\% & \hspace{0pt}0\% & \hspace{0pt}Scissors & \hspace{0pt}0.051 & \hspace{0pt}0\% & \hspace{0pt}0\% \\ \hline
+\hspace{0pt}Dishwasher & \hspace{0pt}0.031 & \hspace{0pt}69\% & \hspace{0pt}50\% & \hspace{0pt}Chair & \hspace{0pt}0.055 & \hspace{0pt}100\% & \hspace{0pt}53\% \\ \hline
+\hspace{0pt}Microwave & \hspace{0pt}0.034 & \hspace{0pt}39\% & \hspace{0pt}14\% & \hspace{0pt}Laptop & \hspace{0pt}0.057 & \hspace{0pt}60\% & \hspace{0pt}45\% \\ \hline
+\hspace{0pt}Refrigerator & \hspace{0pt}0.034 & \hspace{0pt}50\% & \hspace{0pt}50\% & \hspace{0pt}Faucet & \hspace{0pt}0.060 & \hspace{0pt}15\% & \hspace{0pt}0\% \\ \hline
+\hspace{0pt}Mug & \hspace{0pt}0.036 & \hspace{0pt}37\% & \hspace{0pt}7\% & \hspace{0pt}Earphone & \hspace{0pt}0.062 & \hspace{0pt}45\% & \hspace{0pt}67\% \\ \hline
+\hspace{0pt}Bag & \hspace{0pt}0.037 & \hspace{0pt}25\% & \hspace{0pt}100\% & \hspace{0pt} & \hspace{0pt} & \hspace{0pt} & \hspace{0pt} \\ \hline
+\end{tabular}
+\end{table}
+
+Across the 23 known types, asymmetry is barely related to performance (Spearman correlation 0.18 with the share of actions found and 0.00 with region correctness). The hardest types are both symmetric and asymmetric --- knife, clock, keyboard, door, scissors, faucet --- and what they share is that the action sits on a \textbf{thin or small part} (a blade, a handle, a key, a dial). Symmetry is therefore not the cause on known objects; part size is. On \emph{unseen} types the picture changes, as the next experiment shows.
+
+\subsection{Unknown asymmetric objects}
+
+A second pair of models (\emph{baseline\_asym}, \emph{language\_asym}) was trained with the same recipe --- 25 epochs, 1,024 points, checkpoint chosen by AUC --- but with six \textbf{asymmetric} types held out entirely: Mug (19), Scissors (6), Faucet (62), Laptop (42), Display (88), Microwave (18) test objects, 235 in all. The six were chosen so that every one of the 18 actions is still learned from the remaining 17 types (cut and stab from knives, press from keyboards, display from clocks, open from cabinets and bottles). Their validation AUC is unchanged (0.976 and 0.975, against 0.975 and 0.975 for the first hold-out models). Both LLMs were then run on every held-out object exactly as in Section 6.6.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Symmetric against asymmetric unknown objects]{Symmetric against asymmetric unknown objects (complete objects, vocabulary prompt). ``Right'' = share of marked actions that are true actions of the object, over objects with a map}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1890\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1260\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0787\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0866\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1024\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0945\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1024\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1260\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0945\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Hold-out set} & \hspace{0pt}\textbf{LLM} & \hspace{0pt}\textbf{ID} & \hspace{0pt}\textbf{LLM recall} & \hspace{0pt}\textbf{Maps} & \hspace{0pt}\textbf{3D alone: right} & \hspace{0pt}\textbf{LLM $\cap$ 3D: right} & \hspace{0pt}\textbf{Wrong actions, 3D $\rightarrow$ final} & \hspace{0pt}\textbf{Trusted} \\ \hline
+\hspace{0pt}first set (knife, mug, bowl, bottle) & \hspace{0pt}Gemma 3 4B & \hspace{0pt}81\% & \hspace{0pt}59\% & \hspace{0pt}59 / 109 & \hspace{0pt}85\% & \hspace{0pt}85\% & \hspace{0pt}18 $\rightarrow$ 15 & \hspace{0pt}0 \\ \hline
+\hspace{0pt}first set (knife, mug, bowl, bottle) & \hspace{0pt}Qwen2.5-VL 7B & \hspace{0pt}89\% & \hspace{0pt}75\% & \hspace{0pt}67 / 109 & \hspace{0pt}85\% & \hspace{0pt}86\% & \hspace{0pt}18 $\rightarrow$ 16 & \hspace{0pt}0 \\ \hline
+\hspace{0pt}asymmetric set (six types) & \hspace{0pt}Gemma 3 4B & \hspace{0pt}29\% & \hspace{0pt}36\% & \hspace{0pt}64 / 235 & \hspace{0pt}21\% & \hspace{0pt}38\% & \hspace{0pt}173 $\rightarrow$ 48 & \hspace{0pt}0 \\ \hline
+\hspace{0pt}asymmetric set (six types) & \hspace{0pt}Qwen2.5-VL 7B & \hspace{0pt}63\% & \hspace{0pt}84\% & \hspace{0pt}72 / 235 & \hspace{0pt}21\% & \hspace{0pt}36\% & \hspace{0pt}173 $\rightarrow$ 60 & \hspace{0pt}0 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Asymmetric hold-out set, per type]{Asymmetric hold-out set, per type: identification by each LLM, the actions the 3D model supports without any LLM, and the share of marked actions that are right (Qwen2.5-VL 7B)}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1311\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0574\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0984\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0984\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2295\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.2869\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.0984\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Type} & \hspace{0pt}\textbf{n} & \hspace{0pt}\textbf{Gemma ID} & \hspace{0pt}\textbf{Qwen ID} & \hspace{0pt}\textbf{True actions} & \hspace{0pt}\textbf{3D model supports (most frequent)} & \hspace{0pt}\textbf{Qwen: right} \\ \hline
+\hspace{0pt}Mug & \hspace{0pt}19 & \hspace{0pt}74\% & \hspace{0pt}100\% & \hspace{0pt}contain, grasp, pourable, wrap\_grasp & \hspace{0pt}contain 18, pourable 12 & \hspace{0pt}78\% \\ \hline
+\hspace{0pt}Scissors & \hspace{0pt}6 & \hspace{0pt}67\% & \hspace{0pt}100\% & \hspace{0pt}cut, grasp, stab & \hspace{0pt}none & \hspace{0pt}-- \\ \hline
+\hspace{0pt}Faucet & \hspace{0pt}62 & \hspace{0pt}58\% & \hspace{0pt}68\% & \hspace{0pt}grasp, openable & \hspace{0pt}displaY 10, grasp 8 & \hspace{0pt}29\% \\ \hline
+\hspace{0pt}Laptop & \hspace{0pt}42 & \hspace{0pt}0\% & \hspace{0pt}57\% & \hspace{0pt}displaY, press & \hspace{0pt}sittable 39, move 32 & \hspace{0pt}0\% \\ \hline
+\hspace{0pt}Display & \hspace{0pt}88 & \hspace{0pt}16\% & \hspace{0pt}65\% & \hspace{0pt}displaY & \hspace{0pt}contain 28, sittable 1 & \hspace{0pt}25\% \\ \hline
+\hspace{0pt}Microwave & \hspace{0pt}18 & \hspace{0pt}0\% & \hspace{0pt}6\% & \hspace{0pt}contain, openable & \hspace{0pt}contain 10, support 3 & \hspace{0pt}56\% \\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{On unseen asymmetric types the 3D model is the weak link.} The LLMs still know what these objects afford: Qwen's proposals cover 84\% of the true actions, more than on the first set. But the 3D model, which has never seen these shapes, transfers what it learned from similar-looking types: it marks \emph{sit on} on 39 of 42 laptops (an open laptop has the L-shaped profile of a chair), \emph{contain} on monitors, and nothing at all on scissors. Only 21\% of what the 3D scan alone marks is right, against 85\% on the first set.
+
+\textbf{Here the LLM's answer matters most.} Because the final map keeps only actions that the LLM proposes, the LLM removes 113 of the 173 wrong actions the 3D model would have marked with Qwen (125 with Gemma) --- for example \emph{sit on} is never proposed for a laptop --- and the share of marked actions that are right rises from 21\% to 36\% (Qwen) and 38\% (Gemma). On the first, near-symmetric set the 3D model was already precise and the LLM changed little; on hard objects the agreement between the two is what keeps most wrong actions out. It is still not enough to act on: about two thirds of the actions that remain are wrong.
+
+\textbf{Identification drops for box-like shapes.} Qwen names every mug and pair of scissors, but Gemma calls laptops box (14), chair (14), shoe (9), and both call most microwaves a box: without colour or texture a closed microwave is a box (Qwen 63\%, Gemma 29\%). \textbf{The trust score does not separate right from wrong} (mean trust 44.3 against 43.1); what protects the robot is the verdict: every region was capped at Conditionally Trusted by the unseen-type check C5, and none was rated Trusted.
+
+\subsection{Harder object types from outside the dataset}
+
+Finally, 72 ModelNet40 test meshes \cite{modelnet} --- four each of 18 types, 15 of which do not exist in 3D AffordanceNet at all (airplane, car, guitar, piano, toilet, sink, bathtub, lamp, radio, range hood, person, stairs, sofa, bench, desk) plus cups, laptops and monitors --- were run end to end with Gemma 3 4B and the asymmetric hold-out models. These meshes have no affordance labels, but their ModelNet40 class tells whether the LLM identified the object.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption[Harder ModelNet40 types]{Harder ModelNet40 types (Gemma 3 4B, asymmetric hold-out models): identification, and the actions kept after the LLM--3D agreement; all 36 kept actions are Conditionally Trusted}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.1405\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1074\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.3140\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.1074\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr 0.3306\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
+\hline \rowcolor{tabhead} \hspace{0pt}\textbf{Type} & \hspace{0pt}\textbf{Identified} & \hspace{0pt}\textbf{Most frequent names} & \hspace{0pt}\textbf{With a map} & \hspace{0pt}\textbf{Actions kept (count)} \\ \hline
+\hspace{0pt}airplane & \hspace{0pt}3 / 4 & \hspace{0pt}Airplane (2), airplane (1) & \hspace{0pt}0 / 4 & \hspace{0pt}none --- defer \\ \hline
+\hspace{0pt}car & \hspace{0pt}4 / 4 & \hspace{0pt}car (4) & \hspace{0pt}1 / 4 & \hspace{0pt}support 1 \\ \hline
+\hspace{0pt}guitar & \hspace{0pt}4 / 4 & \hspace{0pt}guitar (4) & \hspace{0pt}0 / 4 & \hspace{0pt}none --- defer \\ \hline
+\hspace{0pt}piano & \hspace{0pt}2 / 4 & \hspace{0pt}chair (2), piano (1) & \hspace{0pt}2 / 4 & \hspace{0pt}support 1, sit on 1 \\ \hline
+\hspace{0pt}toilet & \hspace{0pt}3 / 4 & \hspace{0pt}toilet (3), chair (1) & \hspace{0pt}1 / 4 & \hspace{0pt}support 1 \\ \hline
+\hspace{0pt}sink & \hspace{0pt}1 / 4 & \hspace{0pt}Box (3), sink (1) & \hspace{0pt}1 / 4 & \hspace{0pt}lay on 1 \\ \hline
+\hspace{0pt}bathtub & \hspace{0pt}0 / 4 & \hspace{0pt}sink (1), Brick (1) & \hspace{0pt}2 / 4 & \hspace{0pt}wrap grasp 2, pour 1, contain 1 \\ \hline
+\hspace{0pt}lamp & \hspace{0pt}4 / 4 & \hspace{0pt}Lamp (4) & \hspace{0pt}2 / 4 & \hspace{0pt}wrap grasp 2 \\ \hline
+\hspace{0pt}radio & \hspace{0pt}0 / 4 & \hspace{0pt}Box (1), Remote Control (1) & \hspace{0pt}2 / 4 & \hspace{0pt}contain 2 \\ \hline
+\hspace{0pt}range hood & \hspace{0pt}0 / 4 & \hspace{0pt}Box (2), chair (1) & \hspace{0pt}0 / 4 & \hspace{0pt}none --- defer \\ \hline
+\hspace{0pt}person & \hspace{0pt}2 / 4 & \hspace{0pt}Person (1), Santa (1) & \hspace{0pt}0 / 4 & \hspace{0pt}none --- defer \\ \hline
+\hspace{0pt}stairs & \hspace{0pt}0 / 4 & \hspace{0pt}box (1), Skull (1) & \hspace{0pt}2 / 4 & \hspace{0pt}wrap grasp 1, sit on 1 \\ \hline
+\hspace{0pt}sofa & \hspace{0pt}0 / 4 & \hspace{0pt}chair (2), armchair (1) & \hspace{0pt}3 / 4 & \hspace{0pt}sit on 3, support 1 \\ \hline
+\hspace{0pt}bench & \hspace{0pt}2 / 4 & \hspace{0pt}bench (2), table (1) & \hspace{0pt}3 / 4 & \hspace{0pt}support 3 \\ \hline
+\hspace{0pt}desk & \hspace{0pt}3 / 4 & \hspace{0pt}desk (2), table (1) & \hspace{0pt}2 / 4 & \hspace{0pt}support 2 \\ \hline
+\hspace{0pt}cup & \hspace{0pt}3 / 4 & \hspace{0pt}mug (2), glass (1) & \hspace{0pt}4 / 4 & \hspace{0pt}pour 4, contain 4, wrap grasp 2 \\ \hline
+\hspace{0pt}laptop & \hspace{0pt}0 / 4 & \hspace{0pt}box (3), Box (1) & \hspace{0pt}2 / 4 & \hspace{0pt}move 1, lay on 1 \\ \hline
+\hspace{0pt}monitor & \hspace{0pt}2 / 4 & \hspace{0pt}monitor (2), IBeam (1) & \hspace{0pt}0 / 4 & \hspace{0pt}none --- defer \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.63\linewidth,height=0.42\textheight,keepaspectratio]{figures/hard_sofa_0682_map.png}
+\caption[A sofa (a type absent from the dataset)]{A sofa (a type absent from the dataset), called an armchair: sit on is placed on the seat with trust 50.5, the highest of any unseen object}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.77\linewidth,height=0.42\textheight,keepaspectratio]{figures/hard_laptop_0152_map.png}
+\caption[A failure: a laptop called a box]{A failure: a laptop called a box. The 3D model marks move on the screen's top edge (a chair-back cue) and grasp, lift and contain are deferred; the verdict asks for confirmation}
+\end{figure}
+
+Gemma names 47\% of the objects of the 15 new types: vehicles, guitars and lamps almost always, but sinks, bathtubs, radios, range hoods and stairs almost never --- they become a box, a brick or a chair. The system proposes 359 actions and keeps 36, on 27 of the 72 objects. The kept actions are mostly sensible --- \emph{sit on} on sofas, \emph{support} on benches, desks and a piano top, \emph{contain} and \emph{pour} on cups and a bathtub --- but some are not (\emph{move} on a laptop, \emph{wrap grasp} on a staircase), and every one is Conditionally Trusted. For airplanes, guitars, persons and range hoods nothing the LLM proposed had 3D support, so the system deferred on every action.
+
+\subsection{Summary of failure modes}
+
+\begin{itemize}[itemsep=2pt,topsep=4pt]
+\item \textbf{Small and thin parts.} Handles, blades, keys and knobs cover a few percent of the points and get low probabilities; this is the most common cause of a missed action on known and unknown objects alike.
+\item \textbf{Misleading shape cues on unseen types.} The 3D model transfers actions from similar silhouettes (laptop $\rightarrow$ chair, monitor $\rightarrow$ container). The LLM--3D agreement removes most of these, but not all.
+\item \textbf{Identification from depth alone.} Box-like objects (microwaves, radios, range hoods, closed laptops) are named ``box''; colour or texture would help. The 7B model identifies far more than the 4B model.
+\item \textbf{LLM omissions and over-proposals.} The LLM sometimes omits a true action (a laptop's display) and often proposes actions the dataset never labels (lift, lay on); the 3D check defers on the latter.
+\item \textbf{The trust score does not transfer to unseen types.} Right and wrong regions score alike; the unseen-type check C5 and the Conditionally Trusted verdict are what keep the robot from acting without confirmation.
+\end{itemize}
+
+\section{Ideas Tested and Rejected}
+
+Two of our own ideas were rejected by experiments designed to break them. \textbf{Two-expert disagreement as uncertainty:} a two-path model with a language path and a shape path, expecting their disagreement to flag mistakes; the model's own confidence caught mistakes better (AUROC 0.87 vs 0.83) and disagreement added only +0.0006. \textbf{Correcting action frequencies for new objects:} re-estimating priors with EM \cite{saerens} ran away (ECE 0.015 $\rightarrow$ 0.19), and matching frequencies from 20 examples doubled the promise gap.
+
+\section{Discussion}
+
+\begin{itemize}[itemsep=2pt,topsep=4pt]
+\item \textbf{Honest confidence is cheap on complete objects.} One line of code, with no data, removes about 91\% of the calibration error; the standard fix does harm.
+\item \textbf{Trust breaks where robots operate.} On single views and unseen objects the ranking itself is wrong, so post-hoc calibration cannot repair it; training on single views can (promise gap 0.32 $\rightarrow$ 0.14).
+\item \textbf{Language grounding pays off for the unknown.} It costs nothing on known objects, adapts best from a few examples, and makes open-vocabulary scoring of LLM words possible.
+\item \textbf{LLMs know what, 3D models know where, rules decide whether.} The 3D evidence and the unchanged trust layer filter the LLM's broad proposals, and the system defers instead of inventing a region.
+\item \textbf{Limitations.} Modest accuracy (mIoU $\approx$ 0.19 at 1,024 points); one training seed per model; small trust gains over raw confidence; no physical robot; identification depends on rendering quality; on unseen asymmetric types most remaining actions are still wrong.
+\end{itemize}
+

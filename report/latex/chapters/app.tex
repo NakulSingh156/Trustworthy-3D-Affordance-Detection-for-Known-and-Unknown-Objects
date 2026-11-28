@@ -1,0 +1,56 @@
+\chapter{}
+\section{Screen Shots}
+Outputs of the running system, rendered from real runs.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.78\linewidth,height=0.29\textheight,keepaspectratio]{figures/shot_unknown_run.png}
+\caption{Terminal output of the unknown-object module on an unseen cup}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.78\linewidth,height=0.29\textheight,keepaspectratio]{figures/shot_llm_answer.png}
+\caption{Cached answer of Gemma 3 4B (JSON) for the unseen cup}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.78\linewidth,height=0.29\textheight,keepaspectratio]{figures/shot_explanation.png}
+\caption{Written explanation produced by the decision layer}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.78\linewidth,height=0.29\textheight,keepaspectratio]{figures/shot_tests.png}
+\caption{Automated unit and integration tests (32 passed)}
+\end{figure}
+\FloatBarrier
+\section{Reproducing the Results}
+\noindent\textbf{Reproducibility.} Every number is produced by a script from logged outputs, with fixed seeds, one trust configuration (hash \texttt{954bbcf91900}) and cached answers of local open-source LLMs. Re-scanning the cached answers reproduces the evaluations on 109/109 and 235/235 objects; IT-02 reruns a complete object. Re-asking the LLMs with the same rendering, prompt and seed (\texttt{scripts/23\_llm\_repeatability.py}) gave byte-identical answers for Gemma 3 4B 29/29 and Qwen2.5-VL 7B 20/20 sampled held-out objects. Code, checkpoints, cached LLM answers and logs are released at \url{https://github.com/NakulSingh156/Trustworthy-3D-A-ordance-Detection-for-Known-and-Unknown-Objects}; run the commands below from the repository root:
+
+{\footnotesize\setstretch{1.0}\renewcommand{\arraystretch}{1.2}\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.56\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
+\textbf{Command} & \textbf{What it reproduces} \\ \hline
+\texttt{python scripts/\allowbreak{}00\_preprocess.py} & convert the dataset to arrays \\
+\texttt{python scripts/\allowbreak{}03\_train.py \allowbreak{}-{}-model language \allowbreak{}-{}-tag language\_fix} & train a model (25 epochs) \\
+\texttt{python scripts/\allowbreak{}14\_trust\_report.py} & calibration and trust tables, promise curves \\
+\texttt{python scripts/\allowbreak{}13\_few\_shot.py \allowbreak{}-{}-model language} & few-shot study (k = 0--50, 3 seeds) \\
+\texttt{python scripts/\allowbreak{}16\_fit\_trust\_score.py} & fit trust-score weights and thresholds \\
+\texttt{python scripts/\allowbreak{}17\_explain\_action.py \allowbreak{}-{}-demo} & worked decision with explanation \\
+\texttt{python scripts/\allowbreak{}18\_unknown\_affordance.py cup.off \allowbreak{}-{}-up z \allowbreak{}-{}-llm ollama:gemma3:4b} & unknown object $\rightarrow$ affordance map \\
+\texttt{bash demo/\allowbreak{}run\_demo.sh cup\_0091} & live end-to-end demo (OFFLINE=1 reuses the saved LLM answer) \\
+\texttt{python scripts/\allowbreak{}19\_unknown\_eval.py \allowbreak{}-{}-llm ollama:gemma3:4b \allowbreak{}-{}-prompt vocab \allowbreak{}-{}-view full\_3d} & held-out evaluation \\
+\texttt{python scripts/\allowbreak{}21\_agreement\_threshold.py \allowbreak{}-{}-known} & agreement-threshold sweep, failure reasons, symmetry \\
+\texttt{bash scripts/\allowbreak{}jobs/\allowbreak{}18\_asymmetric\_holdout.sh} & asymmetric hold-out: train *\_asym models, evaluate both LLMs \\
+\texttt{python scripts/\allowbreak{}21\_agreement\_threshold.py \allowbreak{}-{}-set asym} & failure analysis on the asymmetric set \\
+\texttt{python scripts/\allowbreak{}22\_modelnet\_hard.py \allowbreak{}-{}-per-class 4} & 72 harder ModelNet40 meshes, end to end \\
+\texttt{python scripts/\allowbreak{}23\_llm\_repeatability.py \allowbreak{}-{}-llm ollama:gemma3:4b \allowbreak{}-{}-n 30} & LLM repeatability: re-ask with the same seed \\
+\texttt{python -m pytest tests/\allowbreak{} -v} & 32 automated tests: 30 unit and 2 integration tests \\
+\end{longtable}}
+\section{Glossary}
+{\small\setstretch{1.15}\begin{description}[leftmargin=3.2cm,labelwidth=3cm,itemsep=0pt,topsep=2pt]
+\item[Affordance] An action an object part supports for an agent (grasp, cut, pour, sit on, ...).
+\item[Calibration] Agreement between a stated probability and how often the claim is true.
+\item[ECE] Expected calibration error: the average gap between confidence and accuracy over confidence bins.
+\item[Promise gap] Mean gap between claimed and delivered probability over the promise levels 0.1--0.9.
+\item[Offset correction] Subtracting $\log w$ (the training class weight) from each logit before the sigmoid.
+\item[Trust score] A 0--100 weighted sum of four factors (support, coherence, corroboration, condition reliability).
+\item[Verdict] Trusted, Conditionally Trusted, Not Trusted or Insufficient Evidence.
+\item[Agreement rule] An LLM action is kept only if the 3D model supports it: $\geq$ 20 connected points with p $\geq$ 0.3.
+\item[Unknown object] An object type that the 3D models never saw in training.
+\end{description}}
+\section{Plagiarism Report}
+\colorbox{yellow}{Attach the originality report here.}

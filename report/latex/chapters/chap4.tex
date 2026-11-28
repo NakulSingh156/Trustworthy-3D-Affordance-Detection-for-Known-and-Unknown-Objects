@@ -1,0 +1,162 @@
+\chapter{IMPLEMENTATION}
+
+This chapter gives a brief description of the implementation of the system by describing each component with its code skeleton in terms of algorithms. The code base has about 5,900 lines of Python in two packages, \emph{src/} (data, models, trust, decision, LLM) and \emph{scripts/} (21 numbered experiment scripts), plus job scripts that queue long runs.
+
+\section{Data Preparation}
+
+3D AffordanceNet \cite{deng} was downloaded from the authors' release (full shapes and partial views). The training split has 16,082 shapes; the official validation split of 2,285 shapes is our test set, and its real single-camera views give 2,285 $\times$ 4 = 9,140 partial clouds. Each cloud has 2,048 points; models use a random subset of 1,024. Soft labels are binarised at 0.5. Two traps were handled: the validation set is stored grouped by category, so it is split by alternating index (even = fit, odd = test) so that both halves contain all 23 types; and the up axis is y. For few-shot and unknown-object experiments, Knife, Mug, Bowl and Bottle (109 test shapes) are held out entirely; all 18 actions remain represented by the other 19 types (for example cut and stab through Scissors, pour through Vase).
+
+\begin{algorithm}[!htbp]
+\caption{Pre-processing and sampling}
+\begin{algorithmic}[1]
+\small
+\Require raw 3D AffordanceNet pickles; split s
+\Ensure arrays coords [N, 2048, 3], labels [N, 2048, 18], meta
+\State \textbf{for} each shape in split s
+\State \hspace*{1.2em}read 2,048 points and 18 soft labels; keep category, shape id (and view index for partial views)
+\State \textbf{end for}
+\State save coords (float32), labels (float16), meta.json
+\State at access time: draw 1,024 of the 2,048 points at random; binarise labels at 0.5
+\State training only: rotate about the vertical (y) axis by a random angle; add jitter $\sigma$ = 0.005
+\State \textbf{if} view augmentation p \textgreater{} 0 then with probability p keep only points visible from one random camera
+\State \textbf{return} the cloud, labels and category
+\end{algorithmic}
+\end{algorithm}
+
+\section{Model Training}
+
+All three models are trained with the same recipe: 25 epochs, batch 8, AdamW \cite{adamw} (learning rate 10$^{-3}$, weight decay 10$^{-4}$), cosine schedule, gradient clipping at 5. Because only about 1\% of point--action pairs are positive, the loss is binary cross-entropy with a per-action positive weight w = (1 $-$ p)/p, capped at 50, where p is the action's positive rate in training. The checkpoint is selected by AUC on a strided 320-shape validation subset, and the last epoch is also kept. On the M1 Pro GPU a run takes about 3.6 h (shape-only), 4 h (language) and 7.5 h (vision-language).
+
+\begin{algorithm}[!htbp]
+\caption{Weighted training of an affordance model}
+\begin{algorithmic}[1]
+\small
+\Require training clouds X, labels Y; model f; positive rates p\_a
+\Ensure trained parameters $\theta$
+\State w\_a $\leftarrow$ min((1 $-$ p\_a) / p\_a, 50) for each action a
+\State \textbf{for} epoch = 1 \ldots{} 25
+\State \hspace*{1.2em}\textbf{for} each batch (x, y)
+\State \hspace*{2.4em}z $\leftarrow$ f(x)                      \# logits [B, 1024, 18]
+\State \hspace*{2.4em}L $\leftarrow$ mean over points, actions of BCE(z, y) with positive weight w\_a
+\State \hspace*{2.4em}$\theta$ $\leftarrow$ AdamW step on L (gradients clipped at 5)
+\State \hspace*{1.2em}\textbf{end for}
+\State \hspace*{1.2em}evaluate AUC on the strided validation subset; keep best and last checkpoints
+\State \textbf{end for}
+\end{algorithmic}
+\end{algorithm}
+
+For the language-grounded model, \emph{f} computes z = s $\cdot$ cos(g(h\_i), t\_a) + b, where h\_i is the backbone feature of point i, g the projection, t\_a the frozen text vector of action a, s a learned scale (initialised at 1/0.07) and b one shared bias (initialised at $-$2). For the vision-language model the object is rendered from four cameras at 30$^\circ$ elevation (320 px), CLIP ViT-B/32 features are read with MaskCLIP \cite{maskclip} on a 10 $\times$ 10 patch grid, and each point averages the features of the views in which it is visible; Figure 4.1 shows example renders.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.71\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig4_1_clip_views.png}
+\caption[Depth renders used for CLIP image features]{Depth renders used for CLIP image features (chair, mug, knife from six cameras; the model uses four)}
+\end{figure}
+
+\section{Offset Calibration and Trust Suite}
+
+Weighted cross-entropy with positive weight w changes the optimum: the learned logit equals the calibrated logit plus log w (the case-weighting result of King and Zeng \cite{kingzeng}, also the basis of logit adjustment \cite{menon}). The scores can therefore be corrected in closed form, with no data and no training:
+
+\begin{equation}
+p_{\mathrm{calibrated}} = \sigma\left(z - \log w_a\right)
+\end{equation}
+
+log w ranges from 2.95 to 3.91 across actions. Temperature scaling, $\sigma$(z / T), divides by one fitted number; it stretches or squeezes scores but cannot shift them, and cannot move the 0.5 decision point. Platt scaling, $\sigma$($\alpha$\_a z + $\beta$\_a), is fitted per action on the fit half and serves as the upper bound when labelled data exist.
+
+The trust suite (\emph{src/utils/trust.py}) computes ECE with 15 bins, per-action ECE, negative log-likelihood (log-loss) and the Brier score \cite{naeini,brier}. Because about 99\% of point--action pairs are easy negatives, pooled ECE can look good while positive claims are wrong, so we added a robot-facing measure, the \textbf{promise curve}: for each threshold t $\in$ \{0.1, \ldots{}, 0.9\}, among points scored $\geq$ t, compare the mean claimed probability with the share that is truly positive (delivered).
+
+\begin{algorithm}[!htbp]
+\caption{Promise curve and promise gap}
+\begin{algorithmic}[1]
+\small
+\Require calibrated probabilities P, binary labels Y
+\Ensure promise curve, promise gap, over-promise@0.5
+\State \textbf{for} t in 0.1, 0.2, \ldots{}, 0.9
+\State \hspace*{1.2em}S $\leftarrow$ \{(i, a) : P[i, a] $\geq$ t\}
+\State \hspace*{1.2em}\textbf{if} \textbar{}S\textbar{} $\geq$ 200 then
+\State \hspace*{2.4em}claimed\_t $\leftarrow$ mean of P over S;  delivered\_t $\leftarrow$ mean of Y over S
+\State \hspace*{1.2em}\textbf{end if}
+\State \textbf{end for}
+\State gap $\leftarrow$ mean over measured t of \textbar{}claimed\_t $-$ delivered\_t\textbar{}
+\State over-promise@0.5 $\leftarrow$ claimed\_0.5 $-$ delivered\_0.5
+\State \textbf{return} curve, gap, over-promise@0.5
+\end{algorithmic}
+\end{algorithm}
+
+\section{Decision Layer}
+
+The decision layer (\emph{src/decision/}) evaluates one request --- an object and an action --- and returns a record that keeps the model's confidence, the trust score, the status of each rule and the decision separate. Weights and thresholds live in \emph{configs/trust\_config.json}; they were fitted by logistic regression on 7,227 candidate regions from the fit half (complete objects and single views) with the label ``region correct'' ($\geq$ 50\% of its points truly afford the action). Coherence received a negative coefficient and was set to 0, giving:
+
+\begin{equation}
+\begin{aligned}\mathrm{Trust} = 100 \times \big(&0.848\,\mathrm{support} + 0.000\,\mathrm{coherence}\\ &+ 0.067\,\mathrm{corroboration} + 0.085\,\mathrm{condition\ reliability}\big)\end{aligned}
+\end{equation}
+
+\begin{algorithm}[!htbp]
+\caption{evaluate\_request(observation, action, configuration)}
+\begin{algorithmic}[1]
+\small
+\Require points xyz, calibrated probabilities P (primary) and P\_ref (reference model), view, object type
+\Ensure verdict, decision, selected region, trust score, explanation
+\State C1: check input (finite points, probabilities in [0, 1], known action or vocabulary word)
+\State R $\leftarrow$ connected components of \{i : P[i, a] $\geq$ 0.3\} on the 10-NN graph with $\geq$ 20 points
+\State \textbf{if} a is a hand-contact action then also add R minus hazard points (cut/stab $\geq$ 0.3)
+\State C2: if R is empty then return Insufficient Evidence (defer)
+\State \textbf{for} each region r in R
+\State \hspace*{1.2em}support $\leftarrow$ mean P[r, a];  coherence $\leftarrow$ share of kNN links inside r
+\State \hspace*{1.2em}corroboration $\leftarrow$ share of r with P\_ref[r, a] $\geq$ 0.3 (absent if the reference cannot score a)
+\State \hspace*{1.2em}reliability $\leftarrow$ 1 $-$ promise gap of this model in this view (from the fit half)
+\State \hspace*{1.2em}trust $\leftarrow$ 100 $\times$ $\Sigma$ weight $\times$ factor (missing factors count as 0)
+\State \hspace*{1.2em}C3: if a is hand-contact and \textgreater{} 5\% of r is a blade then mark r Not Trusted
+\State \hspace*{1.2em}C4--C6 (advisory): unreliable condition, unseen object type or missing factor cap the verdict
+\State \textbf{end for}
+\State select the highest-trust region that passes C1--C3; map trust to a verdict with the fitted thresholds
+\State \textbf{return} verdict, decision (act / act after confirmation / do not act / defer), explanation, alternatives
+\end{algorithmic}
+\end{algorithm}
+
+The verdict thresholds are fitted too: \emph{Trusted} requires a score band that reached 80\% correct with at least 100 regions, \emph{Not Trusted} a band at or below 20\%. No band met either (Section 6.5), so the fitted configuration never declares a region Trusted on score alone --- an honest consequence of the evidence. Its behaviour is covered by 13 of the unit tests described in the Testing chapter.
+
+\section{Few-shot Adaptation and Single-view Training}
+
+To add a new object type, a base model trained without Knife, Mug, Bowl and Bottle is updated for 300 steps with k $\in$ \{0, 1, 2, 5, 10, 20, 50\} examples of each new type, mixed half-and-half with replay of 200 known shapes. Two variants are compared: \emph{head} (backbone and batch-norm statistics frozen; 136,210 parameters for shape-only, 788,994 for language) and \emph{full} (all parameters). Each setting is repeated with three seeds from the same base checkpoint and scored on identical pre-sampled clouds. For single views, the shape-only and language models were retrained with view augmentation (\emph{-{}-view-aug 0.5}): with probability 0.5 a training cloud is cut to the points visible from one random camera.
+
+\section{Unknown-object Discovery}
+
+Following the review's direction (identify unknown objects and their affordances with LLM feedback, and retain the trust scores as is), the module has three files: \emph{src/decision/llm.py} (rendering, LLM backends), \emph{src/models/open\_vocab.py} (new words) and \emph{src/decision/discovery.py} (mapping, scan, final map), driven by \emph{scripts/18\_unknown\_affordance.py} and \emph{scripts/19\_unknown\_eval.py}.
+
+\subsection{LLM selection}
+
+Google Gemini's free tier allows only 20 requests per model per day, while one evaluation needs over 100, so open-source vision models run locally with Ollama \cite{ollama}: \textbf{Gemma 3 4B} \cite{gemma3} as the primary model and \textbf{Qwen2.5-VL 7B} \cite{qwen25vl} for comparison (temperature 0.2, JSON mode; a failed request is retried with the next seed). Every answer is cached with its rendering, prompt, model and latency; the Gemini backend remains available.
+
+\subsection{Prompts}
+
+Two prompts are used. The \emph{vocab} prompt asks the model to identify the object from the four views, then list at most six physical actions a robot could perform with specific parts, conservatively, as JSON (object\_type, summary, affordances with action and rationale), and it lists the 18-action vocabulary while allowing other actions. The \emph{free} prompt is identical without the vocabulary, so the LLM must use its own words --- this is what genuinely tests the alias mapping and the open-vocabulary scoring.
+
+\begin{algorithm}[!htbp]
+\caption{Discovering the affordances of an unknown object}
+\begin{algorithmic}[1]
+\small
+\Require point cloud X (dense for rendering, 1,024 points for scoring); vision LLM M; language model f\_L; reference model f\_S; configuration C
+\Ensure affordance map: supported actions, 3D regions, trust scores, verdicts, explanations
+\State img $\leftarrow$ render front, side, top and 3/4 depth views of X
+\State A $\leftarrow$ cached answer of M for img, else ask M (retry with a new seed on failure) and cache it
+\State words $\leftarrow$ distinct action phrases in A;  type $\leftarrow$ A.object\_type
+\State \textbf{for} each word u in words
+\State \hspace*{1.2em}mapped(u) $\leftarrow$ exact alias match, else unique word-boundary containment, else none
+\State \textbf{end for}
+\State P18 $\leftarrow$ $\sigma$(f\_L(X) $-$ log w);  P\_ref $\leftarrow$ $\sigma$(f\_S(X) $-$ log w)
+\State T $\leftarrow$ CLIP-encode words with the 5 training templates; mean-centre with the training mean
+\State P\_new $\leftarrow$ $\sigma$(s $\cdot$ cos(g(X), T) + b $-$ log 50)     \# new words: capped offset, treated as hand-contact
+\State \textbf{for} each trained action a: scan[a] $\leftarrow$ evaluate\_request(X, P18 $\oplus$ P\_new, a, C)
+\State \textbf{for} each word u: open[u] $\leftarrow$ evaluate\_request(X, P18 $\oplus$ P\_new, ``llm:u'', C)
+\State final $\leftarrow$ \{mapped(u) : scan[mapped(u)] is supported\}
+\State \textbf{return} final with regions, trust, verdicts, LLM rationale and open-vocabulary results
+\end{algorithmic}
+\end{algorithm}
+
+Three choices keep the module honest. New words have no training frequency, so their calibration uses log 50, the cap that applies to 14 of the 18 trained actions. New words are treated as hand-contact actions, so the blade rule applies to them. The reference model cannot score new words, so their corroboration is missing and caps the verdict (C6); unknown objects are marked unseen, so C5 caps every verdict at Conditionally Trusted. Meshes are sampled by triangle area and rotated so that y is up.
+
+\subsection{Evaluation harness}
+
+\emph{scripts/19\_unknown\_eval.py} runs the module on the 109 held-out test objects (31 knives, 19 mugs, 18 bowls, 41 bottles) with the base models that never saw these types, on complete objects and on one real camera view per object. An action counts as truly present when at least 0.5\% of the object's points carry it. It reports (i) identification accuracy (object name against the true type, with synonyms such as cup $\rightarrow$ mug); (ii) precision and recall of the 18-action scan, the LLM's proposals and the final map; (iii) region quality; (iv) open-vocabulary statistics; and (v) the trust configuration hash.
+

@@ -1,0 +1,122 @@
+\chapter{SYSTEM DESIGN}
+
+This chapter presents the architecture of the complete system --- three 3D affordance models, the calibration and trust components, the decision layer, and the new front end for unknown objects --- followed by the design principles that shaped it.
+
+\section{Architectural Framework/System Design}
+
+Figure 3.1 shows the framework. A DGCNN backbone describes the geometry around each point with 512 numbers, and three heads turn it into 18 action scores per point. The offset calibration makes the raw scores honest probabilities; the trust suite measures how honest they are under each condition, which feeds one factor of the trust score. The decision layer turns probabilities into regions, a trust score and a verdict. The new unknown-object front end (left) asks a vision LLM what the object is and what it affords, and sends those actions --- mapped, or as raw words --- into the same models and decision layer.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.59\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_1_architecture.png}
+\caption[Overall system architecture]{Overall system architecture: shared backbone, three scoring heads, offset calibration, trust suite and decision layer, with the new unknown-object front end}
+\end{figure}
+
+\textbf{Backbone (Figure 3.2, the network layer by layer).} DGCNN with three EdgeConv layers (64, 64 and 128 channels) on the k = 20 nearest neighbours; the graph is rebuilt in feature space after every layer. The three outputs are concatenated, a max-pooled global shape code is copied back to every point, and two more layers give a 512-dimensional feature per point.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_0_network.png}
+\caption[Network architecture of the three 3D affordance models]{Network architecture of the three 3D affordance models: the shared DGCNN encoder (top), the three scoring heads (a--c), offset calibration and the per-point output (example: sit on a chair)}
+\end{figure}
+
+\textbf{Shape-only head (baseline).} A point-wise convolution 512 $\rightarrow$ 256 $\rightarrow$ 18 --- one learned detector per action (0.95 M parameters). It cannot score an action it was not trained on.
+
+\textbf{Language-grounded head.} A three-layer projection maps each point feature into CLIP's text space. Each action is represented by the frozen CLIP ViT-B/32 text vector of its word, averaged over five sentence templates and mean-centred. The score is a learned scale times the cosine between point and word, plus one shared bias. There are no per-action parameters (1.6 M trainable in total), so any new word can be scored (Figure 3.10).
+
+\textbf{Vision-language head.} The language head plus per-point CLIP image features: the object is rendered as depth images from four cameras, MaskCLIP dense features are extracted, and each point averages the features of the views in which it is visible (1.87 M trainable parameters).
+
+\textbf{Unknown-object module.} Figure 3.3 details the six steps. The rendering shows dense points from the front, side, top and a three-quarter view, shaded by depth. The LLM returns JSON with the object type, a short visual rationale and up to six actions, each with a reason. The actions take two routes: an alias table maps them to the 18 trained actions (``pick up'' $\rightarrow$ grasp, ``drink from'' $\rightarrow$ pour), and in parallel every raw word is CLIP-encoded exactly like the training words and scored directly by the language-grounded model (open vocabulary). Independently, all 18 trained actions are scanned with no LLM at all. The final affordance map keeps the LLM-proposed actions that the 3D evidence supports. One refinement handles the two kinds of grasp: an LLM says ``grasp'' for any hand grasp, while the dataset separates \emph{grasp} (handles, thin parts) from \emph{wrap grasp} (a hand around the body), so for a grasp word the 3D model decides which of the two it supports (the grasp family, Section 6.6.2).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.74\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_2_unknown_pipeline.png}
+\caption[Unknown-object affordance discovery]{Unknown-object affordance discovery: render, ask a local vision LLM, turn words into actions, score points, judge with the unchanged trust layer}
+\end{figure}
+
+\textbf{Decision layer.} Figure 3.4 shows the request pipeline. Candidate regions are points with calibrated probability $\geq$ 0.3, connected on a 10-nearest-neighbour graph, with at least 20 points. Four factors (0--1) are computed per region: \emph{support} (mean calibrated probability), \emph{coherence} (share of neighbour links that stay inside the region), \emph{corroboration} (share of points the other model also supports) and \emph{condition reliability} (1 $-$ promise gap of this model in this viewing condition). The trust score is a weighted sum fitted by logistic regression. Mandatory checks --- C1 valid input, C2 sufficient evidence, C3 no hand-contact action on a blade --- cannot be outweighed; advisory checks C4--C6 (reliable condition, familiar object type, all factors measured) cap the verdict at \emph{Conditionally Trusted}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_3_decision_layer.png}
+\caption[Decision layer: from a request to a verdict with explanation]{Decision layer: from a request to a verdict with explanation}
+\end{figure}
+
+\section{Detailed Design}
+
+The diagrams in this section describe the same system at a finer grain: how data moves (Figure 3.5), how the code is organised (Figure 3.6), the order of calls for an unknown object (Figure 3.7), the decision logic (Figure 3.8) and where each part runs (Figure 3.9). Names in the diagrams are the names in the code.
+
+\subsection{Data flow}
+
+At level 0 the system exchanges data with four external entities. At level 1 a cloud is normalised (1.0), scored by the three models (2.0) and calibrated (3.0); the decision layer (4.0, 5.0) forms regions, computes the trust score and writes the verdict. For an unknown object, process 6.0 renders the cloud, asks the LLM or reads its cached answer (D3), and passes trained actions and raw words to the models. Checkpoints (D1) and the hashed trust configuration (D2) are only read at inference time, and every decision is logged (D4).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d1_dfd.png}
+\caption[Data flow diagram:]{Data flow diagram: (a) level 0 context diagram, (b) level 1 processes and data stores}
+\end{figure}
+
+\subsection{Class structure}
+
+The three models share one DGCNNEncoder built from three EdgeConv layers; the vision-language model extends the language-grounded model with a frozen CLIP image featuriser, and OpenVocabEncoder supplies vectors for new words. The decision layer is a set of plain functions over an Observation record: discovery builds the Observation (18 trained actions plus any new words) and calls evaluate\_request for each action, which reads the hashed configuration.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d2_class.png}
+\caption[Class diagram of the main modules]{Class diagram of the main modules (composition, inheritance and use relations)}
+\end{figure}
+
+\subsection{Interaction for an unknown object}
+
+Figure 3.7 follows one unknown object through scripts/18\_unknown\_affordance.py. The LLM is called only when no cached answer exists; otherwise the stored answer is read, which is what makes every evaluation reproducible. The decision layer is called once per proposed action.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d3_sequence.png}
+\caption[Sequence diagram of the unknown-object pipeline]{Sequence diagram of the unknown-object pipeline}
+\end{figure}
+
+\subsection{Decision logic}
+
+Figure 3.8 is the verdict logic of evaluate\_request and classify. Mandatory checks act as gates; advisory checks can only lower a verdict to Conditionally Trusted. In the fitted configuration the Trusted threshold is 100, because no trust-score band reached the 80\% target precision (Section 6.5), so the system never declares Trusted outright.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d4_activity.png}
+\caption[Activity diagram of a request in the decision layer]{Activity diagram of a request in the decision layer}
+\end{figure}
+
+\subsection{Deployment}
+
+Everything runs on one laptop: PyTorch on the Apple GPU (MPS) for the models and CLIP, and an Ollama server on the same machine for the LLMs, reached over HTTP on localhost, so no object data leaves the machine (NFR5). The Gemini API was used only for the 8-object pilot. A robot with a depth camera is the intended deployment target and would replace the mesh input.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.68\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d5_deployment.png}
+\caption[Deployment diagram]{Deployment diagram}
+\end{figure}
+
+\section{Design Principles}
+
+Two design principles, identified in Section 1.5, were turned into concrete design choices: \emph{words as detectors}, which makes the language-grounded model open-vocabulary, and \emph{interchangeable components around a fixed decision interface}, which lets the LLM and the source of candidate actions change while the trust layer stays fixed.
+
+\subsection{Design Principle 1: Words as detectors (open vocabulary by construction)}
+
+Instead of learning one detector per action, the language-grounded model learns a single mapping from geometry into the space of CLIP word vectors (Figure 3.10). An action is ``detected'' wherever a point lies close to the action's word. Because the word vectors are frozen and there is no per-action weight or bias, a word never seen in training --- ``strum'', ``drink from'' --- is scored by the same function as ``grasp''. Before any new word is trusted, the encoder is checked to reproduce the 18 stored training vectors (minimum cosine 1.0000). This is suitable because the unknown-object task needs exactly this ability: the LLM may propose any action word, and adding a word must not require retraining.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.60\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_4_language_head.png}
+\caption[Words as detectors]{Words as detectors: the language-grounded head compares each point with frozen CLIP word vectors, so trained and new words are scored the same way}
+\end{figure}
+
+\subsection{Design Principle 2: Interchangeable components around a fixed decision interface}
+
+The decision layer exposes one function, \emph{evaluate\_request(observation, action, configuration)}. Candidate actions can come from three interchangeable sources --- LLM words mapped to trained actions, LLM words scored in open vocabulary, or a scan of all 18 actions --- and the LLM itself is a pluggable backend selected by one string (\emph{ollama:gemma3:4b}, \emph{ollama:qwen2.5vl:7b} or \emph{gemini:\textless{}model\textgreater{}}), in the manner of the strategy pattern (Figure 3.11). The configuration file, with fitted weights and thresholds, is identified by a hash (954bbcf91900) recorded with every result, which makes ``retain the trust scores as is'' checkable rather than a promise. This is suitable because the project changed LLMs during development (the hosted model's quota was exhausted) without any change to the rest of the system.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.48\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_5_strategies.png}
+\caption[Interchangeable action sources and LLM backends around one fixed decision-layer interface]{Interchangeable action sources and LLM backends around one fixed decision-layer interface}
+\end{figure}
+
