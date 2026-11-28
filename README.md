@@ -85,6 +85,20 @@ Eight objects from outside the dataset (what the LLM saw, its answer, and the ac
 
 ![Unknown-object gallery](report/source/figures/fig6_unknown_gallery.png)
 
+**Where it fails, and why.** These are six types that the 3D models never saw: Mug, Laptop, Display, Faucet, Microwave and Scissors, all asymmetric. Each column is one object, and the rows show:
+1. the ground truth;
+2. what the 3D model marks on its own;
+3. what remains after LLM agreement.
+
+What the examples show:
+- **The laptop** gets *sit on*, because its silhouette looks like a chair. The LLM removes it, but *move* and *support* remain.
+- **The monitor** gets a wrong *contain*, which the LLM removes.
+- **The scissors** get nothing: the parts are too small, so the system defers.
+
+Across the whole set, small parts and misleading shapes (not symmetry) cause most failures. See report §6.7 and `scripts/21_agreement_threshold.py`.
+
+![Asymmetric hold-out: failures and the LLM filter](report/source/figures/fig6_asym_gallery.png)
+
 ## Repository layout
 
 ```
@@ -263,7 +277,7 @@ python scripts/03_train.py --model language --epochs 25 --num-points 1024 --sele
 | 109 held-out objects | `python scripts/19_unknown_eval.py --llm ollama:gemma3:4b --prompt vocab --view full_3d` | `unknown_eval_full_3d_*.json` |
 | ModelNet40 demo (Figs. 6.8–6.10) | `python scripts/18_unknown_affordance.py data/raw/modelnet40/demo/cup_0091.off --up z` | `outputs/unknown_affordance/` |
 | Agreement-threshold sweep (Fig. 6.11) | `python scripts/21_agreement_threshold.py --known` | `agreement_threshold_base.json` |
-| Asymmetric hold-out | `bash scripts/jobs/18_asymmetric_holdout.sh`, then `python scripts/21_agreement_threshold.py --set asym` | `unknown_eval_asym_*.json`, `agreement_threshold_asym.json` |
+| Asymmetric hold-out (Tables 6.16–6.17, Fig. 6.12) | `bash scripts/jobs/18_asymmetric_holdout.sh`, then `python scripts/21_agreement_threshold.py --set asym`; figure: `python report/source/make_visual_results.py asym` | `unknown_eval_asym_*.json`, `agreement_threshold_asym.json` |
 | 72 harder ModelNet40 meshes | `python scripts/22_modelnet_hard.py --per-class 4` | `modelnet_hard.json`, `outputs/modelnet_hard/` |
 | LLM repeatability | `python scripts/23_llm_repeatability.py --llm ollama:gemma3:4b --n 30` | `llm_repeatability_*.json` |
 

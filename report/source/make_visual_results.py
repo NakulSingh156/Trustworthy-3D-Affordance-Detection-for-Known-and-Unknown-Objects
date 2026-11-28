@@ -402,8 +402,99 @@ def fig_unknown_gallery():
     plt.close(fig)
 
 
+# ------------------------------------------------------------------------ asymmetric hold-out gallery
+ASYM_HELD = ["Mug", "Scissors", "Faucet", "Laptop", "Display", "Microwave"]
+ASYM_PICK = ["val_1339", "val_2212", "val_348", "val_277", "val_1088", "val_341"]   # see fig_asym_gallery docstring
+ACT_COL = {"contain": "#2a5d9f", "pourable": "#c2610c", "wrap_grasp": "#5b3f8f", "grasp": "#0f8b8d",
+           "sittable": "#1a7a4c", "support": "#8c564b", "move": "#d4a017", "displaY": "#d6458f", "press": "#555555",
+           "openable": "#9467bd", "cut": "#17becf", "stab": "#7a7a00", "layable": "#e377c2", "listen": "#ff7f0e"}
+
+
+def fig_asym_gallery():
+    """Six objects of the asymmetric hold-out set (types never seen by the *_asym models), with Qwen2.5-VL 7B.
+    For each type, the first validation object whose outcome is the most frequent one for that type in
+    outputs/logs/unknown_eval_asym_full_3d_qwen2_5vl_7b_vocab.json. The pipeline is rerun exactly as in
+    scripts/19_unknown_eval.py (same sampling order, cached LLM answer, models, config) and checked against
+    the saved per-object results before anything is drawn."""
+    from src.data.dataset import AffordanceDataset
+    from src.decision.config import load_config
+    from src.decision.discovery import discover, parse_llm
+    from src.models.open_vocab import OpenVocabEncoder, score_words
+    saved = {o["row"]: o for o in json.loads((OUT / "logs" / "unknown_eval_asym_full_3d_qwen2_5vl_7b_vocab.json")
+                                              .read_text())["objects"]}
+    ds = AffordanceDataset("val", num_points=1024, include_categories=ASYM_HELD)
+    lang, ref = model("language_asym", "language"), model("baseline_asym", "baseline")
+    enc, cfg = OpenVocabEncoder(), load_config()
+    cache = OUT / "unknown_eval" / "llm_cache" / "qwen2.5vl_7b"
+    got = {}
+    for i in range(len(ds)):                       # same order as the evaluation, so the same 1,024 points
+        it = ds[i]
+        name = f"val_{int(ds.index[i])}"
+        if name not in ASYM_PICK:
+            continue
+        xyz, gt = it["xyz"].numpy(), it["label"].numpy()
+        answer = json.loads((cache / f"{name}.json").read_text())["response"]
+        with torch.no_grad():
+            x = torch.from_numpy(xyz[None])
+            p18, r18 = offset_fix(lang(x).numpy(), W)[0], offset_fix(ref(x).numpy(), W)[0]
+        words = [r["llm_action"] for r in parse_llm(answer)]
+        lw = score_words(lang, xyz, enc.encode(words)) if words else None
+        res = discover(xyz, p18, r18, lw, answer, cfg, model="language", ref_model="baseline", view="full_3d",
+                       object_type=answer.get("object_type"), seen_in_training=False, meta={})
+        sv = saved[name]
+        scan = {a: res["scan"][a]["region_points"] for a in res["scan_supported"]}
+        final = {f["action"]: f["region_points"] for f in res["final_map"]}
+        assert sorted(scan) == sv["scan"] and sorted(final) == sorted(sv["final"]), (name, scan.keys(), sv)
+        got[name] = dict(xyz=xyz, gt=gt, cat=it["category"], llm=answer.get("object_type"), truth=sv["truth"],
+                         scan=scan, final=final)
+    fig, axes = plt.subplots(3, len(ASYM_PICK), figsize=(7.2, 4.3), gridspec_kw={"wspace": 0.02, "hspace": 0.55})
+    rows = ["Ground truth", "3D model alone", "After LLM agreement"]
+    for c, name in enumerate(ASYM_PICK):
+        g = got[name]
+        disp = lambda a: AFFORDANCE_DISPLAY[a]
+        # row 0: ground truth, one colour per true action (largest first so small parts stay visible)
+        col = np.full(len(g["xyz"]), FAINT, dtype=object)
+        for a in sorted(g["truth"], key=lambda a: -(g["gt"][:, AFFORDANCES.index(a)] >= 0.5).sum()):
+            col[g["gt"][:, AFFORDANCES.index(a)] >= 0.5] = ACT_COL.get(a, INK)
+        cloud(axes[0, c], g["xyz"], colors=col, s=1.0)
+        axes[0, c].set_title(f"{g['cat']}\nLLM: \u201c{g['llm'].lower()}\u201d", fontsize=6.8, pad=2)
+        for r, regs in ((1, g["scan"]), (2, g["final"])):
+            col = np.full(len(g["xyz"]), FAINT, dtype=object)
+            for a, pts in sorted(regs.items(), key=lambda kv: -len(kv[1])):
+                col[pts] = ACT_COL.get(a, INK)
+            cloud(axes[r, c], g["xyz"], colors=col, s=1.0)
+        # labels under each panel
+        def lines(ax, items, mark):
+            y = -1.16
+            if not items:
+                ax.text(0, y, "nothing marked", fontsize=5.6, color=MUTED, ha="center", va="top"); return
+            for a in items:
+                ok = a in g["truth"]
+                if mark:
+                    ax.text(-0.5, y, r"$\checkmark$" if ok else r"$\times$", fontsize=6.4, ha="center", va="top",
+                            color=GREEN if ok else RED, weight="bold")
+                    ax.text(-0.34, y, disp(a), fontsize=6.0, ha="left", va="top", color=ACT_COL.get(a, INK))
+                else:
+                    ax.text(0, y, disp(a), fontsize=6.0, ha="center", va="top", color=ACT_COL.get(a, INK))
+                y -= 0.3
+        lines(axes[0, c], g["truth"], False)
+        lines(axes[1, c], sorted(g["scan"]), True)
+        lines(axes[2, c], sorted(g["final"]), True)
+    fig.text(0.5, 0.005, r"$\checkmark$ true action of the object    $\times$ wrong action    (one colour per action; "
+             "Qwen2.5-VL 7B; 3D models never trained on these six types)", ha="center", fontsize=6.2,
+             color=MUTED)
+    for r, t in enumerate(rows):
+        axes[r, 0].text(-0.12, 0.5, t, transform=axes[r, 0].transAxes, rotation=90, ha="center", va="center",
+                        fontsize=7.0, weight="bold", color=MUTED)
+    fig.savefig(FIG / "fig6_asym_gallery.png", dpi=300, bbox_inches="tight", pad_inches=0.03, facecolor="white")
+    plt.close(fig)
+    for n in ASYM_PICK:
+        print(n, got[n]["cat"], got[n]["llm"], "truth", got[n]["truth"], "scan", sorted(got[n]["scan"]),
+              "final", sorted(got[n]["final"]))
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["network", "known", "unknown"]
+    which = sys.argv[1:] or ["network", "known", "unknown", "asym"]
     torch.set_grad_enabled(False)
     if "network" in which:
         fig_network()
@@ -411,4 +502,6 @@ if __name__ == "__main__":
         fig_known_gallery()
     if "unknown" in which:
         fig_unknown_gallery()
+    if "asym" in which:
+        fig_asym_gallery()
     print("ok")

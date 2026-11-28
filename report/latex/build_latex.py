@@ -220,8 +220,8 @@ class TexReport:
     def figure(self, path, caption, width=B.TEXT_W):
         self.fig_n += 1
         name = Path(path).name
-        if not (FIGS / name).exists():
-            shutil.copy(path, FIGS / name)
+        if not (FIGS / name).exists() or Path(path).read_bytes() != (FIGS / name).read_bytes():
+            shutil.copy(path, FIGS / name)          # also refresh a figure that was regenerated
         frac = WIDE_FIGS.get(name, 0.82 * min(width / B.TEXT_W, 1.0))
         tall = TALL_FIGS.get(name, 0.42)
         self.w(r"\begin{figure}[!htbp]" + "\n" + r"\centering" + "\n"

@@ -392,6 +392,14 @@ A second pair of models (\emph{baseline\_asym}, \emph{language\_asym}) was train
 
 \textbf{Here the LLM's answer matters most.} Because the final map keeps only actions that the LLM proposes, the LLM removes 113 of the 173 wrong actions the 3D model would have marked with Qwen (125 with Gemma) --- for example \emph{sit on} is never proposed for a laptop --- and the share of marked actions that are right rises from 21\% to 36\% (Qwen) and 38\% (Gemma). On the first, near-symmetric set the 3D model was already precise and the LLM changed little; on hard objects the agreement between the two is what keeps most wrong actions out. It is still not enough to act on: about two thirds of the actions that remain are wrong.
 
+Figure 6.12 shows these outcomes on six held-out objects, one per type (for each type, the first object whose outcome is the most common one for that type). On the mug the 3D model alone finds \emph{contain} and \emph{pour}, both right, but misses \emph{wrap grasp}. On the laptop it marks \emph{sit on}, \emph{move} and \emph{support}, all wrong; the LLM removes \emph{sit on}, but \emph{move} and \emph{support} remain. On the monitor the wrong \emph{contain} is removed and the true \emph{display} is never found. On the faucet \emph{grasp} is right, but \emph{display} is wrong and survives because the LLM also proposed it. The microwave is called a box, yet \emph{contain} is still right. On the scissors the blades and handles are too small for any point to reach 0.3, so nothing is marked and the system defers.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig6_asym_gallery.png}
+\caption[Unseen asymmetric types]{Unseen asymmetric types: ground truth, what the 3D model marks on its own, and what remains after the LLM agreement (Qwen2.5-VL 7B; a tick marks a true action, a cross a wrong one)}
+\end{figure}
+
 \textbf{Identification drops for box-like shapes.} Qwen names every mug and pair of scissors, but Gemma calls laptops box (14), chair (14), shoe (9), and both call most microwaves a box: without colour or texture a closed microwave is a box (Qwen 63\%, Gemma 29\%). \textbf{The trust score does not separate right from wrong} (mean trust 44.3 against 43.1); what protects the robot is the verdict: every region was capped at Conditionally Trusted by the unseen-type check C5, and none was rated Trusted.
 
 \subsection{Harder object types from outside the dataset}

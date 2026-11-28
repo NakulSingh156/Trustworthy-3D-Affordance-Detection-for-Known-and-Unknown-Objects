@@ -1559,6 +1559,18 @@ def robustness_results(R: Report):
                "first, near-symmetric set the 3D model was already precise and the LLM changed little; on hard objects "
                "the agreement between the two is what keeps most wrong actions out. It is still not enough to act on: "
                "about two thirds of the actions that remain are wrong.")
+        R.para("Figure 5.12 shows these outcomes on six held-out objects, one per type (for each type, the first object "
+               "whose outcome is the most common one for that type). On the mug the 3D model alone finds *contain* and "
+               "*pour*, both right, but misses *wrap grasp*. On the laptop it marks *sit on*, *move* and *support*, all "
+               "wrong; the LLM removes *sit on*, but *move* and *support* remain. On the monitor the wrong *contain* is "
+               "removed and the true *display* is never found. On the faucet *grasp* is right, but *display* is wrong and "
+               "survives because the LLM also proposed it. The microwave is called a box, yet *contain* is still right. On "
+               "the scissors the blades and handles are too small for any point to reach 0.3, so nothing is marked and "
+               "the system defers.")
+        R.figure(FIG / "fig6_asym_gallery.png", "Unseen asymmetric types: ground truth, what the 3D model marks on its "
+                 "own, and what remains after the LLM agreement (Qwen2.5-VL 7B; a tick marks a true action, a cross a "
+                 "wrong one)",
+                 width=6.3)
         R.para("**Identification drops for box-like shapes.** Qwen names every mug and pair of scissors, but Gemma calls "
                f"laptops {', '.join(f'{w} ({k})' for w, k in lap_g)}, and both call most microwaves a box: without colour "
                "or texture a closed microwave is a box (Qwen 63%, Gemma 29%). **The trust score does not separate right "

@@ -181,7 +181,14 @@ Hold-out set (test objects) & LLM & Identified & LLM recall & Objects with a map
 \end{tabular}}
 \end{table*}
 
-\textbf{Asymmetric types.} The asymmetric models reach the same validation AUC (0.976/0.975) as the first hold-out models, yet on their held-out types the 3D scan alone is right for only 21\% of what it marks. It transfers actions from similar silhouettes: \emph{sit on} for 39 of 42 laptops (an open laptop has the profile of a chair), \emph{contain} on monitors, nothing on scissors. Here the LLM's answer matters most: requiring agreement removes 125 of 173 wrong actions with Gemma and 113 with Qwen, raising the share of correct marked actions to 36--38\%. Identification drops for box-like shapes: without colour or texture a microwave, a radio or a closed laptop is a ``box'' (Gemma 29\%, Qwen 63\%). Trust scores of right and wrong regions are almost equal (44.3 vs.\ 43.1); what protects the robot is the verdict, which C5 caps at Conditionally Trusted, and no region on any unseen object was rated Trusted.
+\textbf{Asymmetric types.} The asymmetric models reach the same validation AUC (0.976/0.975) as the first hold-out models, yet on their held-out types the 3D scan alone is right for only 21\% of what it marks. It transfers actions from similar silhouettes: \emph{sit on} for 39 of 42 laptops (an open laptop has the profile of a chair), \emph{contain} on monitors, nothing on scissors (Fig.~\ref{fig:asym}). Here the LLM's answer matters most: requiring agreement removes 125 of 173 wrong actions with Gemma and 113 with Qwen, raising the share of correct marked actions to 36--38\%. Identification drops for box-like shapes: without colour or texture a microwave, a radio or a closed laptop is a ``box'' (Gemma 29\%, Qwen 63\%). Trust scores of right and wrong regions are almost equal (44.3 vs.\ 43.1); what protects the robot is the verdict, which C5 caps at Conditionally Trusted, and no region on any unseen object was rated Trusted.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig6_asym_gallery.png}
+\caption{Unseen asymmetric types (models trained without them; Qwen2.5-VL 7B), one object per type. Rows: ground truth, what the 3D model marks on its own, and what remains after LLM agreement. The laptop shows the silhouette failure (\emph{sit on}, removed by the LLM; \emph{move} and \emph{support} remain), the monitor a wrong \emph{contain} that the LLM removes, and the scissors the small-part failure (nothing reaches $p\geq0.3$, so the system defers).}
+\label{fig:asym}
+\end{figure*}
 
 \textbf{Objects from outside the dataset.} On 72 ModelNet40 meshes, Gemma names 46\% of the objects (vehicles, guitars and lamps almost always; sinks, bathtubs, radios and stairs almost never). Of 359 proposed actions the system keeps 36 on 27 objects, all Conditionally Trusted: mostly sensible (\emph{sit on} sofas, \emph{support} benches and desks, \emph{pour}/\emph{contain} cups), some not (\emph{move} on a laptop); for airplanes, guitars and people it defers on every action (Fig.~\ref{fig:qual}).
 
