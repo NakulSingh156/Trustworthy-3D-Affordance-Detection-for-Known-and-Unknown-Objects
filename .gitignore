@@ -1,0 +1,20 @@
+# datasets (download with the commands in README.md)
+data/
+# Python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+# experiment scratch
+outputs/smoke_runs/
+outputs/superseded/
+# LaTeX build artefacts
+report/latex/main.pdf
+report/latex/build.log
+report/latex/*.zip
+paper/paper.pdf
+paper/*.zip
+report/latex/Trustworthy_3D_Affordance_Final_Report.pdf

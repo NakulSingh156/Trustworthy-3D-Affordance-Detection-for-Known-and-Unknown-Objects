@@ -1,0 +1,11 @@
+# Core: training, evaluation, decision layer, unknown-object pipeline, tests.
+# Tested with Python 3.12 on macOS (Apple M1 Pro, PyTorch MPS backend); CUDA or CPU also work.
+torch==2.7.0
+numpy==2.4.6
+scipy==1.16.2
+scikit-learn==1.7.2
+open_clip_torch==3.3.0     # frozen CLIP ViT-B/32 (LAION-2B weights) for text and image features
+pillow==11.3.0
+matplotlib==3.11.1
+gdown==5.2.0               # 3D AffordanceNet download from Google Drive
+pytest==7.1.2
