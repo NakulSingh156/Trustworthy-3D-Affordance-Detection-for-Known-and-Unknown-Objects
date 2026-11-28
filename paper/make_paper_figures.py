@@ -92,43 +92,44 @@ def box(fig, x, y, w, h, title, body, color, fc):
     fig.add_artist(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.004,rounding_size=0.012",
                                   transform=fig.transFigure, fc=fc, ec=color, lw=0.9))
     fig.text(x + w / 2, y + h - 0.075, title, ha="center", va="top", weight="bold", fontsize=7.5, color=INK)
-    fig.text(x + w / 2, y + h - 0.21, body, ha="center", va="top", fontsize=6.6, color=INK, linespacing=1.25)
+    fig.text(x + w / 2, y + (h - 0.09) / 2, body, ha="center", va="center", fontsize=6.6, color=INK, linespacing=1.25)
 
 
 def overview():
-    fig = plt.figure(figsize=(7.16, 2.05))
-    # row 1: shared 3D path
-    fig.text(0.005, 0.93, "Known and unknown objects", fontsize=7, color=MUTED, style="italic")
-    y1, h = 0.50, 0.40
-    B = [("Point cloud", "1,024 points\n(complete or\none camera view)", BLUE, "#eaf1fb"),
-         ("DGCNN + language head", "point feature vs. frozen\nCLIP text vector of each\naction: $z = s\\cos(g(h_i), t_a) + b$", GREEN, "#e8f5ee"),
-         ("Offset calibration", "$p = \\sigma(z - \\log w_a)$\n$w_a$ = training class weight\nno data, no fitting", ORANGE, "#fdf0e2"),
-         ("Decision layer", "regions: $p \\geq 0.3$, $\\geq 20$ points;\ntrust score 0–100;\nsafety + evidence checks", PURPLE, "#f1ecf8"),
-         ("Verdict + explanation", "Trusted / Conditionally\nTrusted / Not Trusted /\nInsufficient Evidence", MUTED, "#f2f3f5")]
-    xs = [0.005, 0.185, 0.405, 0.6, 0.82]
-    ws = [0.155, 0.195, 0.17, 0.195, 0.175]
+    """End-to-end system architecture: the shared 3D path (top) and the unknown-object path (bottom)."""
+    fig = plt.figure(figsize=(7.16, 2.3))
+    fig.text(0.005, 0.955, "Known and unknown objects", fontsize=7, color=MUTED, style="italic")
+    y1, h = 0.50, 0.42
+    B = [("Point cloud", "1,024 points\n(complete object or\none camera view)", BLUE, "#eaf1fb"),
+         ("DGCNN encoder", "3 EdgeConv layers\n($k$ = 20) + global\nshape code; 512\nfeatures per point", BLUE, "#eaf1fb"),
+         ("Three scoring heads", "shape-only: 18 detectors\nlanguage: $s\\cos(g(h_i), t_a) + b$,\nfrozen CLIP text $t_a$\nvision-language: + image", GREEN, "#e8f5ee"),
+         ("Offset calibration", "$p = \\sigma(z - \\log w_a)$\n$w_a$ = training class\nweight; no data,\nno fitting", ORANGE, "#fdf0e2"),
+         ("Decision layer", "regions: $p \\geq 0.3$,\n$\\geq 20$ points; trust\nscore 0–100; checks\nC1–C3 + C4–C6", PURPLE, "#f1ecf8"),
+         ("Verdict", "Trusted / Cond.\nTrusted / Not Trusted /\nInsufficient Evidence\n+ explanation", MUTED, "#f2f3f5")]
+    ws = [0.128, 0.142, 0.19, 0.15, 0.16, 0.15]
+    xs = [0.005]
+    for w in ws[:-1]:
+        xs.append(xs[-1] + w + 0.0115)
     for (t, b, c, f), x, w in zip(B, xs, ws):
         box(fig, x, y1, w, h, t, b, c, f)
-    for i in range(4):
-        arrow(fig, xs[i] + ws[i] + 0.004, y1 + h / 2, xs[i + 1] - 0.004, y1 + h / 2)
-    # row 2: unknown-object front end
-    fig.text(0.10, 0.40, "Unknown objects only", fontsize=7, color=MUTED, style="italic")
+    for i in range(5):
+        arrow(fig, xs[i] + ws[i] + 0.002, y1 + h / 2, xs[i + 1] - 0.002, y1 + h / 2)
+    # bottom row: unknown-object front end
+    fig.text(xs[3] + ws[3] / 2, 0.07, "unknown objects only", fontsize=7, color=MUTED, style="italic", ha="center")
     y2, h2 = 0.02, 0.33
-    C = [("4 depth renders", "front, side, top, 3/4", BLUE, "#eaf1fb"),
-         ("Local vision LLM", "Gemma 3 4B / Qwen2.5-VL 7B\nobject name + ≤ 6 actions", RED, "#fbecec"),
-         ("Words → actions", "alias map to 18 actions;\nraw words CLIP-encoded", ORANGE, "#fdf0e2"),
-         ("Agreement", "final map = LLM-proposed\nactions with 3D support", PURPLE, "#f1ecf8")]
-    xs2 = [0.005, 0.185, 0.405, 0.6]
-    ws2 = [0.155, 0.195, 0.17, 0.195]
-    for (t, b, c, f), x, w in zip(C, xs2, ws2):
-        box(fig, x, y2, w, h2, t, b, c, f)
-    for i in range(3):
-        arrow(fig, xs2[i] + ws2[i] + 0.004, y2 + h2 / 2, xs2[i + 1] - 0.004, y2 + h2 / 2)
-    arrow(fig, 0.0825, y1 - 0.005, 0.0825, y2 + h2 + 0.005)            # cloud -> renders
-    arrow(fig, 0.45, y2 + h2 + 0.005, 0.33, y1 - 0.005)                 # words -> language head
-    arrow(fig, 0.6975, y2 + h2 + 0.005, 0.6975, y1 - 0.005)             # agreement <-> decision
-    arrow(fig, 0.795 + 0.004, y2 + h2 / 2, 0.86, y1 - 0.005)            # agreement -> output
-    fig.text(0.405, 0.425, "words", fontsize=6, color=MUTED, va="center")
+    C = [(0, "4 depth renders", "front, side, top, 3/4", BLUE, "#eaf1fb"),
+         (1, "Local vision LLM", "Gemma 3 4B or\nQwen2.5-VL 7B:\nobject + up to 6 actions", RED, "#fbecec"),
+         (2, "Words to actions", "alias map to the 18 actions;\nraw words scored directly", ORANGE, "#fdf0e2"),
+         (4, "Agreement", "keep an LLM action only\nif it has a 3D region", PURPLE, "#f1ecf8")]
+    for k, t, b, c, f in C:
+        box(fig, xs[k], y2, ws[k], h2, t, b, c, f)
+    arrow(fig, xs[0] + ws[0] + 0.002, y2 + h2 / 2, xs[1] - 0.002, y2 + h2 / 2)
+    arrow(fig, xs[1] + ws[1] + 0.002, y2 + h2 / 2, xs[2] - 0.002, y2 + h2 / 2)
+    arrow(fig, xs[2] + ws[2] + 0.002, y2 + h2 / 2, xs[4] - 0.002, y2 + h2 / 2)
+    arrow(fig, xs[0] + ws[0] / 2, y1 - 0.004, xs[0] + ws[0] / 2, y2 + h2 + 0.004)            # cloud -> renders
+    arrow(fig, xs[2] + ws[2] / 2, y2 + h2 + 0.004, xs[2] + ws[2] / 2, y1 - 0.004)            # words -> heads
+    arrow(fig, xs[4] + ws[4] / 2, y1 - 0.004, xs[4] + ws[4] / 2, y2 + h2 + 0.004)            # decision -> agreement
+    arrow(fig, xs[4] + ws[4] + 0.002, y2 + h2 / 2, xs[5] + ws[5] / 2, y1 - 0.004)            # agreement -> verdict
     fig.savefig(OUT / "fig2_overview.pdf", bbox_inches="tight", pad_inches=0.02)
     fig.savefig(OUT / "fig2_overview.png", dpi=200, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
