@@ -1,0 +1,38 @@
+LLM: qwen2.5vl:7b (Ollama, local)
+109 unknown objects (single_view): {'Knife': 31, 'Bowl': 18, 'Bottle': 41, 'Mug': 19}
+  10/109 objects (22s)
+  20/109 objects (36s)
+  30/109 objects (49s)
+  40/109 objects (64s)
+  50/109 objects (77s)
+  60/109 objects (89s)
+  70/109 objects (103s)
+  80/109 objects (116s)
+  90/109 objects (129s)
+  100/109 objects (142s)
+
+==========================================================================================
+1. OBJECT IDENTIFICATION (qwen2.5vl:7b (Ollama, local))
+   Knife    90%
+   Mug      95%
+   Bowl     61%
+   Bottle   88%
+   all      85%
+   Knife    named as: [('knife', 21), ('sword', 7), ('pen', 1), ('screwdriver', 1), ('scissors', 1)]
+   Mug      named as: [('mug', 16), ('cup', 2), ('key', 1)]
+   Bowl     named as: [('bowl', 11), ('ring', 3), ('plate', 1), ('cup', 1), ('pillow', 1)]
+   Bottle   named as: [('bottle', 35), ('can', 2), ('spray bottle', 1), ('cup', 1), ('hat', 1)]
+2. AFFORDANCE RELEVANCE (vs ground-truth actions of each object)
+   scan (no LLM)                  precision 0.14  recall 0.13  actions/object 0.5
+   oracle (perfect LLM) ∩ scan    precision 0.18  recall 0.13  actions/object 0.3
+   LLM proposals                  precision 0.39  recall 0.76  actions/object 5.9
+   LLM ∩ scan (final map)         precision 0.14  recall 0.12  actions/object 0.4
+3. REGION QUALITY (region correct = >= 50% of its points truly afford the action)
+   all supported regions (scan)   n   54  mean precision 0.12  correct 6%  mean trust 42.2  {'Conditionally Trusted': 54}
+   regions for true actions       n   28  mean precision 0.23  correct 11%  mean trust 41.4  {'Conditionally Trusted': 28}
+   regions for false actions      n   26  mean precision 0.00  correct 0%  mean trust 43.1  {'Conditionally Trusted': 26}
+   final map (LLM ∩ scan)         n   42  mean precision 0.15  correct 7%  mean trust 42.9  {'Conditionally Trusted': 42}
+   open vocabulary: {'llm_words': 649, 'mapped_words': 645, 'unmapped_words': 4, 'supported_rate_mapped': 0.027906976744186046, 'supported_rate_unmapped': 0.0, 'mean_iou_with_mapped_region': 0.9025346349353904, 'precision_vs_truth': 0.30707648035743806}
+4. TRUST LAYER: config 954bbcf91900 — decision code and configuration unchanged; unknown objects are marked unseen, so verdicts are capped at Conditionally Trusted (C5)
+
+[saved] outputs/logs/unknown_eval_single_view_qwen2_5vl_7b_vocab.json  (155s)

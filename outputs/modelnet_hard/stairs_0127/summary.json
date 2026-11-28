@@ -1,0 +1,72 @@
+{
+  "input": "data/raw/modelnet40/hard/stairs_0127.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "chair",
+  "llm_summary": "The point cloud shows a chair with a backrest and a seat, consistent with a typical chair design. The views provide sufficient detail to confirm this.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "Seat - to raise the chair",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Backrest - to provide stability",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "Leg - to move the chair",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Seat - to rest on",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "Leg - to move the chair",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "sit on",
+      "rationale": "Seat - to occupy the chair",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    }
+  ],
+  "supported": [
+    {
+      "label": "sit on",
+      "source": "mapped",
+      "llm_word": "sit on",
+      "trust": 46.51,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 0.60",
+      "n_points": 153
+    }
+  ],
+  "deferred": [
+    "lift",
+    "support",
+    "grasp",
+    "lay on",
+    "push"
+  ],
+  "scan_supported_without_llm": [
+    "sittable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

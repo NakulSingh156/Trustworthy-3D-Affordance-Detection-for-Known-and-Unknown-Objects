@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a wider top, resembling a bottle shape, and is composed of numerous small points, suggesting it is a 3D model of a bottle.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top part of the object is wider and could be used to hold or grip the bottle.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The top part of the object is wider and could be the opening of a bottle, which a robot could open.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The object has a cylindrical shape and the wider top could be used to pour liquid into a container.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object could be displayed on a shelf or stand, showcasing its design.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The object could be used to support or hold another object, such as a small container or a piece of equipment.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The object could be moved from one location to another, such as from a production line to a packaging area.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a wider top, resembling a bottle shape, and is composed of numerous small points, suggesting it is a 3D model of a bottle.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top part of the object is wider and could be used to hold or grip the bottle."
+      },
+      {
+        "action": "open",
+        "rationale": "The top part of the object is wider and could be the opening of a bottle, which a robot could open."
+      },
+      {
+        "action": "pour",
+        "rationale": "The object has a cylindrical shape and the wider top could be used to pour liquid into a container."
+      },
+      {
+        "action": "display",
+        "rationale": "The object could be displayed on a shelf or stand, showcasing its design."
+      },
+      {
+        "action": "support",
+        "rationale": "The object could be used to support or hold another object, such as a small container or a piece of equipment."
+      },
+      {
+        "action": "move",
+        "rationale": "The object could be moved from one location to another, such as from a production line to a packaging area."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.4,
+  "time": "2026-11-19 17:38:55"
+}

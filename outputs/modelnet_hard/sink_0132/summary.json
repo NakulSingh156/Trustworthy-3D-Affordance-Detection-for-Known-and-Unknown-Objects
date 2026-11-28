@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/sink_0132.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "sink",
+  "llm_summary": "The rendering shows a sink with a basin, faucet, and drain. The 3/4 view clearly reveals the basin shape and the faucet's position.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Faucet - to manipulate and turn it",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Basin - to hold water or objects",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "pour",
+      "rationale": "Faucet - to dispense water",
+      "mapped_to": "pourable",
+      "resolved_to": "pourable"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Basin - to move it",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Basin - to place it on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Faucet - to stabilize it",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "contain",
+    "pour",
+    "lift",
+    "lay on",
+    "support"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

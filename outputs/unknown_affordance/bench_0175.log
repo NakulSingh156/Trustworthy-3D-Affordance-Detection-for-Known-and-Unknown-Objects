@@ -1,0 +1,8 @@
+{
+  "llm_object": "Box",
+  "supported": [],
+  "scan_supported_without_llm": [
+    "support"
+  ]
+}
+[saved] outputs/unknown_affordance_base/bench_0175/ (views.png, affordance_map.png, explanations.txt, summary.json)

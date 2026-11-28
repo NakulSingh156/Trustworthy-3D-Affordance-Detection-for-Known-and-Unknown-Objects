@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"sword\",\n  \"summary\": \"The object has a long, narrow shape with a handle and a crossguard, typical of a sword.\",\n  \"affordances\": [\n    {\n      \"action\": \"stab\",\n      \"rationale\": \"The long, narrow blade is suitable for piercing.\"\n    },\n    {\n      \"action\": \"slash\",\n      \"rationale\": \"The crossguard provides protection for the hand while the blade can be used for cutting.\"\n    },\n    {\n      \"action\": \"block\",\n      \"rationale\": \"The crossguard can be used to block attacks.\"\n    },\n    {\n      \"action\": \"parry\",\n      \"rationale\": \"The crossguard can be used to deflect incoming attacks.\"\n    },\n    {\n      \"action\": \"thrust\",\n      \"rationale\": \"The long blade can be used to drive forward with force.\"\n    },\n    {\n      \"action\": \"swing\",\n      \"rationale\": \"The sword can be swung to strike or cut.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "sword",
+    "summary": "The object has a long, narrow shape with a handle and a crossguard, typical of a sword.",
+    "affordances": [
+      {
+        "action": "stab",
+        "rationale": "The long, narrow blade is suitable for piercing."
+      },
+      {
+        "action": "slash",
+        "rationale": "The crossguard provides protection for the hand while the blade can be used for cutting."
+      },
+      {
+        "action": "block",
+        "rationale": "The crossguard can be used to block attacks."
+      },
+      {
+        "action": "parry",
+        "rationale": "The crossguard can be used to deflect incoming attacks."
+      },
+      {
+        "action": "thrust",
+        "rationale": "The long blade can be used to drive forward with force."
+      },
+      {
+        "action": "swing",
+        "rationale": "The sword can be swung to strike or cut."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.6,
+  "time": "2026-11-19 17:56:03"
+}

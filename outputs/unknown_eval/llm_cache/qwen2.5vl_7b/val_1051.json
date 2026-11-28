@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical body with a wider top, resembling a bottle shape.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle shape suggests it could be held and manipulated by a robot.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The top part of the bottle could be used to hold or store something.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The bottle shape allows for a stable grip and lifting action.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The top part of the bottle could be designed to open, allowing access to its contents.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bottle shape is commonly used for display purposes, such as in retail or advertising.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The bottle shape can be used to support or hold other objects, especially if it is filled with liquid.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical body with a wider top, resembling a bottle shape.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle shape suggests it could be held and manipulated by a robot."
+      },
+      {
+        "action": "contain",
+        "rationale": "The top part of the bottle could be used to hold or store something."
+      },
+      {
+        "action": "lift",
+        "rationale": "The bottle shape allows for a stable grip and lifting action."
+      },
+      {
+        "action": "open",
+        "rationale": "The top part of the bottle could be designed to open, allowing access to its contents."
+      },
+      {
+        "action": "display",
+        "rationale": "The bottle shape is commonly used for display purposes, such as in retail or advertising."
+      },
+      {
+        "action": "support",
+        "rationale": "The bottle shape can be used to support or hold other objects, especially if it is filled with liquid."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.8,
+  "time": "2026-11-19 17:31:57"
+}

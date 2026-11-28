@@ -1,0 +1,16 @@
+checkpoint: twopath_v2_1024 (epoch 16)
+Traceback (most recent call last):
+  File "scripts/07_threshold_sweep.py", line 117, in <module>
+    main()
+  File "scripts/07_threshold_sweep.py", line 59, in main
+    model.load_state_dict(ck["model"])
+  File "lib/python3.12/site-packages/torch/nn/modules/module.py", line 2593, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for TwoPathAffordanceNet:
+	Unexpected key(s) in state_dict: "anchor_u", "anchor_v", "proj_a.7.weight", "proj_a.7.bias", "proj_a.3.weight", "proj_a.4.running_mean", "proj_a.4.running_var", "proj_a.4.num_batches_tracked". 
+	size mismatch for proj_a.0.weight: copying a param with shape torch.Size([512, 512, 1]) from checkpoint, the shape in current model is torch.Size([256, 512, 1]).
+	size mismatch for proj_a.1.weight: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([256]).
+	size mismatch for proj_a.1.bias: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([256]).
+	size mismatch for proj_a.1.running_mean: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([256]).
+	size mismatch for proj_a.1.running_var: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([256]).
+	size mismatch for proj_a.4.weight: copying a param with shape torch.Size([512]) from checkpoint, the shape in current model is torch.Size([512, 256, 1]).

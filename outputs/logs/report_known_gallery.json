@@ -1,0 +1,62 @@
+[
+ {
+  "category": "Mug",
+  "action": "grasp",
+  "val_index": 1344,
+  "shape_id": "ec846432f3ebedf0a6f32a8797e3b9e9",
+  "gt_points": 51,
+  "mean_p_on_gt_lang_cal": 0.09966542571783066,
+  "mean_p_off_gt_lang_cal": 0.006102131679654121,
+  "mean_p_off_gt_lang_raw": 0.21859478950500488
+ },
+ {
+  "category": "Knife",
+  "action": "cut",
+  "val_index": 216,
+  "shape_id": "3ef87a241213eb129f30f02514717f00",
+  "gt_points": 43,
+  "mean_p_on_gt_lang_cal": 0.33032646775245667,
+  "mean_p_off_gt_lang_cal": 0.048958588391542435,
+  "mean_p_off_gt_lang_raw": 0.5216720700263977
+ },
+ {
+  "category": "Chair",
+  "action": "sittable",
+  "val_index": 433,
+  "shape_id": "eeafc14e4e0db2ca3b481215325f1515",
+  "gt_points": 81,
+  "mean_p_on_gt_lang_cal": 0.526436984539032,
+  "mean_p_off_gt_lang_cal": 0.10396262258291245,
+  "mean_p_off_gt_lang_raw": 0.4575391709804535
+ },
+ {
+  "category": "Bottle",
+  "action": "pourable",
+  "val_index": 1044,
+  "shape_id": "542223f09a872e973858be97087c26ec",
+  "gt_points": 80,
+  "mean_p_on_gt_lang_cal": 0.30679556727409363,
+  "mean_p_off_gt_lang_cal": 0.14400751888751984,
+  "mean_p_off_gt_lang_raw": 0.8025511503219604
+ },
+ {
+  "category": "Earphone",
+  "action": "listen",
+  "val_index": 91,
+  "shape_id": "6bf1559769018cbb354b166143712fb3",
+  "gt_points": 68,
+  "mean_p_on_gt_lang_cal": 0.23574647307395935,
+  "mean_p_off_gt_lang_cal": 0.10498527437448502,
+  "mean_p_off_gt_lang_raw": 0.6692563891410828
+ },
+ {
+  "category": "Laptop",
+  "action": "displaY",
+  "val_index": 2212,
+  "shape_id": "f72dc1ffeae0168aadcfd37206a0d18b",
+  "gt_points": 169,
+  "mean_p_on_gt_lang_cal": 0.2748801112174988,
+  "mean_p_off_gt_lang_cal": 0.08372217416763306,
+  "mean_p_off_gt_lang_raw": 0.5620981454849243
+ }
+]

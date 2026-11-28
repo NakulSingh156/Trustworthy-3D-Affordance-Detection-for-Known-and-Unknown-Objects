@@ -1,0 +1,402 @@
+72 meshes from 18 classes
+  [1/72] airplane_0627: ok
+  [2/72] airplane_0628: ok
+  [3/72] airplane_0629: ok
+  [4/72] airplane_0630: ok
+  [5/72] car_0198: ok
+  [6/72] car_0199: ok
+  [7/72] car_0200: ok
+  [8/72] car_0201: ok
+  [9/72] guitar_0156: ok
+  [10/72] guitar_0157: ok
+  [11/72] guitar_0158: ok
+  [12/72] guitar_0159: ok
+  [13/72] piano_0232: ok
+  [14/72] piano_0233: ok
+  [15/72] piano_0234: ok
+  [16/72] piano_0235: ok
+  [17/72] toilet_0345: ok
+  [18/72] toilet_0346: ok
+  [19/72] toilet_0347: ok
+  [20/72] toilet_0348: ok
+  [21/72] sink_0129: ok
+  [22/72] sink_0130: ok
+  [23/72] sink_0131: ok
+  [24/72] sink_0132: ok
+  [25/72] bathtub_0107: ok
+  [26/72] bathtub_0108: ok
+  [27/72] bathtub_0109: ok
+  [28/72] bathtub_0110: ok
+  [29/72] lamp_0125: ok
+  [30/72] lamp_0126: ok
+  [31/72] lamp_0127: ok
+  [32/72] lamp_0128: ok
+  [33/72] radio_0105: ok
+  [34/72] radio_0106: ok
+  [35/72] radio_0107: ok
+  [36/72] radio_0108: ok
+  [37/72] range_hood_0116: ok
+  [38/72] range_hood_0117: ok
+  [39/72] range_hood_0118: ok
+  [40/72] range_hood_0119: ok
+  [41/72] person_0089: ok
+  [42/72] person_0090: ok
+  [43/72] person_0091: ok
+  [44/72] person_0092: ok
+  [45/72] stairs_0125: ok
+  [46/72] stairs_0126: ok
+  [47/72] stairs_0127: ok
+  [48/72] stairs_0128: ok
+  [49/72] sofa_0681: ok
+  [50/72] sofa_0682: ok
+  [51/72] sofa_0683: ok
+  [52/72] sofa_0684: ok
+  [53/72] bench_0174: ok
+  [54/72] bench_0175: ok
+  [55/72] bench_0176: ok
+  [56/72] bench_0177: ok
+  [57/72] desk_0201: ok
+  [58/72] desk_0202: ok
+  [59/72] desk_0203: ok
+  [60/72] desk_0204: ok
+  [61/72] cup_0080: ok
+  [62/72] cup_0081: ok
+  [63/72] cup_0082: ok
+  [64/72] cup_0083: ok
+  [65/72] laptop_0150: ok
+  [66/72] laptop_0151: ok
+  [67/72] laptop_0152: ok
+  [68/72] laptop_0153: ok
+  [69/72] monitor_0466: ok
+  [70/72] monitor_0467: ok
+  [71/72] monitor_0468: ok
+  [72/72] monitor_0469: ok
+{
+ "objects": 72,
+ "identified": 0.4583333333333333,
+ "identified_novel_types": 0.4666666666666667,
+ "objects_with_map": 27,
+ "actions_proposed": 359,
+ "actions_kept": 36,
+ "verdicts": {
+  "Conditionally Trusted": 36
+ },
+ "kept_action_counts": {
+  "support": 9,
+  "wrap grasp": 7,
+  "contain": 7,
+  "pour": 5,
+  "sit on": 5,
+  "lay on": 2,
+  "move": 1
+ },
+ "per_class": {
+  "airplane": {
+   "n": 4,
+   "identified": 3,
+   "with_map": 0,
+   "names": [
+    [
+     "Airplane",
+     2
+    ],
+    [
+     "airplane",
+     1
+    ],
+    [
+     "Boeing B-52 Stratofortress",
+     1
+    ]
+   ]
+  },
+  "car": {
+   "n": 4,
+   "identified": 4,
+   "with_map": 1,
+   "names": [
+    [
+     "car",
+     4
+    ]
+   ]
+  },
+  "guitar": {
+   "n": 4,
+   "identified": 4,
+   "with_map": 0,
+   "names": [
+    [
+     "guitar",
+     4
+    ]
+   ]
+  },
+  "piano": {
+   "n": 4,
+   "identified": 2,
+   "with_map": 2,
+   "names": [
+    [
+     "chair",
+     2
+    ],
+    [
+     "piano",
+     1
+    ],
+    [
+     "Piano",
+     1
+    ]
+   ]
+  },
+  "toilet": {
+   "n": 4,
+   "identified": 3,
+   "with_map": 1,
+   "names": [
+    [
+     "toilet",
+     3
+    ],
+    [
+     "chair",
+     1
+    ]
+   ]
+  },
+  "sink": {
+   "n": 4,
+   "identified": 1,
+   "with_map": 1,
+   "names": [
+    [
+     "Box",
+     3
+    ],
+    [
+     "sink",
+     1
+    ]
+   ]
+  },
+  "bathtub": {
+   "n": 4,
+   "identified": 0,
+   "with_map": 2,
+   "names": [
+    [
+     "sink",
+     1
+    ],
+    [
+     "Brick",
+     1
+    ],
+    [
+     "Tablet",
+     1
+    ]
+   ]
+  },
+  "lamp": {
+   "n": 4,
+   "identified": 4,
+   "with_map": 2,
+   "names": [
+    [
+     "Lamp",
+     4
+    ]
+   ]
+  },
+  "radio": {
+   "n": 4,
+   "identified": 0,
+   "with_map": 2,
+   "names": [
+    [
+     "Box",
+     1
+    ],
+    [
+     "Remote Control",
+     1
+    ],
+    [
+     "remote",
+     1
+    ]
+   ]
+  },
+  "range_hood": {
+   "n": 4,
+   "identified": 0,
+   "with_map": 0,
+   "names": [
+    [
+     "Box",
+     2
+    ],
+    [
+     "chair",
+     1
+    ],
+    [
+     "Fruit Bowl",
+     1
+    ]
+   ]
+  },
+  "person": {
+   "n": 4,
+   "identified": 2,
+   "with_map": 0,
+   "names": [
+    [
+     "Person",
+     1
+    ],
+    [
+     "Santa",
+     1
+    ],
+    [
+     "statue",
+     1
+    ]
+   ]
+  },
+  "stairs": {
+   "n": 4,
+   "identified": 0,
+   "with_map": 2,
+   "names": [
+    [
+     "box",
+     1
+    ],
+    [
+     "Skull",
+     1
+    ],
+    [
+     "chair",
+     1
+    ]
+   ]
+  },
+  "sofa": {
+   "n": 4,
+   "identified": 0,
+   "with_map": 3,
+   "names": [
+    [
+     "chair",
+     2
+    ],
+    [
+     "armchair",
+     1
+    ],
+    [
+     "Bench",
+     1
+    ]
+   ]
+  },
+  "bench": {
+   "n": 4,
+   "identified": 2,
+   "with_map": 3,
+   "names": [
+    [
+     "bench",
+     2
+    ],
+    [
+     "table",
+     1
+    ],
+    [
+     "Box",
+     1
+    ]
+   ]
+  },
+  "desk": {
+   "n": 4,
+   "identified": 3,
+   "with_map": 2,
+   "names": [
+    [
+     "desk",
+     2
+    ],
+    [
+     "table",
+     1
+    ],
+    [
+     "chair",
+     1
+    ]
+   ]
+  },
+  "cup": {
+   "n": 4,
+   "identified": 3,
+   "with_map": 4,
+   "names": [
+    [
+     "mug",
+     2
+    ],
+    [
+     "glass",
+     1
+    ],
+    [
+     "Cup",
+     1
+    ]
+   ]
+  },
+  "laptop": {
+   "n": 4,
+   "identified": 0,
+   "with_map": 2,
+   "names": [
+    [
+     "box",
+     3
+    ],
+    [
+     "Box",
+     1
+    ]
+   ]
+  },
+  "monitor": {
+   "n": 4,
+   "identified": 2,
+   "with_map": 0,
+   "names": [
+    [
+     "monitor",
+     2
+    ],
+    [
+     "IBeam",
+     1
+    ],
+    [
+     "Speaker",
+     1
+    ]
+   ]
+  }
+ }
+}
+[saved] outputs/logs/modelnet_hard.json

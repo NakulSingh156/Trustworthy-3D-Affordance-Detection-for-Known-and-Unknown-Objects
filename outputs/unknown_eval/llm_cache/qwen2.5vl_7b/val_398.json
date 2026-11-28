@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bed\",\n  \"summary\": \"The object has a rectangular shape with a flat surface and legs, resembling a bed frame.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface, which could be used to grasp or hold items.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The legs suggest it is designed to support a weight, like a bed frame.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The legs allow for lifting the object, which is a common action for moving furniture.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows a flat surface that could be used to display items.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The side view shows a rectangular shape that could be pushed along a surface.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The side view shows a rectangular shape that could be pulled along a surface.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bed",
+    "summary": "The object has a rectangular shape with a flat surface and legs, resembling a bed frame.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface, which could be used to grasp or hold items."
+      },
+      {
+        "action": "support",
+        "rationale": "The legs suggest it is designed to support a weight, like a bed frame."
+      },
+      {
+        "action": "lift",
+        "rationale": "The legs allow for lifting the object, which is a common action for moving furniture."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows a flat surface that could be used to display items."
+      },
+      {
+        "action": "push",
+        "rationale": "The side view shows a rectangular shape that could be pushed along a surface."
+      },
+      {
+        "action": "pull",
+        "rationale": "The side view shows a rectangular shape that could be pulled along a surface."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.8,
+  "time": "2026-11-26 08:38:55"
+}

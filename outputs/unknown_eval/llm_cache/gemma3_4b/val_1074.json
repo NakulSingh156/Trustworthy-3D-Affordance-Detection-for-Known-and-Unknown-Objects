@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"bottle\",\"summary\":\"The rendering shows a bottle with a typical cylindrical shape and a rounded base, consistent with a beverage container.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The robot can grasp the bottle by its body,\"}, {\"action\":\"lift\",\"rationale\":\"The robot can lift the bottle to a higher position,\"}, {\"action\":\"pour\",\"rationale\":\"The robot can pour the contents of the bottle,\"}, {\"action\":\"contain\",\"rationale\":\"The robot can contain the bottle's contents,\"}, {\"action\":\"lay on\",\"rationale\":\"The robot can lay the bottle on a surface,\"}, {\"action\":\"display\",\"rationale\":\"The robot can display the bottle.\"}]}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The rendering shows a bottle with a typical cylindrical shape and a rounded base, consistent with a beverage container.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The robot can grasp the bottle by its body,"
+      },
+      {
+        "action": "lift",
+        "rationale": "The robot can lift the bottle to a higher position,"
+      },
+      {
+        "action": "pour",
+        "rationale": "The robot can pour the contents of the bottle,"
+      },
+      {
+        "action": "contain",
+        "rationale": "The robot can contain the bottle's contents,"
+      },
+      {
+        "action": "lay on",
+        "rationale": "The robot can lay the bottle on a surface,"
+      },
+      {
+        "action": "display",
+        "rationale": "The robot can display the bottle."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.6,
+  "time": "2026-11-19 19:23:10"
+}

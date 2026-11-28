@@ -1,0 +1,33 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"chair\",\"summary\":\"The object appears to be a simple, slightly curved chair with a backrest.\",\"affordances\":[{\"action\":\"sit on\",\"rationale\":\"The chair's shape and size suggest it is designed for sitting.\"},{\"action\":\"lift\",\"rationale\":\"The chair's shape and size suggest it can be lifted.\"},{\"action\":\"support\",\"rationale\":\"The chair's shape and size suggest it can be used to support objects or people.\"},{\"action\":\"lay on\",\"rationale\":\"The chair's shape and size suggest it can be used to lay on.\"}]}",
+  "response": {
+    "object_type": "chair",
+    "summary": "The object appears to be a simple, slightly curved chair with a backrest.",
+    "affordances": [
+      {
+        "action": "sit on",
+        "rationale": "The chair's shape and size suggest it is designed for sitting."
+      },
+      {
+        "action": "lift",
+        "rationale": "The chair's shape and size suggest it can be lifted."
+      },
+      {
+        "action": "support",
+        "rationale": "The chair's shape and size suggest it can be used to support objects or people."
+      },
+      {
+        "action": "lay on",
+        "rationale": "The chair's shape and size suggest it can be used to lay on."
+      }
+    ],
+    "_seed": 1
+  },
+  "seconds": 17.6,
+  "time": "2026-11-26 07:53:09"
+}

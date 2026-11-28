@@ -1,0 +1,5 @@
+[job-18] training baseline_asym (held out: Mug Scissors Faucet Laptop Display Microwave) at Thu Nov 26 00:36:56 IST 2026
+[job-18] training language_asym (held out: Mug Scissors Faucet Laptop Display Microwave) at Thu Nov 26 03:46:23 IST 2026
+[job-18] unknown-object eval, asymmetric hold-out, ollama:gemma3:4b at Thu Nov 26 07:12:13 IST 2026
+[job-18] unknown-object eval, asymmetric hold-out, ollama:qwen2.5vl:7b at Thu Nov 26 07:57:20 IST 2026
+[job-18] done at Thu Nov 26 09:11:39 IST 2026

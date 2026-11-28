@@ -1,0 +1,17 @@
+{
+  "model": "gemini-3-flash-preview",
+  "object": "val_1044",
+  "category": "Bottle",
+  "secs": 5.526233196258545,
+  "object_type": "jar",
+  "actions": [
+    "grasp",
+    "lift",
+    "contain",
+    "open",
+    "move",
+    "pour"
+  ],
+  "error": null,
+  "identified": false
+}

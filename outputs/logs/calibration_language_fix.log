@@ -1,0 +1,34 @@
+language_fix (epoch 14) — collecting logits ...
+fit 1143 shapes | test 1142 shapes (alternating, all categories)
+
+variant             ECE  mIoU@0.5  mIoU@best      AUC
+uncalibrated     0.0879    0.0820     0.1887   0.9734
+temp-global      0.0974    0.0820     0.1918   0.9734
+temp-channel     0.0908    0.0820     0.1844   0.9734
+prior-shift      0.0080    0.0365     0.1942   0.9734
+platt            0.0009    0.0521     0.1931   0.9734
+
+  0.5-vs-best gap: uncalibrated 2.30x  ->  prior-shift 5.32x
+  AUC is unchanged by construction — monotone maps cannot reorder points.
+
+  affordance    log w (predicted)  platt shift (fitted)  platt scale  best thr after shift
+  grasp                      3.91                 -4.76         1.14                  0.15
+  contain                    3.91                 -4.92         1.35                  0.20
+  lift                       3.91                 -3.61         1.36                  0.05
+  open                       3.91                 -4.44         1.20                  0.15
+  lay on                     3.91                 -3.56         0.86                  0.35
+  sit on                     3.50                 -6.51         1.97                  0.40
+  support                    3.06                 -5.48         1.61                  0.40
+  wrap grasp                 3.91                 -5.26         1.05                  0.25
+  pour                       3.91                 -6.26         1.56                  0.30
+  move                       2.95                 -4.20         1.31                  0.25
+  display                    3.91                 -4.47         1.30                  0.20
+  push                       3.91                 -6.32         1.45                  0.15
+  pull                       3.91                 -6.66         1.00                  0.10
+  listen                     3.91                 -4.60         0.95                  0.20
+  wear                       3.91                 -4.82         0.76                  0.15
+  press                      3.91                 -4.76         1.36                  0.15
+  cut                        3.91                 -6.21         1.60                  0.25
+  stab                       3.91                 -6.05         2.49                  0.15
+
+[saved] outputs/logs/language_fix_calibration.json

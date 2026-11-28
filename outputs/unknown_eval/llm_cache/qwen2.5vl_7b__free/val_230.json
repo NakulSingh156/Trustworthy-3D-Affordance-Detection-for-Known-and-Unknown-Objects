@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"screwdriver\",\n  \"summary\": \"The object has a long, slender shaft with a handle and a tip that resembles a screwdriver bit, consistent with a screwdriver design.\",\n  \"affordances\": [\n    {\n      \"action\": \"screw\",\n      \"rationale\": \"The tip of the object is designed to fit into and turn screws, which is the primary function of a screwdriver.\"\n    },\n    {\n      \"action\": \"unscrew\",\n      \"rationale\": \"The tip of the object is designed to fit into and turn screws, which is the primary function of a screwdriver.\"\n    },\n    {\n      \"action\": \"tighten\",\n      \"rationale\": \"The tip of the object is designed to fit into and turn screws, which is the primary function of a screwdriver.\"\n    },\n    {\n      \"action\": \"loosen\",\n      \"rationale\": \"The tip of the object is designed to fit into and turn screws, which is the primary function of a screwdriver.\"\n    },\n    {\n      \"action\": \"insert\",\n      \"rationale\": \"The handle provides a grip for the user to hold and apply force to the tip, which is designed to fit into and turn screws.\"\n    },\n    {\n      \"action\": \"remove\",\n      \"rationale\": \"The handle provides a grip for the user to hold and apply force to the tip, which is designed to fit into and turn screws.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "screwdriver",
+    "summary": "The object has a long, slender shaft with a handle and a tip that resembles a screwdriver bit, consistent with a screwdriver design.",
+    "affordances": [
+      {
+        "action": "screw",
+        "rationale": "The tip of the object is designed to fit into and turn screws, which is the primary function of a screwdriver."
+      },
+      {
+        "action": "unscrew",
+        "rationale": "The tip of the object is designed to fit into and turn screws, which is the primary function of a screwdriver."
+      },
+      {
+        "action": "tighten",
+        "rationale": "The tip of the object is designed to fit into and turn screws, which is the primary function of a screwdriver."
+      },
+      {
+        "action": "loosen",
+        "rationale": "The tip of the object is designed to fit into and turn screws, which is the primary function of a screwdriver."
+      },
+      {
+        "action": "insert",
+        "rationale": "The handle provides a grip for the user to hold and apply force to the tip, which is designed to fit into and turn screws."
+      },
+      {
+        "action": "remove",
+        "rationale": "The handle provides a grip for the user to hold and apply force to the tip, which is designed to fit into and turn screws."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 21.4,
+  "time": "2026-11-19 17:54:08"
+}

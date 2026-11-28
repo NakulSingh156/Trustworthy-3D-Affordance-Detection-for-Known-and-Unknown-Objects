@@ -1,0 +1,3 @@
+[job-15] gemma3:4b prompt=vocab view=full_3d at Thu Nov 19 19:07:08 IST 2026
+[job-15] gemma3:4b prompt=vocab view=single_view at Thu Nov 19 19:29:53 IST 2026
+[job-15] done at Thu Nov 19 19:47:03 IST 2026

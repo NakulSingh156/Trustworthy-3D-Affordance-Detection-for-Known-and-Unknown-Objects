@@ -1,0 +1,57 @@
+fit half: 1143 full shapes + 2286 single-camera views
+test half: 1142 full shapes + 2284 single-camera views
+model inference done (19435s)
+candidate regions: fit 7227, test 7158 (19688s)
+
+WEIGHTS (fit half)
+  support                0.848
+  coherence              0.000
+  corroboration          0.067
+  condition_reliability  0.085
+  dropped (no predictive value): [{'factor': 'coherence', 'coefficient': -0.5762394005284192}]
+
+THRESHOLDS (fit half): Not Trusted < 0.0   Trusted >= 100.0
+
+CONDITION RELIABILITY (fit half)
+  baseline|full_3d       0.939
+  baseline|single_view   0.921
+  language|full_3d       0.869
+  language|single_view   0.881
+
+TEST HALF — how well each signal predicts a correct region (AUROC; 0.5 = useless)
+  trust_score            0.650
+  support                0.637
+  coherence              0.488
+  corroboration          0.586
+  condition_reliability  0.488
+
+TEST HALF — success rate by score band (fit-half rate in brackets)
+    0- 20:   n/a of     0   [ n/a]
+   20- 40: 0.28 of  1130   [0.26]
+   40- 50: 0.31 of  4392   [0.30]
+   50- 60: 0.61 of  1477   [0.59]
+   60- 70: 0.73 of   154   [0.74]
+   70- 80: 0.50 of     4   [0.00]
+   80- 90: 1.00 of     1   [ n/a]
+   90-100:   n/a of     0   [ n/a]
+
+TEST HALF — end-to-end decisions (full pipeline)
+  model     view         request  verdict                     n  selected region correct
+  baseline  full_3d      absent   Conditionally Trusted       2  0.00
+  baseline  full_3d      absent   Insufficient Evidence    1140    —
+  baseline  full_3d      present  Conditionally Trusted    1562  0.37
+  baseline  full_3d      present  Insufficient Evidence     927    —
+  baseline  single_view  absent   Conditionally Trusted      23  0.00
+  baseline  single_view  absent   Insufficient Evidence    2261    —
+  baseline  single_view  present  Conditionally Trusted    1763  0.44
+  baseline  single_view  present  Insufficient Evidence    2525    —
+  language  full_3d      absent   Conditionally Trusted       3  0.00
+  language  full_3d      absent   Insufficient Evidence    1139    —
+  language  full_3d      present  Conditionally Trusted    1514  0.37
+  language  full_3d      present  Insufficient Evidence     975    —
+  language  single_view  absent   Conditionally Trusted      24  0.00
+  language  single_view  absent   Insufficient Evidence    2260    —
+  language  single_view  present  Conditionally Trusted    1662  0.39
+  language  single_view  present  Insufficient Evidence    2626    —
+
+[saved] configs/trust_config.json  and  outputs/logs/trust_score_fit.json  (20409s)

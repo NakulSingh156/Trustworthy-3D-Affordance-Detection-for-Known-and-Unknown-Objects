@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"scissors\",\n  \"summary\": \"The object has a long, narrow shape with a handle and a blade, typical of scissors.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is designed for a hand to grip, allowing the user to hold and manipulate the object.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The blade is sharp and designed to slice through materials, making it suitable for cutting tasks.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The object can be opened and closed, which is a common action for scissors to adjust the gap between the blades.\"\n    },\n    {\n      \"action\": \"close\",\n      \"rationale\": \"The object can be closed to bring the blades together, which is necessary for cutting tasks.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object can be displayed to show its shape and design to others.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The handle can be pushed to open the scissors, making it easier to use.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "scissors",
+    "summary": "The object has a long, narrow shape with a handle and a blade, typical of scissors.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is designed for a hand to grip, allowing the user to hold and manipulate the object."
+      },
+      {
+        "action": "cut",
+        "rationale": "The blade is sharp and designed to slice through materials, making it suitable for cutting tasks."
+      },
+      {
+        "action": "open",
+        "rationale": "The object can be opened and closed, which is a common action for scissors to adjust the gap between the blades."
+      },
+      {
+        "action": "close",
+        "rationale": "The object can be closed to bring the blades together, which is necessary for cutting tasks."
+      },
+      {
+        "action": "display",
+        "rationale": "The object can be displayed to show its shape and design to others."
+      },
+      {
+        "action": "push",
+        "rationale": "The handle can be pushed to open the scissors, making it easier to use."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.5,
+  "time": "2026-11-19 18:32:58"
+}

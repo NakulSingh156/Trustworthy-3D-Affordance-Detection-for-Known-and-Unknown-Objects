@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"plate\",\n  \"summary\": \"The object is circular with a flat top, consistent with a plate's shape and design.\",\n  \"affordances\": [\n    {\n      \"action\": \"pick up\",\n      \"rationale\": \"The top view shows a flat surface, which is typical for plates to be placed on tables.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The side view shows a uniform thickness, suggesting it is a single plate rather than a stack, but the flat top allows for stacking.\"\n    },\n    {\n      \"action\": \"clean\",\n      \"rationale\": \"The circular shape and flat top make it easy to clean with a cloth or sponge.\"\n    },\n    {\n      \"action\": \"hold\",\n      \"rationale\": \"The circular shape and flat top allow for holding with one hand.\"\n    },\n    {\n      \"action\": \"place\",\n      \"rationale\": \"The flat top and circular shape make it suitable for placing food items.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The uniform thickness and flat top allow for stacking multiple plates.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "plate",
+    "summary": "The object is circular with a flat top, consistent with a plate's shape and design.",
+    "affordances": [
+      {
+        "action": "pick up",
+        "rationale": "The top view shows a flat surface, which is typical for plates to be placed on tables."
+      },
+      {
+        "action": "stack",
+        "rationale": "The side view shows a uniform thickness, suggesting it is a single plate rather than a stack, but the flat top allows for stacking."
+      },
+      {
+        "action": "clean",
+        "rationale": "The circular shape and flat top make it easy to clean with a cloth or sponge."
+      },
+      {
+        "action": "hold",
+        "rationale": "The circular shape and flat top allow for holding with one hand."
+      },
+      {
+        "action": "place",
+        "rationale": "The flat top and circular shape make it suitable for placing food items."
+      },
+      {
+        "action": "stack",
+        "rationale": "The uniform thickness and flat top allow for stacking multiple plates."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.9,
+  "time": "2026-11-19 18:00:21"
+}

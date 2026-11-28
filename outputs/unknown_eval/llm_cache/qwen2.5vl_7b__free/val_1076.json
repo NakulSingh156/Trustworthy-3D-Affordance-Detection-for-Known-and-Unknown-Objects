@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"pen\",\n  \"summary\": \"The object has a cylindrical shape with a cap, typical of a pen.\",\n  \"affordances\": [\n    {\n      \"action\": \"write\",\n      \"rationale\": \"The cylindrical shape and cap suggest it is a pen, which is used for writing.\"\n    },\n    {\n      \"action\": \"hold\",\n      \"rationale\": \"The cap and body suggest it can be held in the hand.\"\n    },\n    {\n      \"action\": \"click\",\n      \"rationale\": \"The cap might have a button or click mechanism to open and close.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The object can be rotated to check for any additional features or mechanisms.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The cap can be opened to access the ink or refill.\"\n    },\n    {\n      \"action\": \"close\",\n      \"rationale\": \"The cap can be closed to secure the pen.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "pen",
+    "summary": "The object has a cylindrical shape with a cap, typical of a pen.",
+    "affordances": [
+      {
+        "action": "write",
+        "rationale": "The cylindrical shape and cap suggest it is a pen, which is used for writing."
+      },
+      {
+        "action": "hold",
+        "rationale": "The cap and body suggest it can be held in the hand."
+      },
+      {
+        "action": "click",
+        "rationale": "The cap might have a button or click mechanism to open and close."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The object can be rotated to check for any additional features or mechanisms."
+      },
+      {
+        "action": "open",
+        "rationale": "The cap can be opened to access the ink or refill."
+      },
+      {
+        "action": "close",
+        "rationale": "The cap can be closed to secure the pen."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.8,
+  "time": "2026-11-19 18:16:23"
+}

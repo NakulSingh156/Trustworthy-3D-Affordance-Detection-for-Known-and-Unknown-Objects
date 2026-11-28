@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"faucet\",\n  \"summary\": \"The object has a long, curved spout and a handle, typical of a faucet.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle appears to be designed for manual operation, allowing the user to control the water flow.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The handle is positioned for pulling to open the water flow.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The handle is positioned for pushing to close the water flow.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The faucet can be displayed in a bathroom setting.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The spout can support the weight of a cup or glass when used as a drinking fountain.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The spout is designed to pour water.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "faucet",
+    "summary": "The object has a long, curved spout and a handle, typical of a faucet.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle appears to be designed for manual operation, allowing the user to control the water flow."
+      },
+      {
+        "action": "pull",
+        "rationale": "The handle is positioned for pulling to open the water flow."
+      },
+      {
+        "action": "push",
+        "rationale": "The handle is positioned for pushing to close the water flow."
+      },
+      {
+        "action": "display",
+        "rationale": "The faucet can be displayed in a bathroom setting."
+      },
+      {
+        "action": "support",
+        "rationale": "The spout can support the weight of a cup or glass when used as a drinking fountain."
+      },
+      {
+        "action": "pour",
+        "rationale": "The spout is designed to pour water."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.2,
+  "time": "2026-11-26 08:16:16"
+}

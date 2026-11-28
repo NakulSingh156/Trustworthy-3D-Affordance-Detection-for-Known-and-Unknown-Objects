@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"cup\",\n  \"summary\": \"The object has a circular base, a cylindrical body, and a handle, which are characteristic features of a cup.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is a common feature for holding cups, allowing a person to pick it up and drink from it.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The cylindrical body of the cup is designed to hold liquid, making it suitable for pouring or displaying beverages.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The handle allows the cup to be lifted from a surface, such as a table or a saucer.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The cup can be opened to pour liquid into it or to empty its contents.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The cup can be displayed on a shelf or a stand to showcase its design or to hold a decorative item.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The cup can support a small object, such as a spoon or a small figurine, when placed on a flat surface.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "cup",
+    "summary": "The object has a circular base, a cylindrical body, and a handle, which are characteristic features of a cup.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is a common feature for holding cups, allowing a person to pick it up and drink from it."
+      },
+      {
+        "action": "contain",
+        "rationale": "The cylindrical body of the cup is designed to hold liquid, making it suitable for pouring or displaying beverages."
+      },
+      {
+        "action": "lift",
+        "rationale": "The handle allows the cup to be lifted from a surface, such as a table or a saucer."
+      },
+      {
+        "action": "open",
+        "rationale": "The cup can be opened to pour liquid into it or to empty its contents."
+      },
+      {
+        "action": "display",
+        "rationale": "The cup can be displayed on a shelf or a stand to showcase its design or to hold a decorative item."
+      },
+      {
+        "action": "support",
+        "rationale": "The cup can support a small object, such as a spoon or a small figurine, when placed on a flat surface."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 22.5,
+  "time": "2026-11-19 19:00:59"
+}

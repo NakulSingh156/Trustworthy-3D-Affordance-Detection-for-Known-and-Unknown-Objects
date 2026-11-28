@@ -1,0 +1,37 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 8192,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"table\",\"summary\":\"The rendering shows a rectangular table with four legs, consistent with a standard table design.\",\"affordances\":[{\"action\":\"lift\",\"rationale\":\"The table top and legs are suitable for lifting with a robotic arm.\",\"weight\":1}, {\"action\":\"support\",\"rationale\":\"The legs are designed to support weight, allowing the robot to provide support.\",\"weight\":1}, {\"action\":\"lay on\",\"rationale\":\"The table top can be used as a surface to lay objects on.\",\"weight\":1}, {\"action\":\"push\",\"rationale\":\"The table legs can be pushed to move the table.\",\"weight\":1}]}",
+  "response": {
+    "object_type": "table",
+    "summary": "The rendering shows a rectangular table with four legs, consistent with a standard table design.",
+    "affordances": [
+      {
+        "action": "lift",
+        "rationale": "The table top and legs are suitable for lifting with a robotic arm.",
+        "weight": 1
+      },
+      {
+        "action": "support",
+        "rationale": "The legs are designed to support weight, allowing the robot to provide support.",
+        "weight": 1
+      },
+      {
+        "action": "lay on",
+        "rationale": "The table top can be used as a surface to lay objects on.",
+        "weight": 1
+      },
+      {
+        "action": "push",
+        "rationale": "The table legs can be pushed to move the table.",
+        "weight": 1
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.3,
+  "time": "2026-11-26 09:33:45"
+}

@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/monitor_0467.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "monitor",
+  "llm_summary": "The rendering shows a typical computer monitor with a flat front, side, and top view, along with a 3/4 view, indicating a display device.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The top view shows a flat surface suitable for lifting.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "The primary function of a monitor is to display images.",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The side view suggests a stable base for supporting the screen.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The top view suggests laying the monitor on a surface.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The front view suggests pushing the monitor forward.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The front view shows a handle-like feature suitable for grasping.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "display",
+    "support",
+    "lay on",
+    "push",
+    "grasp"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Lantern\",\"summary\":\"The rendering shows a cylindrical object with a projecting shade, consistent with a traditional lantern. The shading and perspective views reinforce this interpretation.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - to physically interact with the lantern\"}, {\"action\":\"lift\",\"rationale\":\"Body - to raise the lantern\"}, {\"action\":\"open\",\"rationale\":\"Shade - to reveal the light source\"}, {\"action\":\"lay on\",\"rationale\":\"Base - to place the lantern on a surface\"}, {\"action\":\"support\",\"rationale\":\"Shade - to provide stability\"}, {\"action\":\"display\",\"rationale\":\"Lantern - to show the light\"}]}",
+  "response": {
+    "object_type": "Lantern",
+    "summary": "The rendering shows a cylindrical object with a projecting shade, consistent with a traditional lantern. The shading and perspective views reinforce this interpretation.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - to physically interact with the lantern"
+      },
+      {
+        "action": "lift",
+        "rationale": "Body - to raise the lantern"
+      },
+      {
+        "action": "open",
+        "rationale": "Shade - to reveal the light source"
+      },
+      {
+        "action": "lay on",
+        "rationale": "Base - to place the lantern on a surface"
+      },
+      {
+        "action": "support",
+        "rationale": "Shade - to provide stability"
+      },
+      {
+        "action": "display",
+        "rationale": "Lantern - to show the light"
+      }
+    ],
+    "_seed": 2
+  },
+  "seconds": 113.6,
+  "time": "2026-11-19 19:41:22"
+}

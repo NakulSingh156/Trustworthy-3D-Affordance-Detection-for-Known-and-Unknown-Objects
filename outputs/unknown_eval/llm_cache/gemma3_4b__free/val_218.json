@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Knife\",\"summary\":\"The rendering shows a blade with a handle, consistent with a knife. The views provide sufficient detail to confirm this basic shape.\", \"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"Handle - the primary gripping point for manipulation\"}, {\"action\":\"Slice\",\"rationale\":\"Blade - the intended cutting edge\"}, {\"action\":\"Rotate\",\"rationale\":\"Blade - the ability to turn the blade\"}, {\"action\":\"Lift\",\"rationale\":\"Handle - for raising the knife\"}, {\"action\":\"Push\",\"rationale\":\"Blade - for applying force\"}, {\"action\":\"Place\",\"rationale\":\"Handle - for setting down the knife\"}]}",
+  "response": {
+    "object_type": "Knife",
+    "summary": "The rendering shows a blade with a handle, consistent with a knife. The views provide sufficient detail to confirm this basic shape.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "Handle - the primary gripping point for manipulation"
+      },
+      {
+        "action": "Slice",
+        "rationale": "Blade - the intended cutting edge"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "Blade - the ability to turn the blade"
+      },
+      {
+        "action": "Lift",
+        "rationale": "Handle - for raising the knife"
+      },
+      {
+        "action": "Push",
+        "rationale": "Blade - for applying force"
+      },
+      {
+        "action": "Place",
+        "rationale": "Handle - for setting down the knife"
+      }
+    ]
+  },
+  "seconds": 8.6,
+  "time": "2026-11-19 16:49:13"
+}

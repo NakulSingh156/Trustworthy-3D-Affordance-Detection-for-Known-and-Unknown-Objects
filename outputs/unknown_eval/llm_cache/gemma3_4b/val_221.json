@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"dagger\",\"summary\":\"The rendering shows a dagger with a pointed blade and a handle, consistent with a weapon. The views provide a comprehensive understanding of its shape and form.\",\"affordances\":[{\"action\":\"stab\",\"rationale\":\"Blade - designed for piercing\"},{\"action\":\"lift\",\"rationale\":\"Handle - designed for holding and manipulating\"},{\"action\":\"grasp\",\"rationale\":\"Handle - designed for gripping\"},{\"action\":\"push\",\"rationale\":\"Blade - could be used to apply force\"},{\"action\":\"display\",\"rationale\":\"Blade - can be presented as a weapon or decorative item\"},{\"action\":\"support\",\"rationale\":\"Handle - can be used to support the blade\"}]}",
+  "response": {
+    "object_type": "dagger",
+    "summary": "The rendering shows a dagger with a pointed blade and a handle, consistent with a weapon. The views provide a comprehensive understanding of its shape and form.",
+    "affordances": [
+      {
+        "action": "stab",
+        "rationale": "Blade - designed for piercing"
+      },
+      {
+        "action": "lift",
+        "rationale": "Handle - designed for holding and manipulating"
+      },
+      {
+        "action": "grasp",
+        "rationale": "Handle - designed for gripping"
+      },
+      {
+        "action": "push",
+        "rationale": "Blade - could be used to apply force"
+      },
+      {
+        "action": "display",
+        "rationale": "Blade - can be presented as a weapon or decorative item"
+      },
+      {
+        "action": "support",
+        "rationale": "Handle - can be used to support the blade"
+      }
+    ]
+  },
+  "seconds": 8.3,
+  "time": "2026-11-19 16:35:57"
+}

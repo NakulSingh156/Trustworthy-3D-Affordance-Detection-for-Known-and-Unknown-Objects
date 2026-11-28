@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"mug\",\n  \"summary\": \"The object has a cylindrical shape with a handle, typical of a mug.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle suggests it is designed to be held.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The shape is consistent with a container for liquids.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The handle allows the object to be lifted.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object's design is suitable for holding items and is often displayed.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The base of the object could support a surface.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The shape is typical for holding liquids or other contents.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The object has a cylindrical shape with a handle, typical of a mug.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle suggests it is designed to be held."
+      },
+      {
+        "action": "pour",
+        "rationale": "The shape is consistent with a container for liquids."
+      },
+      {
+        "action": "lift",
+        "rationale": "The handle allows the object to be lifted."
+      },
+      {
+        "action": "display",
+        "rationale": "The object's design is suitable for holding items and is often displayed."
+      },
+      {
+        "action": "support",
+        "rationale": "The base of the object could support a surface."
+      },
+      {
+        "action": "contain",
+        "rationale": "The shape is typical for holding liquids or other contents."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.8,
+  "time": "2026-11-19 18:56:05"
+}

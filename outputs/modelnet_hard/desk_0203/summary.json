@@ -1,0 +1,28 @@
+{
+  "input": "data/raw/modelnet40/hard/desk_0203.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "chair",
+  "llm_summary": "The rendering shows a simple, boxy chair with a curved seat and backrest, consistent with a basic dining or office chair.",
+  "llm_actions": [
+    {
+      "llm_action": "lay on",
+      "rationale": "The seat and backrest are shaped for laying on",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lay on"
+  ],
+  "scan_supported_without_llm": [
+    "support"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

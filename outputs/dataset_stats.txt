@@ -1,0 +1,134 @@
+
+==============================================================================
+  SPLIT: train   |   16082 shapes
+==============================================================================
+
+--- affordances: how many shapes carry each (of 16082) ---
+  support        9863   61.3%  | avg  7.3% of points  ##############################
+  move           9732   60.5%  | avg  8.2% of points  ##############################
+  sit on         4351   27.1%  | avg 10.8% of points  #############
+  contain        3380   21.0%  | avg  7.2% of points  ##########
+  open           2552   15.9%  | avg  3.1% of points  #######
+  grasp          1441    9.0%  | avg  6.7% of points  ####
+  pour           1413    8.8%  | avg  5.9% of points  ####
+  display        1280    8.0%  | avg 11.4% of points  ###
+  wrap grasp     1275    7.9%  | avg  6.9% of points  ###
+  press           387    2.4%  | avg  4.3% of points  #
+  stab            263    1.6%  | avg  0.9% of points  
+  cut             260    1.6%  | avg  3.5% of points  
+  listen          157    1.0%  | avg  7.6% of points  
+  wear            153    1.0%  | avg  5.7% of points  
+  push            144    0.9%  | avg  2.3% of points  
+  lay on          126    0.8%  | avg 12.0% of points  
+  pull            117    0.7%  | avg  1.5% of points  
+  lift             77    0.5%  | avg  3.3% of points  
+
+--- affordances per shape ---
+  mean 2.30   median 2   min 1   max 5
+  shapes with 0 active affordances: 0
+
+--- object categories ---
+  Table                5593   34.8%
+  Chair                4280   26.6%
+  StorageFurniture     1531    9.5%
+  Vase                  735    4.6%
+  Display               622    3.9%
+  Faucet                441    2.7%
+  Clock                 368    2.3%
+  Laptop                295    1.8%
+  Bottle                288    1.8%
+  Knife                 225    1.4%
+  TrashCan              221    1.4%
+  Earphone              157    1.0%
+  Hat                   156    1.0%
+  Door                  154    1.0%
+  Mug                   133    0.8%
+  Bowl                  132    0.8%
+  Microwave             130    0.8%
+  Refrigerator          130    0.8%
+  Bed                   127    0.8%
+  Dishwasher            117    0.7%
+  Keyboard              110    0.7%
+  Bag                    88    0.5%
+  Scissors               49    0.3%   <-- small; wide error bars
+
+==============================================================================
+  SPLIT: val   |   2285 shapes
+==============================================================================
+
+--- affordances: how many shapes carry each (of 2285) ---
+  support        1414   61.9%  | avg  6.9% of points  ##############################
+  move           1382   60.5%  | avg  7.9% of points  ##############################
+  sit on          618   27.0%  | avg 10.6% of points  #############
+  contain         475   20.8%  | avg  7.3% of points  ##########
+  open            367   16.1%  | avg  3.1% of points  ########
+  grasp           201    8.8%  | avg  6.6% of points  ####
+  pour            197    8.6%  | avg  6.1% of points  ####
+  display         182    8.0%  | avg 11.9% of points  ###
+  wrap grasp      179    7.8%  | avg  6.6% of points  ###
+  press            56    2.5%  | avg  4.4% of points  #
+  stab             37    1.6%  | avg  1.0% of points  
+  cut              34    1.5%  | avg  3.4% of points  
+  listen           22    1.0%  | avg  7.0% of points  
+  push             21    0.9%  | avg  2.4% of points  
+  wear             21    0.9%  | avg  5.5% of points  
+  lay on           18    0.8%  | avg 11.7% of points  
+  pull             16    0.7%  | avg  1.0% of points  
+  lift              9    0.4%  | avg  2.8% of points  
+
+--- affordances per shape ---
+  mean 2.30   median 2   min 1   max 5
+  shapes with 0 active affordances: 0
+
+--- object categories ---
+  Table                 799   35.0%
+  Chair                 611   26.7%
+  StorageFurniture      218    9.5%
+  Vase                  104    4.6%
+  Display                88    3.9%
+  Faucet                 62    2.7%   <-- small; wide error bars
+  Clock                  52    2.3%   <-- small; wide error bars
+  Laptop                 42    1.8%   <-- small; wide error bars
+  Bottle                 41    1.8%   <-- small; wide error bars
+  Knife                  31    1.4%   <-- small; wide error bars
+  TrashCan               31    1.4%   <-- small; wide error bars
+  Door                   22    1.0%   <-- TOO SMALL to hold out as a test category
+  Earphone               22    1.0%   <-- TOO SMALL to hold out as a test category
+  Hat                    22    1.0%   <-- TOO SMALL to hold out as a test category
+  Mug                    19    0.8%   <-- TOO SMALL to hold out as a test category
+  Bowl                   18    0.8%   <-- TOO SMALL to hold out as a test category
+  Microwave              18    0.8%   <-- TOO SMALL to hold out as a test category
+  Refrigerator           18    0.8%   <-- TOO SMALL to hold out as a test category
+  Bed                    18    0.8%   <-- TOO SMALL to hold out as a test category
+  Dishwasher             16    0.7%   <-- TOO SMALL to hold out as a test category
+  Keyboard               15    0.7%   <-- TOO SMALL to hold out as a test category
+  Bag                    12    0.5%   <-- TOO SMALL to hold out as a test category
+  Scissors                6    0.3%   <-- TOO SMALL to hold out as a test category
+
+==============================================================================
+  HELD-OUT CATEGORY SHORTLIST (few-shot stage)
+==============================================================================
+  category             train     val   verdict
+  Table                 5593     799   GOOD candidate — enough to learn from and test on
+  Chair                 4280     611   GOOD candidate — enough to learn from and test on
+  StorageFurniture      1531     218   GOOD candidate — enough to learn from and test on
+  Vase                   735     104   GOOD candidate — enough to learn from and test on
+  Display                622      88   GOOD candidate — enough to learn from and test on
+  Faucet                 441      62   GOOD candidate — enough to learn from and test on
+  Clock                  368      52   GOOD candidate — enough to learn from and test on
+  Laptop                 295      42   GOOD candidate — enough to learn from and test on
+  Bottle                 288      41   GOOD candidate — enough to learn from and test on
+  Knife                  225      31   usable, report wide error bars
+  TrashCan               221      31   usable, report wide error bars
+  Earphone               157      22   usable, report wide error bars
+  Hat                    156      22   usable, report wide error bars
+  Door                   154      22   usable, report wide error bars
+  Mug                    133      19   usable, report wide error bars
+  Bowl                   132      18   usable, report wide error bars
+  Refrigerator           130      18   usable, report wide error bars
+  Microwave              130      18   usable, report wide error bars
+  Bed                    127      18   usable, report wide error bars
+  Dishwasher             117      16   usable, report wide error bars
+  Keyboard               110      15   usable, report wide error bars
+  Bag                     88      12   too small — keep in base set
+  Scissors                49       6   too small — keep in base set

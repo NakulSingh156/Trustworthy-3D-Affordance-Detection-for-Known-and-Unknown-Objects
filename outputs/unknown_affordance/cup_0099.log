@@ -1,0 +1,28 @@
+{
+  "llm_object": "mug",
+  "supported": [
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 42.2,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 98
+    },
+    {
+      "label": "contain",
+      "source": "mapped",
+      "llm_word": "contain",
+      "trust": 39.79,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 45
+    }
+  ],
+  "scan_supported_without_llm": [
+    "contain",
+    "pourable"
+  ]
+}
+[saved] outputs/unknown_affordance_base/cup_0099/ (views.png, affordance_map.png, explanations.txt, summary.json)

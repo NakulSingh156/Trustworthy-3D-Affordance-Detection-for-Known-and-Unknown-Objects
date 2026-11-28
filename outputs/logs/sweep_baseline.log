@@ -1,0 +1,26 @@
+checkpoint: baseline_1024 (epoch 23)
+val shapes: 800 on cpu
+  200/800
+  400/800
+  600/800
+  800/800
+
+  mIoU @0.5        0.0697
+  mIoU @best thr   0.1910   <-- comparable to published
+  AUC              0.9650
+  ECE              0.0910
+
+  threshold tuning alone multiplies mIoU by 2.7x — that gap IS the miscalibration this project targets.
+
+  per-affordance:  IoU@0.5 -> IoU@best (at threshold)
+    grasp        0.0474 -> 0.1645 (t=0.95)
+    contain      0.0524 -> 0.1211 (t=0.90)
+    lift         0.1319 -> 0.1962 (t=0.75)
+    open         0.0408 -> 0.1382 (t=0.95)
+Traceback (most recent call last):
+  File "scripts/07_threshold_sweep.py", line 100, in <module>
+    main()
+  File "scripts/07_threshold_sweep.py", line 95, in main
+    print(f"    {AFFORDANCE_DISPLAY[a]:12s} {pc['IoU']:.4f} -> {pc['IoU_best']:.4f} "
+                                                               ^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__

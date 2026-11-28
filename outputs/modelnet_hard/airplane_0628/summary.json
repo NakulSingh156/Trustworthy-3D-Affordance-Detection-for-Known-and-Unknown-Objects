@@ -1,0 +1,28 @@
+{
+  "input": "data/raw/modelnet40/hard/airplane_0628.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "airplane",
+  "llm_summary": "The image shows a typical airplane rendered from multiple viewpoints, with prominent wings and a fuselage.",
+  "llm_actions": [
+    {
+      "llm_action": "contain",
+      "rationale": "The fuselage - the central body of the aircraft can be contained",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "contain"
+  ],
+  "scan_supported_without_llm": [
+    "layable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

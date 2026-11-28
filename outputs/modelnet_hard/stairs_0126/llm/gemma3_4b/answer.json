@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 8192,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Skull\",\"summary\":\"The rendering shows a detailed, grayscale representation of a human skull, with clear features like the eye sockets, nasal cavity, and cranial structure.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Hand - to pick up the skull\"}, {\"action\":\"lift\",\"rationale\":\"Arms - to raise the skull\"}, {\"action\":\"support\",\"rationale\":\"Arms - to hold the skull steady\"}, {\"action\":\"display\",\"rationale\":\"Arms - to present the skull\"}, {\"action\":\"lay on\",\"rationale\":\"Arms - to place the skull on a surface\"}, {\"action\":\"press\",\"rationale\":\"Thumb - to press on the skull's surface\"}]}",
+  "response": {
+    "object_type": "Skull",
+    "summary": "The rendering shows a detailed, grayscale representation of a human skull, with clear features like the eye sockets, nasal cavity, and cranial structure.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Hand - to pick up the skull"
+      },
+      {
+        "action": "lift",
+        "rationale": "Arms - to raise the skull"
+      },
+      {
+        "action": "support",
+        "rationale": "Arms - to hold the skull steady"
+      },
+      {
+        "action": "display",
+        "rationale": "Arms - to present the skull"
+      },
+      {
+        "action": "lay on",
+        "rationale": "Arms - to place the skull on a surface"
+      },
+      {
+        "action": "press",
+        "rationale": "Thumb - to press on the skull's surface"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.5,
+  "time": "2026-11-26 09:26:44"
+}

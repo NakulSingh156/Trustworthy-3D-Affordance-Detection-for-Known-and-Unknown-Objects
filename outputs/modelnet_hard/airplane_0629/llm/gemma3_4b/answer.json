@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 8192,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Boeing B-52 Stratofortress\",\"summary\":\"The aircraft's distinctive shape, with a long fuselage, swept wings, and prominent engines, strongly suggests a large strategic bomber.\",\"affordances\":[{\"action\":\"lift\",\"rationale\":\"Fuselage - to physically raise the aircraft\"}, {\"action\":\"support\",\"rationale\":\"Wings - to provide stability and balance\"}, {\"action\":\"grasp\",\"rationale\":\"Engines - to handle and manipulate the propulsion system\"}, {\"action\":\"move\",\"rationale\":\"Fuselage - to reposition the aircraft\"}, {\"action\":\"display\",\"rationale\":\"Fuselage - to show its overall form\"}, {\"action\":\"press\",\"rationale\":\"Control Surfaces - to simulate adjusting flight controls\"}]}",
+  "response": {
+    "object_type": "Boeing B-52 Stratofortress",
+    "summary": "The aircraft's distinctive shape, with a long fuselage, swept wings, and prominent engines, strongly suggests a large strategic bomber.",
+    "affordances": [
+      {
+        "action": "lift",
+        "rationale": "Fuselage - to physically raise the aircraft"
+      },
+      {
+        "action": "support",
+        "rationale": "Wings - to provide stability and balance"
+      },
+      {
+        "action": "grasp",
+        "rationale": "Engines - to handle and manipulate the propulsion system"
+      },
+      {
+        "action": "move",
+        "rationale": "Fuselage - to reposition the aircraft"
+      },
+      {
+        "action": "display",
+        "rationale": "Fuselage - to show its overall form"
+      },
+      {
+        "action": "press",
+        "rationale": "Control Surfaces - to simulate adjusting flight controls"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.6,
+  "time": "2026-11-26 09:13:12"
+}

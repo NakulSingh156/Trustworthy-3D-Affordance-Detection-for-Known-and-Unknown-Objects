@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"golf ball\",\"summary\":\"The rendering shows a spherical object with a dimpled surface, consistent with a golf ball. The different views confirm the spherical shape and the characteristic dimples.\", \"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The spherical shape suggests grasping with a gripper.\",\"support\":\"sphere\"}, {\"action\":\"rotate\",\"rationale\":\"The dimples suggest rotation to align for a strike.\",\"support\":\"dimples\"}, {\"action\":\"push\",\"rationale\":\"The shape and dimples suggest pushing or hitting with a club.\",\"support\":\"sphere\"}, {\"action\":\"detect\",\"rationale\":\"The dimples could be used to detect surface characteristics for quality control.\",\"support\":\"dimples\"}, {\"action\":\"measure\",\"rationale\":\"The spherical shape and dimples could be used to measure diameter and dimple spacing.\",\"support\":\"sphere, dimples\"}, {\"action\":\"transport\",\"rationale\":\"The object can be transported to a target location.\",\"support\":\"sphere\"}]}",
+  "response": {
+    "object_type": "golf ball",
+    "summary": "The rendering shows a spherical object with a dimpled surface, consistent with a golf ball. The different views confirm the spherical shape and the characteristic dimples.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The spherical shape suggests grasping with a gripper.",
+        "support": "sphere"
+      },
+      {
+        "action": "rotate",
+        "rationale": "The dimples suggest rotation to align for a strike.",
+        "support": "dimples"
+      },
+      {
+        "action": "push",
+        "rationale": "The shape and dimples suggest pushing or hitting with a club.",
+        "support": "sphere"
+      },
+      {
+        "action": "detect",
+        "rationale": "The dimples could be used to detect surface characteristics for quality control.",
+        "support": "dimples"
+      },
+      {
+        "action": "measure",
+        "rationale": "The spherical shape and dimples could be used to measure diameter and dimple spacing.",
+        "support": "sphere, dimples"
+      },
+      {
+        "action": "transport",
+        "rationale": "The object can be transported to a target location.",
+        "support": "sphere"
+      }
+    ]
+  },
+  "seconds": 10.1,
+  "time": "2026-11-19 17:10:49"
+}

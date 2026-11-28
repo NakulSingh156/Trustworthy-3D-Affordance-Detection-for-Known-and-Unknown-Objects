@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"knife\",\"summary\":\"The rendering shows a knife with a distinct blade and handle, consistent with a standard kitchen utensil.\",\"affordances\":[{\"action\":\"cut\",\"rationale\":\"blade - primary function of a knife\"}, {\"action\":\"slice\",\"rationale\":\"blade - for creating thin sections\"}, {\"action\":\"hold\",\"rationale\":\"handle - for gripping and control\"}, {\"action\":\"scrape\",\"rationale\":\"blade - for removing material\"}, {\"action\":\"tap\",\"rationale\":\"blade - for breaking food\"}, {\"action\":\"push\",\"rationale\":\"blade - for spreading\"}]}",
+  "response": {
+    "object_type": "knife",
+    "summary": "The rendering shows a knife with a distinct blade and handle, consistent with a standard kitchen utensil.",
+    "affordances": [
+      {
+        "action": "cut",
+        "rationale": "blade - primary function of a knife"
+      },
+      {
+        "action": "slice",
+        "rationale": "blade - for creating thin sections"
+      },
+      {
+        "action": "hold",
+        "rationale": "handle - for gripping and control"
+      },
+      {
+        "action": "scrape",
+        "rationale": "blade - for removing material"
+      },
+      {
+        "action": "tap",
+        "rationale": "blade - for breaking food"
+      },
+      {
+        "action": "push",
+        "rationale": "blade - for spreading"
+      }
+    ]
+  },
+  "seconds": 8.3,
+  "time": "2026-11-19 16:49:51"
+}

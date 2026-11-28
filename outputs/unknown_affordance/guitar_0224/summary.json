@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/demo/guitar_0224.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Guitar",
+  "llm_summary": "The rendering shows a typical guitar shape with a distinct headstock, neck, body, and strings. The multiple views confirm this is a complex, contoured object.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle \u2013 the overall shape is designed to be held and manipulated.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Body \u2013 the large, rounded body is designed to be lifted.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "Strings \u2013 pressing on the strings is a fundamental action for playing the instrument.",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Neck \u2013 the neck is designed to be supported for playing.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Body \u2013 the body can be laid down on a surface.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Strings \u2013 containing the strings to produce sound.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "press",
+    "support",
+    "lay on",
+    "contain"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_base",
+    "baseline_base"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

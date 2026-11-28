@@ -1,0 +1,59 @@
+{
+  "input": "data/raw/modelnet40/hard/laptop_0152.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "box",
+  "llm_summary": "The rendering shows a rectangular prism with a somewhat rough surface, consistent with a box or container.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "The box's shape is ideal for grasping with a gripper.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The box's shape is ideal for lifting with a robotic arm.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The box's shape is ideal for containing objects.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "move",
+      "rationale": "The box's shape is ideal for moving with a robotic arm.",
+      "mapped_to": "move",
+      "resolved_to": "move"
+    }
+  ],
+  "supported": [
+    {
+      "label": "move",
+      "source": "mapped",
+      "llm_word": "move",
+      "trust": 37.43,
+      "verdict": "Conditionally Trusted",
+      "note": "",
+      "n_points": 68
+    }
+  ],
+  "deferred": [
+    "grasp",
+    "lift",
+    "contain"
+  ],
+  "scan_supported_without_llm": [
+    "sittable",
+    "move"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

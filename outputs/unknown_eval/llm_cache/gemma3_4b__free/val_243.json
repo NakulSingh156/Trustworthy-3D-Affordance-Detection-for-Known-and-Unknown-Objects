@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"pen\",\"summary\":\"The rendering shows a simple, elongated object with a pointed tip, consistent with a pen or marker. The shading suggests a cylindrical or slightly tapered form.\",\"affordances\":[{\"action\":\"pick up\",\"rationale\":\"The pointed tip and overall shape suggest grasping and lifting.\",\"weight\":\"tip\"}, {\"action\":\"roll\",\"rationale\":\"The cylindrical shape suggests rolling it across a surface.\",\"weight\":\"body\"}, {\"action\":\"press\",\"rationale\":\"The pointed tip suggests pressing it against a surface.\",\"weight\":\"tip\"}, {\"action\":\"extend\",\"rationale\":\"The elongated shape suggests extending it outwards.\",\"weight\":\"body\"}, {\"action\":\"rotate\",\"rationale\":\"The overall shape suggests rotating it.\",\"weight\":\"body\"}, {\"action\":\"place\",\"rationale\":\"The shape and size suggest placing it on a surface.\",\"weight\":\"body\"}]}",
+  "response": {
+    "object_type": "pen",
+    "summary": "The rendering shows a simple, elongated object with a pointed tip, consistent with a pen or marker. The shading suggests a cylindrical or slightly tapered form.",
+    "affordances": [
+      {
+        "action": "pick up",
+        "rationale": "The pointed tip and overall shape suggest grasping and lifting.",
+        "weight": "tip"
+      },
+      {
+        "action": "roll",
+        "rationale": "The cylindrical shape suggests rolling it across a surface.",
+        "weight": "body"
+      },
+      {
+        "action": "press",
+        "rationale": "The pointed tip suggests pressing it against a surface.",
+        "weight": "tip"
+      },
+      {
+        "action": "extend",
+        "rationale": "The elongated shape suggests extending it outwards.",
+        "weight": "body"
+      },
+      {
+        "action": "rotate",
+        "rationale": "The overall shape suggests rotating it.",
+        "weight": "body"
+      },
+      {
+        "action": "place",
+        "rationale": "The shape and size suggest placing it on a surface.",
+        "weight": "body"
+      }
+    ]
+  },
+  "seconds": 9.5,
+  "time": "2026-11-19 16:53:23"
+}

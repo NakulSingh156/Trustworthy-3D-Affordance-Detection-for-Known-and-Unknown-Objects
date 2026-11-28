@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Vase\",\"summary\":\"The object has a rounded, bulbous body with a narrow neck, consistent with a vase. The point cloud rendering suggests a ceramic or glass material.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The rounded body is easily grasped by a gripper.\",\"support\":\"Body\"}, {\"action\":\"Lift\",\"rationale\":\"The vase's weight allows for lifting.\",\"support\":\"Body\"}, {\"action\":\"Rotate\",\"rationale\":\"The vase can be rotated to view it from different angles.\",\"support\":\"Body\"}, {\"action\":\"Stabilize\",\"rationale\":\"The base of the vase can be stabilized to prevent tipping.\",\"support\":\"Base\"}, {\"action\":\"Pour\",\"rationale\":\"The narrow neck allows for pouring liquid.\",\"support\":\"Neck\"}, {\"action\":\"Support\",\"rationale\":\"The vase can be used as a support for other objects.\",\"support\":\"Body\"}]}",
+  "response": {
+    "object_type": "Vase",
+    "summary": "The object has a rounded, bulbous body with a narrow neck, consistent with a vase. The point cloud rendering suggests a ceramic or glass material.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The rounded body is easily grasped by a gripper.",
+        "support": "Body"
+      },
+      {
+        "action": "Lift",
+        "rationale": "The vase's weight allows for lifting.",
+        "support": "Body"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The vase can be rotated to view it from different angles.",
+        "support": "Body"
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The base of the vase can be stabilized to prevent tipping.",
+        "support": "Base"
+      },
+      {
+        "action": "Pour",
+        "rationale": "The narrow neck allows for pouring liquid.",
+        "support": "Neck"
+      },
+      {
+        "action": "Support",
+        "rationale": "The vase can be used as a support for other objects.",
+        "support": "Body"
+      }
+    ]
+  },
+  "seconds": 9.7,
+  "time": "2026-11-19 17:07:34"
+}

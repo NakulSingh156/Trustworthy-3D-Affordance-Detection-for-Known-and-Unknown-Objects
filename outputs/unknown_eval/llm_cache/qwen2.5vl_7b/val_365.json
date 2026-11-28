@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"chair\",\n  \"summary\": \"The object has a backrest and a seat, typical of a chair. The side view shows a leg structure, which is common for chairs.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The backrest and seat provide a surface to hold onto.\"\n    },\n    {\n      \"action\": \"sit on\",\n      \"rationale\": \"The seat is designed for sitting.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The backrest and seat provide support for the user.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The chair can be displayed in a room.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The chair can be moved around a room.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The chair can be pushed to reposition it.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "chair",
+    "summary": "The object has a backrest and a seat, typical of a chair. The side view shows a leg structure, which is common for chairs.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The backrest and seat provide a surface to hold onto."
+      },
+      {
+        "action": "sit on",
+        "rationale": "The seat is designed for sitting."
+      },
+      {
+        "action": "support",
+        "rationale": "The backrest and seat provide support for the user."
+      },
+      {
+        "action": "display",
+        "rationale": "The chair can be displayed in a room."
+      },
+      {
+        "action": "move",
+        "rationale": "The chair can be moved around a room."
+      },
+      {
+        "action": "push",
+        "rationale": "The chair can be pushed to reposition it."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.7,
+  "time": "2026-11-26 08:27:38"
+}

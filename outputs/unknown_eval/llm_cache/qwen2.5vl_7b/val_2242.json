@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"box\",\n  \"summary\": \"The object has a rectangular shape with a flat top and bottom, and a side that appears to be a door or a lid that can be opened.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top and sides of the object are flat and could be held by a robot's gripper.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The side of the object resembles a door or a lid, which could be opened by a robot.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The object has a flat top, which could be used to lift it.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The object has a rectangular shape, which could be used to contain or hold other objects.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object could be displayed on a shelf or a stand.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The object has a flat bottom, which could support other objects.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "box",
+    "summary": "The object has a rectangular shape with a flat top and bottom, and a side that appears to be a door or a lid that can be opened.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top and sides of the object are flat and could be held by a robot's gripper."
+      },
+      {
+        "action": "open",
+        "rationale": "The side of the object resembles a door or a lid, which could be opened by a robot."
+      },
+      {
+        "action": "lift",
+        "rationale": "The object has a flat top, which could be used to lift it."
+      },
+      {
+        "action": "contain",
+        "rationale": "The object has a rectangular shape, which could be used to contain or hold other objects."
+      },
+      {
+        "action": "display",
+        "rationale": "The object could be displayed on a shelf or a stand."
+      },
+      {
+        "action": "support",
+        "rationale": "The object has a flat bottom, which could support other objects."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.6,
+  "time": "2026-11-26 09:07:50"
+}

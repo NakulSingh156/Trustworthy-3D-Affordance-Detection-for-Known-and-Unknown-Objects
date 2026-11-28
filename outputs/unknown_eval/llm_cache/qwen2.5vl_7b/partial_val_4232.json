@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"spray bottle\",\n  \"summary\": \"The object has a shape typical of a spray bottle, with a nozzle at the top and a wider body, which is consistent with the front and side views.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The nozzle and trigger area are likely designed to be held and pressed, allowing the user to control the spray.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The nozzle area is typically where the spray mechanism is located, and it needs to be opened to release the contents.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The wide body of the bottle suggests it contains a liquid that can be poured out.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bottle could be displayed on a shelf or stand, showcasing its design and contents.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The bottle could be used to support a smaller object, such as a pen or a small tool, when placed on a flat surface.\"\n    },\n    {\n      \"action\": \"listen\",\n      \"rationale\": \"The bottle could be used to collect sounds, such as water dripping, which might be audible when the bottle is filled with water.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "spray bottle",
+    "summary": "The object has a shape typical of a spray bottle, with a nozzle at the top and a wider body, which is consistent with the front and side views.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The nozzle and trigger area are likely designed to be held and pressed, allowing the user to control the spray."
+      },
+      {
+        "action": "open",
+        "rationale": "The nozzle area is typically where the spray mechanism is located, and it needs to be opened to release the contents."
+      },
+      {
+        "action": "pour",
+        "rationale": "The wide body of the bottle suggests it contains a liquid that can be poured out."
+      },
+      {
+        "action": "display",
+        "rationale": "The bottle could be displayed on a shelf or stand, showcasing its design and contents."
+      },
+      {
+        "action": "support",
+        "rationale": "The bottle could be used to support a smaller object, such as a pen or a small tool, when placed on a flat surface."
+      },
+      {
+        "action": "listen",
+        "rationale": "The bottle could be used to collect sounds, such as water dripping, which might be audible when the bottle is filled with water."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 21.2,
+  "time": "2026-11-19 18:47:00"
+}

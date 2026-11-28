@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Vase\",\"summary\":\"The point cloud rendering shows a vase-like shape with a rounded base and a tapering body, consistent with a decorative container.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The rounded base and overall shape suggest grasping the vase for lifting or moving.\",\"support\":\"Base\"}, {\"action\":\"Rotate\",\"rationale\":\"The vase's form allows for rotation to view it from different angles.\",\"support\":\"Body\"}, {\"action\":\"Lift\",\"rationale\":\"The vase's shape is conducive to lifting.\",\"support\":\"Base\"}, {\"action\":\"Place\",\"rationale\":\"The vase's shape is conducive to placing it on a surface.\",\"support\":\"Base\"}, {\"action\":\"Stabilize\",\"rationale\":\"The base can be used to stabilize the vase.\",\"support\":\"Base\"}, {\"action\":\"Inspect\",\"rationale\":\"The overall shape allows for visual inspection.\",\"support\":\"Body\"}]}",
+  "response": {
+    "object_type": "Vase",
+    "summary": "The point cloud rendering shows a vase-like shape with a rounded base and a tapering body, consistent with a decorative container.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The rounded base and overall shape suggest grasping the vase for lifting or moving.",
+        "support": "Base"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The vase's form allows for rotation to view it from different angles.",
+        "support": "Body"
+      },
+      {
+        "action": "Lift",
+        "rationale": "The vase's shape is conducive to lifting.",
+        "support": "Base"
+      },
+      {
+        "action": "Place",
+        "rationale": "The vase's shape is conducive to placing it on a surface.",
+        "support": "Base"
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The base can be used to stabilize the vase.",
+        "support": "Base"
+      },
+      {
+        "action": "Inspect",
+        "rationale": "The overall shape allows for visual inspection.",
+        "support": "Body"
+      }
+    ]
+  },
+  "seconds": 12.4,
+  "time": "2026-11-19 16:59:56"
+}

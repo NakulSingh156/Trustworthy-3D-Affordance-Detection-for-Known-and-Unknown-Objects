@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/sink_0129.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Box",
+  "llm_summary": "The rendering shows a rectangular box with a lid, consistent with a container or storage box.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The box's shape and size suggest it can be lifted.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "open",
+      "rationale": "The lid suggests it can be opened.",
+      "mapped_to": "openable",
+      "resolved_to": "openable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The box's shape is suitable for containing objects.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The box can be placed on a surface.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The box can be pushed.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "The box can be displayed.",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "open",
+    "contain",
+    "lay on",
+    "push",
+    "display"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

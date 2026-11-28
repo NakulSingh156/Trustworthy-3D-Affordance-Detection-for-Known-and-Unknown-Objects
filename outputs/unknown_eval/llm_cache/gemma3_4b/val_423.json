@@ -1,0 +1,53 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Box\",\"summary\":\"The rendering shows a rectangular box with a lid, consistent with a container.\",\"affordances\":[{\"action\":\"lift\",\"rationale\":\"The box's shape is suitable for lifting.\",\"support\":\"Body\",\"probability\":0.8}, {\"action\":\"open\",\"rationale\":\"The lid suggests an opening action.\",\"support\":\"Lid\",\"probability\":0.7}, {\"action\":\"contain\",\"rationale\":\"The box is designed to hold objects.\",\"support\":\"Interior\",\"probability\":0.9}, {\"action\":\"lay on\",\"rationale\":\"The box can be placed on a surface.\",\"support\":\"Base\",\"probability\":0.6}, {\"action\":\"push\",\"rationale\":\"The box can be pushed to move it.\",\"support\":\"Base\",\"probability\":0.5}, {\"action\":\"display\",\"rationale\":\"The box can be used to show something inside.\",\"support\":\"Interior\",\"probability\":0.4}]}",
+  "response": {
+    "object_type": "Box",
+    "summary": "The rendering shows a rectangular box with a lid, consistent with a container.",
+    "affordances": [
+      {
+        "action": "lift",
+        "rationale": "The box's shape is suitable for lifting.",
+        "support": "Body",
+        "probability": 0.8
+      },
+      {
+        "action": "open",
+        "rationale": "The lid suggests an opening action.",
+        "support": "Lid",
+        "probability": 0.7
+      },
+      {
+        "action": "contain",
+        "rationale": "The box is designed to hold objects.",
+        "support": "Interior",
+        "probability": 0.9
+      },
+      {
+        "action": "lay on",
+        "rationale": "The box can be placed on a surface.",
+        "support": "Base",
+        "probability": 0.6
+      },
+      {
+        "action": "push",
+        "rationale": "The box can be pushed to move it.",
+        "support": "Base",
+        "probability": 0.5
+      },
+      {
+        "action": "display",
+        "rationale": "The box can be used to show something inside.",
+        "support": "Interior",
+        "probability": 0.4
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 10.1,
+  "time": "2026-11-26 07:40:29"
+}

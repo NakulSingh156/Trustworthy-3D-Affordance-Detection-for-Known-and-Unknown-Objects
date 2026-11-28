@@ -1,0 +1,42 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Boot\",\"summary\":\"The rendering shows a boot with a visible heel and a textured upper, consistent with a footwear item.\",\"affordances\":[{\"action\":\"lift\",\"rationale\":\"The boot's shape suggests lifting it with a gripper.\",\"support\":\"Foot\"},{\"action\":\"grasp\",\"rationale\":\"The boot's shape suggests grasping it with a gripper.\",\"support\":\"Foot\"},{\"action\":\"lay on\",\"rationale\":\"The boot's shape suggests laying it on a surface.\",\"support\":\"Foot\"},{\"action\":\"wear\",\"rationale\":\"The boot's shape suggests wearing it.\",\"support\":\"Foot\"},{\"action\":\"press\",\"rationale\":\"The boot's shape suggests pressing it against a surface.\",\"support\":\"Foot\"}]}",
+  "response": {
+    "object_type": "Boot",
+    "summary": "The rendering shows a boot with a visible heel and a textured upper, consistent with a footwear item.",
+    "affordances": [
+      {
+        "action": "lift",
+        "rationale": "The boot's shape suggests lifting it with a gripper.",
+        "support": "Foot"
+      },
+      {
+        "action": "grasp",
+        "rationale": "The boot's shape suggests grasping it with a gripper.",
+        "support": "Foot"
+      },
+      {
+        "action": "lay on",
+        "rationale": "The boot's shape suggests laying it on a surface.",
+        "support": "Foot"
+      },
+      {
+        "action": "wear",
+        "rationale": "The boot's shape suggests wearing it.",
+        "support": "Foot"
+      },
+      {
+        "action": "press",
+        "rationale": "The boot's shape suggests pressing it against a surface.",
+        "support": "Foot"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.8,
+  "time": "2026-11-26 07:50:59"
+}

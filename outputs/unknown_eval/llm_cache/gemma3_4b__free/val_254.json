@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Capsule\",\"summary\":\"The object has a rounded, elongated shape with a distinct head and tail, consistent with a capsule or pill.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The rounded shape suggests grasping with a gripper.\",\"support\":\"Body\"}, {\"action\":\"Lift\",\"rationale\":\"The capsule shape is easily lifted.\",\"support\":\"Body\"}, {\"action\":\"Rotate\",\"rationale\":\"The cylindrical shape allows for rotation.\",\"support\":\"Body\"}, {\"action\":\"Push\",\"rationale\":\"The elongated shape is suitable for pushing.\",\"support\":\"Body\"}, {\"action\":\"Detect\",\"rationale\":\"The shape is easily recognized by a vision system.\",\"support\":\"Body\"}, {\"action\":\"Measure\",\"rationale\":\"The dimensions are easily measured.\",\"support\":\"Body\"}]}",
+  "response": {
+    "object_type": "Capsule",
+    "summary": "The object has a rounded, elongated shape with a distinct head and tail, consistent with a capsule or pill.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The rounded shape suggests grasping with a gripper.",
+        "support": "Body"
+      },
+      {
+        "action": "Lift",
+        "rationale": "The capsule shape is easily lifted.",
+        "support": "Body"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The cylindrical shape allows for rotation.",
+        "support": "Body"
+      },
+      {
+        "action": "Push",
+        "rationale": "The elongated shape is suitable for pushing.",
+        "support": "Body"
+      },
+      {
+        "action": "Detect",
+        "rationale": "The shape is easily recognized by a vision system.",
+        "support": "Body"
+      },
+      {
+        "action": "Measure",
+        "rationale": "The dimensions are easily measured.",
+        "support": "Body"
+      }
+    ]
+  },
+  "seconds": 11.7,
+  "time": "2026-11-19 17:00:09"
+}

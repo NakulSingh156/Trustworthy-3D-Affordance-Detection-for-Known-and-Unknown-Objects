@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Coca-Cola Bottle\",\"summary\":\"The image clearly depicts a classic Coca-Cola bottle, represented in multiple views.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The bottle's shape is suitable for grasping with a gripper or hand.\",\"support\":\"Body\"}, {\"action\":\"Lift\",\"rationale\":\"The bottle's weight and shape allow for lifting.\",\"support\":\"Body\"}, {\"action\":\"Rotate\",\"rationale\":\"The bottle's cylindrical shape allows for rotation around its axis.\",\"support\":\"Body\"}, {\"action\":\"Pour\",\"rationale\":\"The bottle's top opening is designed for pouring liquid.\",\"support\":\"Top\"}, {\"action\":\"Detect\",\"rationale\":\"The bottle's shape is suitable for scanning with a sensor.\",\"support\":\"Body\"}, {\"action\":\"Measure\",\"rationale\":\"The bottle's dimensions are suitable for measurement.\",\"support\":\"Body\"}]}",
+  "response": {
+    "object_type": "Coca-Cola Bottle",
+    "summary": "The image clearly depicts a classic Coca-Cola bottle, represented in multiple views.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The bottle's shape is suitable for grasping with a gripper or hand.",
+        "support": "Body"
+      },
+      {
+        "action": "Lift",
+        "rationale": "The bottle's weight and shape allow for lifting.",
+        "support": "Body"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The bottle's cylindrical shape allows for rotation around its axis.",
+        "support": "Body"
+      },
+      {
+        "action": "Pour",
+        "rationale": "The bottle's top opening is designed for pouring liquid.",
+        "support": "Top"
+      },
+      {
+        "action": "Detect",
+        "rationale": "The bottle's shape is suitable for scanning with a sensor.",
+        "support": "Body"
+      },
+      {
+        "action": "Measure",
+        "rationale": "The bottle's dimensions are suitable for measurement.",
+        "support": "Body"
+      }
+    ]
+  },
+  "seconds": 9.8,
+  "time": "2026-11-19 17:02:22"
+}

@@ -1,0 +1,74 @@
+{
+  "input": "data/raw/modelnet40/hard/laptop_0153.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Box",
+  "llm_summary": "The rendering shows a rectangular prism with a solid interior, consistent with a box or container.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "The box shape is easily grasped by a robotic hand.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The box can be lifted due to its shape.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The box's interior suggests it can contain objects.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The box can be placed on a surface.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The box can be pushed, potentially to move it.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "The box can be presented as an object.",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    }
+  ],
+  "supported": [
+    {
+      "label": "lay on",
+      "source": "mapped",
+      "llm_word": "lay on",
+      "trust": 39.39,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 53
+    }
+  ],
+  "deferred": [
+    "grasp",
+    "lift",
+    "contain",
+    "push",
+    "display"
+  ],
+  "scan_supported_without_llm": [
+    "layable",
+    "sittable",
+    "move"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

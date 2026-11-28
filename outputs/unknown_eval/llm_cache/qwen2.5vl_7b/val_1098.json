@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"box\",\n  \"summary\": \"The object has a rectangular shape with a smaller rectangle inside, suggesting a container or a box with a lid.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface, which is a common feature for objects that can be grasped.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The side view shows a smaller rectangle inside, which could be a lid that can be opened.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The smaller rectangle inside the larger one suggests the object could be used to contain smaller items.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The top view shows a flat surface, which is suitable for lifting the object.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object's shape and size suggest it could be used to display items.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The object's shape and size suggest it could be pushed into a larger container.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "box",
+    "summary": "The object has a rectangular shape with a smaller rectangle inside, suggesting a container or a box with a lid.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface, which is a common feature for objects that can be grasped."
+      },
+      {
+        "action": "open",
+        "rationale": "The side view shows a smaller rectangle inside, which could be a lid that can be opened."
+      },
+      {
+        "action": "contain",
+        "rationale": "The smaller rectangle inside the larger one suggests the object could be used to contain smaller items."
+      },
+      {
+        "action": "lift",
+        "rationale": "The top view shows a flat surface, which is suitable for lifting the object."
+      },
+      {
+        "action": "display",
+        "rationale": "The object's shape and size suggest it could be used to display items."
+      },
+      {
+        "action": "push",
+        "rationale": "The object's shape and size suggest it could be pushed into a larger container."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.4,
+  "time": "2026-11-26 08:55:23"
+}

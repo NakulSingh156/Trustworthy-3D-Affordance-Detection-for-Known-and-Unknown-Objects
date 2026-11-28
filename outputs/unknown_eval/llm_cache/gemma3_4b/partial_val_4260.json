@@ -1,0 +1,47 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"bottle\",\"summary\":\"The rendering shows a bottle with a distinct neck and body, consistent with a typical bottle shape.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The overall shape is suitable for grasping with a gripper.\",\"weight\":0.8}, {\"action\":\"lift\",\"rationale\":\"The bottle's shape allows for lifting with a robotic arm.\",\"weight\":0.7}, {\"action\":\"pour\",\"rationale\":\"The bottle's neck suggests it could be used to pour liquid.\",\"weight\":0.6}, {\"action\":\"contain\",\"rationale\":\"The bottle's shape is designed to contain liquid or other substances.\",\"weight\":0.9}, {\"action\":\"lay on\",\"rationale\":\"The bottle can be laid on a surface.\",\"weight\":0.5}, {\"action\":\"display\",\"rationale\":\"The bottle can be displayed as an object.\",\"weight\":0.4}]}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The rendering shows a bottle with a distinct neck and body, consistent with a typical bottle shape.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The overall shape is suitable for grasping with a gripper.",
+        "weight": 0.8
+      },
+      {
+        "action": "lift",
+        "rationale": "The bottle's shape allows for lifting with a robotic arm.",
+        "weight": 0.7
+      },
+      {
+        "action": "pour",
+        "rationale": "The bottle's neck suggests it could be used to pour liquid.",
+        "weight": 0.6
+      },
+      {
+        "action": "contain",
+        "rationale": "The bottle's shape is designed to contain liquid or other substances.",
+        "weight": 0.9
+      },
+      {
+        "action": "lay on",
+        "rationale": "The bottle can be laid on a surface.",
+        "weight": 0.5
+      },
+      {
+        "action": "display",
+        "rationale": "The bottle can be displayed as an object.",
+        "weight": 0.4
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 10.0,
+  "time": "2026-11-19 19:38:35"
+}

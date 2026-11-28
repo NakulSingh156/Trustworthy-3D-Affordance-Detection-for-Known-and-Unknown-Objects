@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bowl\",\n  \"summary\": \"The object has a circular shape with a shallow depression, typical of a bowl, and the point-cloud rendering shows a gradient that suggests depth and curvature.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The circular shape and shallow depression suggest the object could be held and manipulated, as in grasping.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The bowl-like shape is designed to hold and contain objects, such as food or liquid.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The shallow depth and circular shape allow the object to be lifted and moved without spilling its contents.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bowl's shape and smooth surface make it suitable for displaying items, such as flowers or decorative objects.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The bowl's shape and depth provide a stable surface for supporting small objects or items.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The bowl's shape and shallow depth make it suitable for pouring liquids, such as water or soup.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bowl",
+    "summary": "The object has a circular shape with a shallow depression, typical of a bowl, and the point-cloud rendering shows a gradient that suggests depth and curvature.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The circular shape and shallow depression suggest the object could be held and manipulated, as in grasping."
+      },
+      {
+        "action": "contain",
+        "rationale": "The bowl-like shape is designed to hold and contain objects, such as food or liquid."
+      },
+      {
+        "action": "lift",
+        "rationale": "The shallow depth and circular shape allow the object to be lifted and moved without spilling its contents."
+      },
+      {
+        "action": "display",
+        "rationale": "The bowl's shape and smooth surface make it suitable for displaying items, such as flowers or decorative objects."
+      },
+      {
+        "action": "support",
+        "rationale": "The bowl's shape and depth provide a stable surface for supporting small objects or items."
+      },
+      {
+        "action": "pour",
+        "rationale": "The bowl's shape and shallow depth make it suitable for pouring liquids, such as water or soup."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.3,
+  "time": "2026-11-19 18:40:01"
+}

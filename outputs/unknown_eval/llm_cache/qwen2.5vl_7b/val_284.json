@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"door handle\",\n  \"summary\": \"The shape and structure resemble a door handle, with a central protrusion and flanking supports.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The central protrusion is designed to be held and turned, which is the primary function of a door handle.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The handle is typically used to open a door, which is a common physical action associated with door handles.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The handle can be pulled to assist in opening the door, especially if the door is heavy or difficult to open with one hand.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The handle can be displayed to indicate the direction of the door's opening.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The handle can be pressed to release a door that is stuck or to assist in opening it if it is stuck.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The handle could be cut if it is damaged or if the door needs to be replaced, although this is not a common use case.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "door handle",
+    "summary": "The shape and structure resemble a door handle, with a central protrusion and flanking supports.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The central protrusion is designed to be held and turned, which is the primary function of a door handle."
+      },
+      {
+        "action": "open",
+        "rationale": "The handle is typically used to open a door, which is a common physical action associated with door handles."
+      },
+      {
+        "action": "pull",
+        "rationale": "The handle can be pulled to assist in opening the door, especially if the door is heavy or difficult to open with one hand."
+      },
+      {
+        "action": "display",
+        "rationale": "The handle can be displayed to indicate the direction of the door's opening."
+      },
+      {
+        "action": "press",
+        "rationale": "The handle can be pressed to release a door that is stuck or to assist in opening it if it is stuck."
+      },
+      {
+        "action": "cut",
+        "rationale": "The handle could be cut if it is damaged or if the door needs to be replaced, although this is not a common use case."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.5,
+  "time": "2026-11-26 08:00:20"
+}

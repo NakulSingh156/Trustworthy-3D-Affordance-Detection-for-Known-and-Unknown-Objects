@@ -1,0 +1,58 @@
+{
+  "input": "data/raw/modelnet40/hard/bench_0176.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "bench",
+  "llm_summary": "The rendering shows a simple, rectangular bench with a slightly angled 3/4 view, suggesting a typical outdoor seating arrangement.",
+  "llm_actions": [
+    {
+      "llm_action": "sit on",
+      "rationale": "The bench's shape and size are suitable for a person to sit on.",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The bench's design allows it to be used as a support for objects or people.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The bench's shape and size are suitable for a person to lay on.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The robot could grasp the bench's edge to stabilize it.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    }
+  ],
+  "supported": [
+    {
+      "label": "support",
+      "source": "mapped",
+      "llm_word": "support",
+      "trust": 38.92,
+      "verdict": "Conditionally Trusted",
+      "note": "",
+      "n_points": 271
+    }
+  ],
+  "deferred": [
+    "sit on",
+    "lay on",
+    "grasp"
+  ],
+  "scan_supported_without_llm": [
+    "support"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

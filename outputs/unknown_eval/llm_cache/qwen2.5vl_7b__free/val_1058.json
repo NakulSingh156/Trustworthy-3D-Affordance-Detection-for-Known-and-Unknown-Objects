@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"spray bottle\",\n  \"summary\": \"The object has a shape consistent with a spray bottle, with a nozzle at the top and a wider body for holding liquid.\",\n  \"affordances\": [\n    {\n      \"action\": \"spray\",\n      \"rationale\": \"The nozzle at the top is typical for spraying liquids.\"\n    },\n    {\n      \"action\": \"hold\",\n      \"rationale\": \"The wider body provides a surface to hold and grip.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The bottle can be tilted to pour the liquid.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The bottle can be rotated to clean or spray in different directions.\"\n    },\n    {\n      \"action\": \"shake\",\n      \"rationale\": \"The bottle can be shaken to mix the contents.\"\n    },\n    {\n      \"action\": \"cap\",\n      \"rationale\": \"The cap at the top can be used to close the bottle.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "spray bottle",
+    "summary": "The object has a shape consistent with a spray bottle, with a nozzle at the top and a wider body for holding liquid.",
+    "affordances": [
+      {
+        "action": "spray",
+        "rationale": "The nozzle at the top is typical for spraying liquids."
+      },
+      {
+        "action": "hold",
+        "rationale": "The wider body provides a surface to hold and grip."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The bottle can be tilted to pour the liquid."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The bottle can be rotated to clean or spray in different directions."
+      },
+      {
+        "action": "shake",
+        "rationale": "The bottle can be shaken to mix the contents."
+      },
+      {
+        "action": "cap",
+        "rationale": "The cap at the top can be used to close the bottle."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.9,
+  "time": "2026-11-19 18:10:23"
+}

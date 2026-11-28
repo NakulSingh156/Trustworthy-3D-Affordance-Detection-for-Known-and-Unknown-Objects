@@ -1,0 +1,20 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"mug\",\"summary\":\"The image shows a mug with a handle, clearly visible in all four views.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - designed for holding and lifting\",\"action\":\"lift\",\"rationale\":\"Body - designed for holding and lifting\",\"action\":\"pour\",\"rationale\":\"Open top - designed for pouring liquids\",\"action\":\"rotate\",\"rationale\":\"Body - designed for rotating\",\"action\":\"place\",\"rationale\":\"Handle - designed for placing on a surface\",\"action\":\"stabilize\",\"rationale\":\"Body - designed for providing a stable base\"}]}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The image shows a mug with a handle, clearly visible in all four views.",
+    "affordances": [
+      {
+        "action": "stabilize",
+        "rationale": "Body - designed for providing a stable base"
+      }
+    ]
+  },
+  "seconds": 8.3,
+  "time": "2026-11-19 17:12:46"
+}

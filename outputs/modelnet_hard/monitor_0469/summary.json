@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/monitor_0469.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "monitor",
+  "llm_summary": "The rendering shows a typical computer monitor with a stand, presenting views from various angles.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The stand provides a base for lifting the monitor.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "The monitor's primary function is to display images.",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The stand provides support for the monitor.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The robot could grasp the monitor's frame.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The robot could lay the monitor flat on a surface.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The robot could contain the monitor within a protective case.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "display",
+    "support",
+    "grasp",
+    "lay on",
+    "contain"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

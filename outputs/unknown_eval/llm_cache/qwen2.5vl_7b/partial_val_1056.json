@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"pizza\",\n  \"summary\": \"The object has a circular shape with a flat top and varying shades indicating different toppings or crust thickness, typical of a pizza.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The circular shape and flat top suggest it is a pizza, which can be grasped for serving.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The object's circular shape and flat top make it suitable for lifting, possibly to serve or place on a plate.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object's appearance suggests it is a pizza, which can be displayed to showcase its toppings or crust.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The object's circular shape with varying shades could indicate different toppings or crust thickness, making it suitable for cutting into slices.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The object's circular shape and flat top suggest it can be pushed to move it from one place to another.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The object's circular shape and flat top suggest it can be pulled to move it from one place to another.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "pizza",
+    "summary": "The object has a circular shape with a flat top and varying shades indicating different toppings or crust thickness, typical of a pizza.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The circular shape and flat top suggest it is a pizza, which can be grasped for serving."
+      },
+      {
+        "action": "lift",
+        "rationale": "The object's circular shape and flat top make it suitable for lifting, possibly to serve or place on a plate."
+      },
+      {
+        "action": "display",
+        "rationale": "The object's appearance suggests it is a pizza, which can be displayed to showcase its toppings or crust."
+      },
+      {
+        "action": "cut",
+        "rationale": "The object's circular shape with varying shades could indicate different toppings or crust thickness, making it suitable for cutting into slices."
+      },
+      {
+        "action": "push",
+        "rationale": "The object's circular shape and flat top suggest it can be pushed to move it from one place to another."
+      },
+      {
+        "action": "pull",
+        "rationale": "The object's circular shape and flat top suggest it can be pulled to move it from one place to another."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.7,
+  "time": "2026-11-19 18:42:01"
+}

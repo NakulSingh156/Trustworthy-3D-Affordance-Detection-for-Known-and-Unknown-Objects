@@ -1,0 +1,30 @@
+{
+  "input": "data/raw/modelnet40/hard/piano_0234.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Piano",
+  "llm_summary": "The rendering shows a piano with a visible keyboard, legs, and a lid, consistent with a standard piano design.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Keyboard - The keyboard can be grasped.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp"
+  ],
+  "scan_supported_without_llm": [
+    "sittable",
+    "support",
+    "move"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

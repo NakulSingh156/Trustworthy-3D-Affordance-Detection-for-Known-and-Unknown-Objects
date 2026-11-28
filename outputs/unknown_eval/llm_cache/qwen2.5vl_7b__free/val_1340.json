@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"cylinder\",\n  \"summary\": \"The object has a circular top and bottom with a uniform cross-section, indicating a cylinder shape.\",\n  \"affordances\": [\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The top view shows a circular shape, which allows the object to be rotated around its axis.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The side view shows a rectangular shape, indicating the object can be tilted to different angles.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The front and side views show a uniform shape, suggesting the object can be stacked with others of the same size.\"\n    },\n    {\n      \"action\": \"slide\",\n      \"rationale\": \"The object's uniform shape allows it to slide smoothly over flat surfaces.\"\n    },\n    {\n      \"action\": \"tilt and stack\",\n      \"rationale\": \"The object can be tilted to different angles and stacked with others, demonstrating versatility in handling.\"\n    },\n    {\n      \"action\": \"tilt and slide\",\n      \"rationale\": \"The object can be tilted to different angles and slide over surfaces, showing adaptability in movement.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "cylinder",
+    "summary": "The object has a circular top and bottom with a uniform cross-section, indicating a cylinder shape.",
+    "affordances": [
+      {
+        "action": "rotate",
+        "rationale": "The top view shows a circular shape, which allows the object to be rotated around its axis."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The side view shows a rectangular shape, indicating the object can be tilted to different angles."
+      },
+      {
+        "action": "stack",
+        "rationale": "The front and side views show a uniform shape, suggesting the object can be stacked with others of the same size."
+      },
+      {
+        "action": "slide",
+        "rationale": "The object's uniform shape allows it to slide smoothly over flat surfaces."
+      },
+      {
+        "action": "tilt and stack",
+        "rationale": "The object can be tilted to different angles and stacked with others, demonstrating versatility in handling."
+      },
+      {
+        "action": "tilt and slide",
+        "rationale": "The object can be tilted to different angles and slide over surfaces, showing adaptability in movement."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.5,
+  "time": "2026-11-19 18:19:42"
+}

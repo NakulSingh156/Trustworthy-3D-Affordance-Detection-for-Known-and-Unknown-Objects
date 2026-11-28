@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"pillow\",\n  \"summary\": \"The object has a rounded, soft appearance with a textured surface, resembling a pillow.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a circular shape, which is typical for a pillow's top surface.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The side view shows a curved shape, which is consistent with a pillow's side profile for providing support.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The front and side views show a shape that could be lifted, as pillows are often used to elevate or support something.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The top view shows a textured surface, which could be used to display a pattern or design.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The side view shows a curved shape that could be pushed into a corner or onto a surface.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The top view shows a circular shape, which could be cut to create a smaller pillow or a specific shape.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "pillow",
+    "summary": "The object has a rounded, soft appearance with a textured surface, resembling a pillow.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a circular shape, which is typical for a pillow's top surface."
+      },
+      {
+        "action": "support",
+        "rationale": "The side view shows a curved shape, which is consistent with a pillow's side profile for providing support."
+      },
+      {
+        "action": "lift",
+        "rationale": "The front and side views show a shape that could be lifted, as pillows are often used to elevate or support something."
+      },
+      {
+        "action": "display",
+        "rationale": "The top view shows a textured surface, which could be used to display a pattern or design."
+      },
+      {
+        "action": "push",
+        "rationale": "The side view shows a curved shape that could be pushed into a corner or onto a surface."
+      },
+      {
+        "action": "cut",
+        "rationale": "The top view shows a circular shape, which could be cut to create a smaller pillow or a specific shape."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.0,
+  "time": "2026-11-19 18:39:01"
+}

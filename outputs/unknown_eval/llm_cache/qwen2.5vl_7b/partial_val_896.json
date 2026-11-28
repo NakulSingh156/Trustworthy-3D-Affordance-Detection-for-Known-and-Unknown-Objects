@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"pen\",\n  \"summary\": \"The object has a cylindrical shape with a pointed tip, typical of a pen.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The hand-like shape at the bottom suggests a grip point for holding.\"\n    },\n    {\n      \"action\": \"write\",\n      \"rationale\": \"The pointed tip is characteristic of a pen tip used for writing.\"\n    },\n    {\n      \"action\": \"hold\",\n      \"rationale\": \"The hand-like shape at the bottom suggests a grip point for holding.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object's shape and tip are consistent with a pen, which is often displayed in a holder.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The pointed tip could be used to press down on paper for writing.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The pointed tip could be used to cut small pieces of paper or other materials.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "pen",
+    "summary": "The object has a cylindrical shape with a pointed tip, typical of a pen.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The hand-like shape at the bottom suggests a grip point for holding."
+      },
+      {
+        "action": "write",
+        "rationale": "The pointed tip is characteristic of a pen tip used for writing."
+      },
+      {
+        "action": "hold",
+        "rationale": "The hand-like shape at the bottom suggests a grip point for holding."
+      },
+      {
+        "action": "display",
+        "rationale": "The object's shape and tip are consistent with a pen, which is often displayed in a holder."
+      },
+      {
+        "action": "press",
+        "rationale": "The pointed tip could be used to press down on paper for writing."
+      },
+      {
+        "action": "cut",
+        "rationale": "The pointed tip could be used to cut small pieces of paper or other materials."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.6,
+  "time": "2026-11-19 18:28:41"
+}

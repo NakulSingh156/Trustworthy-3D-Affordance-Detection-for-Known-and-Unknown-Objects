@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The shape and proportions are consistent with a beverage bottle, with a narrow neck and wider body.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The wider body provides a stable surface for a hand to grip.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The narrow neck allows for controlled pouring of liquid.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The circular top allows for easy opening and closing.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The bottle's shape is designed to be held and carried.\"\n    },\n    {\n      \"action\": \"shake\",\n      \"rationale\": \"The bottle's shape can be used to mix contents, if it contains a liquid.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The bottle's shape allows for controlled pouring of liquid.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The shape and proportions are consistent with a beverage bottle, with a narrow neck and wider body.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The wider body provides a stable surface for a hand to grip."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The narrow neck allows for controlled pouring of liquid."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The circular top allows for easy opening and closing."
+      },
+      {
+        "action": "lift",
+        "rationale": "The bottle's shape is designed to be held and carried."
+      },
+      {
+        "action": "shake",
+        "rationale": "The bottle's shape can be used to mix contents, if it contains a liquid."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The bottle's shape allows for controlled pouring of liquid."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.6,
+  "time": "2026-11-19 18:06:05"
+}

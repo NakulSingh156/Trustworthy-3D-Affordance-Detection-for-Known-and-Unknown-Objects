@@ -1,0 +1,35 @@
+
+==================================================================
+  baseline_fix   (epoch 18, 800 val shapes)
+==================================================================
+  proposed actions: 1,879,029   precision: 0.0771
+
+  AUROC for predicting a FALSE POSITIVE among proposed actions
+  (0.5 = useless; higher = better at spotting the model's own errors)
+    low-prob   (1-p)     0.8452
+    entropy              0.8244
+    margin     -(p-t)    0.7041
+
+==================================================================
+  language_fix   (epoch 14, 800 val shapes)
+==================================================================
+  proposed actions: 2,089,452   precision: 0.0694
+
+  AUROC for predicting a FALSE POSITIVE among proposed actions
+  (0.5 = useless; higher = better at spotting the model's own errors)
+    low-prob   (1-p)     0.8607
+    entropy              0.8066
+    margin     -(p-t)    0.7105
+
+==================================================================
+  vl_fix   (epoch 12, 800 val shapes)
+==================================================================
+  proposed actions: 2,167,329   precision: 0.0665
+
+  AUROC for predicting a FALSE POSITIVE among proposed actions
+  (0.5 = useless; higher = better at spotting the model's own errors)
+    low-prob   (1-p)     0.8538
+    entropy              0.7929
+    margin     -(p-t)    0.7038
+
+[saved] outputs/logs/uncertainty_control.json

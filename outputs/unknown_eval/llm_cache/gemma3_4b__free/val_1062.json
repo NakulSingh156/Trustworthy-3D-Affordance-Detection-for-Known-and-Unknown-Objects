@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bottle\",\"summary\":\"The rendering shows a cylindrical object with a rounded neck, consistent with a bottle. The various views confirm its shape and dimensions.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The cylindrical shape and rounded neck suggest grasping the bottle for handling.\",\"weight\":0.8},{\"action\":\"Lift\",\"rationale\":\"The shape is conducive to lifting and carrying.\",\"weight\":0.7},{\"action\":\"Rotate\",\"rationale\":\"The cylindrical shape allows for rotation.\",\"weight\":0.6},{\"action\":\"Pour\",\"rationale\":\"The bottle shape is suitable for pouring liquid.\",\"weight\":0.5},{\"action\":\"Stabilize\",\"rationale\":\"The shape and size allow for stabilization.\",\"weight\":0.4},{\"action\":\"Measure\",\"rationale\":\"The cylindrical shape is suitable for measuring volume.\",\"weight\":0.3}]}",
+  "response": {
+    "object_type": "Bottle",
+    "summary": "The rendering shows a cylindrical object with a rounded neck, consistent with a bottle. The various views confirm its shape and dimensions.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The cylindrical shape and rounded neck suggest grasping the bottle for handling.",
+        "weight": 0.8
+      },
+      {
+        "action": "Lift",
+        "rationale": "The shape is conducive to lifting and carrying.",
+        "weight": 0.7
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The cylindrical shape allows for rotation.",
+        "weight": 0.6
+      },
+      {
+        "action": "Pour",
+        "rationale": "The bottle shape is suitable for pouring liquid.",
+        "weight": 0.5
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The shape and size allow for stabilization.",
+        "weight": 0.4
+      },
+      {
+        "action": "Measure",
+        "rationale": "The cylindrical shape is suitable for measuring volume.",
+        "weight": 0.3
+      }
+    ]
+  },
+  "seconds": 9.6,
+  "time": "2026-11-19 17:05:35"
+}

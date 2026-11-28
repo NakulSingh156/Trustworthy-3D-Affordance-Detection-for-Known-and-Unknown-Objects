@@ -1,0 +1,37 @@
+
+==================================================================
+  baseline_1024   (epoch 23, 800 val shapes)
+==================================================================
+  proposed actions: 2,079,705   precision: 0.0694
+
+  AUROC for predicting a FALSE POSITIVE among proposed actions
+  (0.5 = useless; higher = better at spotting the model's own errors)
+    low-prob   (1-p)     0.8365
+    entropy              0.8131
+    margin     -(p-t)    0.7007
+
+==================================================================
+  twopath_1024   (epoch 13, 800 val shapes)
+==================================================================
+  proposed actions: 2,466,610   precision: 0.0585
+
+  AUROC for predicting a FALSE POSITIVE among proposed actions
+  (0.5 = useless; higher = better at spotting the model's own errors)
+    low-prob   (1-p)     0.8687
+    disagreement         0.8258  <-- OURS
+    entropy              0.8226
+    margin     -(p-t)    0.7447
+
+  logistic probe (held-out half) — does disagreement ADD to confidence?
+    p only               0.8689
+    disagreement only    0.8232
+    p + disagreement     0.8695
+
+[saved] outputs/logs/uncertainty_control.json
+
+==================================================================
+  VERDICT
+==================================================================
+  disagreement            0.8258
+  best single-model signal 0.8687
+  -> disagreement LOSES to plain confidence. Rethink the claim.

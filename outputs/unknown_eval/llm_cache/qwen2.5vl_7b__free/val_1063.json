@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a narrow neck, typical of beverage bottles.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle has a narrow neck and wider body, making it suitable for a gripping action.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The top view shows a circular opening, which could be used to pour or pour from.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The side view shows the bottle's cylindrical shape, which could be rotated for different orientations.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The top view shows a circular opening, which could be used to open the bottle.\"\n    },\n    {\n      \"action\": \"tilt_to_drink\",\n      \"rationale\": \"The bottle's shape and the circular opening at the top suggest it could be tilted to drink from.\"\n    },\n    {\n      \"action\": \"tilt_to_pour\",\n      \"rationale\": \"The bottle's shape and the circular opening at the top suggest it could be tilted to pour.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a narrow neck, typical of beverage bottles.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle has a narrow neck and wider body, making it suitable for a gripping action."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The top view shows a circular opening, which could be used to pour or pour from."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The side view shows the bottle's cylindrical shape, which could be rotated for different orientations."
+      },
+      {
+        "action": "open",
+        "rationale": "The top view shows a circular opening, which could be used to open the bottle."
+      },
+      {
+        "action": "tilt_to_drink",
+        "rationale": "The bottle's shape and the circular opening at the top suggest it could be tilted to drink from."
+      },
+      {
+        "action": "tilt_to_pour",
+        "rationale": "The bottle's shape and the circular opening at the top suggest it could be tilted to pour."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.6,
+  "time": "2026-11-19 18:12:04"
+}

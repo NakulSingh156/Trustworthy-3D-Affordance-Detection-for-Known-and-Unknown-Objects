@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"faucet\",\"summary\":\"The object has a curved spout and two handles, typical of a faucet design.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The handles are designed for manual control, allowing the user to adjust the water flow\"},{\"action\":\"open\",\"rationale\":\"The spout is designed to direct water flow, which can be opened or closed\"},{\"action\":\"support\",\"rationale\":\"The base of the faucet could support a sink or other fixture\"},{\"action\":\"display\",\"rationale\":\"The faucet is designed to be mounted on a wall or sink, serving as a decorative element\"},{\"action\":\"push\",\"rationale\":\"The handles can be pushed to adjust the water pressure\"},{\"action\":\"pull\",\"rationale\":\"The handles can be pulled to adjust the water temperature\"}]}",
+  "response": {
+    "object_type": "faucet",
+    "summary": "The object has a curved spout and two handles, typical of a faucet design.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handles are designed for manual control, allowing the user to adjust the water flow"
+      },
+      {
+        "action": "open",
+        "rationale": "The spout is designed to direct water flow, which can be opened or closed"
+      },
+      {
+        "action": "support",
+        "rationale": "The base of the faucet could support a sink or other fixture"
+      },
+      {
+        "action": "display",
+        "rationale": "The faucet is designed to be mounted on a wall or sink, serving as a decorative element"
+      },
+      {
+        "action": "push",
+        "rationale": "The handles can be pushed to adjust the water pressure"
+      },
+      {
+        "action": "pull",
+        "rationale": "The handles can be pulled to adjust the water temperature"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 15.8,
+  "time": "2026-11-26 08:17:36"
+}

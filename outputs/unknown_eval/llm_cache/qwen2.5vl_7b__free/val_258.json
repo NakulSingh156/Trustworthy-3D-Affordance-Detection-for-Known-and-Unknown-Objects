@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"sphere\",\n  \"summary\": \"The object appears to be a sphere due to the uniform distribution of points and the symmetrical appearance in all views.\",\n  \"affordances\": [\n    {\n      \"action\": \"roll\",\n      \"rationale\": \"The spherical shape allows for rolling, which is a common action for objects of this type.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The spherical shape can be tilted, which is another common action for spheres.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The spherical shape can be rotated freely in any direction, which is a natural movement for a sphere.\"\n    },\n    {\n      \"action\": \"spin\",\n      \"rationale\": \"The spherical shape can spin around its center, which is a common action for spheres.\"\n    },\n    {\n      \"action\": \"slide\",\n      \"rationale\": \"The spherical shape can slide across a surface, which is a possible action for a sphere.\"\n    },\n    {\n      \"action\": \"jump\",\n      \"rationale\": \"The spherical shape can be lifted and then released to bounce or roll, which is a possible action for a sphere.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "sphere",
+    "summary": "The object appears to be a sphere due to the uniform distribution of points and the symmetrical appearance in all views.",
+    "affordances": [
+      {
+        "action": "roll",
+        "rationale": "The spherical shape allows for rolling, which is a common action for objects of this type."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The spherical shape can be tilted, which is another common action for spheres."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The spherical shape can be rotated freely in any direction, which is a natural movement for a sphere."
+      },
+      {
+        "action": "spin",
+        "rationale": "The spherical shape can spin around its center, which is a common action for spheres."
+      },
+      {
+        "action": "slide",
+        "rationale": "The spherical shape can slide across a surface, which is a possible action for a sphere."
+      },
+      {
+        "action": "jump",
+        "rationale": "The spherical shape can be lifted and then released to bounce or roll, which is a possible action for a sphere."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.4,
+  "time": "2026-11-19 18:03:24"
+}

@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bottle\",\"summary\":\"The rendering shows a typical glass bottle with a cylindrical body and a rounded base. The views confirm this shape and suggest a standard bottle design.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The bottle's shape is suitable for grasping with a gripper or hand.\",\"probability\":0.8}, {\"action\":\"Lift\",\"rationale\":\"The bottle's weight and shape allow for lifting.\",\"probability\":0.9}, {\"action\":\"Rotate\",\"rationale\":\"The cylindrical shape allows for rotation around the central axis.\",\"probability\":0.7}, {\"action\":\"Pour\",\"rationale\":\"The bottle's shape is suitable for pouring liquid.\",\"probability\":0.6}, {\"action\":\"Stabilize\",\"rationale\":\"The base can be used for stabilization\",\"probability\":0.5}, {\"action\":\"Detect\",\"rationale\":\"The bottle's shape can be used to detect its presence and orientation\",\"probability\":0.4}]}",
+  "response": {
+    "object_type": "Bottle",
+    "summary": "The rendering shows a typical glass bottle with a cylindrical body and a rounded base. The views confirm this shape and suggest a standard bottle design.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The bottle's shape is suitable for grasping with a gripper or hand.",
+        "probability": 0.8
+      },
+      {
+        "action": "Lift",
+        "rationale": "The bottle's weight and shape allow for lifting.",
+        "probability": 0.9
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The cylindrical shape allows for rotation around the central axis.",
+        "probability": 0.7
+      },
+      {
+        "action": "Pour",
+        "rationale": "The bottle's shape is suitable for pouring liquid.",
+        "probability": 0.6
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The base can be used for stabilization",
+        "probability": 0.5
+      },
+      {
+        "action": "Detect",
+        "rationale": "The bottle's shape can be used to detect its presence and orientation",
+        "probability": 0.4
+      }
+    ]
+  },
+  "seconds": 10.1,
+  "time": "2026-11-19 17:04:03"
+}

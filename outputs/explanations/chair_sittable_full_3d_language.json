@@ -1,0 +1,322 @@
+{
+  "request": {
+    "action": "sittable",
+    "model": "language",
+    "reference_model": "baseline",
+    "view": "full_3d",
+    "object_type": "Chair",
+    "object_type_seen_in_training": true,
+    "n_points": 1024,
+    "meta": {
+      "split": "val",
+      "row": 439,
+      "shape_id": "f51ab8433184dfd2c8687ff9b0b4e4ac",
+      "checkpoints": {
+        "language": "language_fix",
+        "baseline": "baseline_fix"
+      }
+    }
+  },
+  "method": {
+    "formula": "trust_score = 100 * (0.848*support + 0.000*coherence + 0.067*corroboration + 0.085*condition_reliability)",
+    "weights": {
+      "support": 0.848242,
+      "coherence": 0.0,
+      "corroboration": 0.066865,
+      "condition_reliability": 0.084893
+    },
+    "provenance": {
+      "written_by": "scripts/16_fit_trust_score.py",
+      "date": "2026-10-15",
+      "models": {
+        "baseline": "baseline_fix",
+        "language": "language_fix"
+      },
+      "reference_pairs": {
+        "baseline": "language",
+        "language": "baseline"
+      },
+      "fit_data": "validation fit half (even positions): 3429 clouds, 7227 candidate regions",
+      "weights_method": "logistic regression of region correctness on the four factors; coefficients normalised to sum to 1",
+      "logistic_regression": {
+        "coefficients": {
+          "support": 7.696660817163842,
+          "corroboration": 0.6067119633678733,
+          "condition_reliability": 0.7702860545987664
+        },
+        "intercept": -4.740967982970886,
+        "dropped": [
+          {
+            "factor": "coherence",
+            "coefficient": -0.5762394005284192
+          }
+        ]
+      },
+      "test_auroc": {
+        "trust_score": 0.6500710013877166,
+        "support": 0.6372130547951502,
+        "coherence": 0.4878811307191676,
+        "corroboration": 0.5856899143053389,
+        "condition_reliability": 0.48761539599221065
+      }
+    },
+    "thresholds": {
+      "not_trusted_below": 0.0,
+      "trusted_at_least": 100.0,
+      "success_definition": "a region is correct when >= 50% of its points truly afford the action",
+      "trusted_target": 0.8,
+      "reject_target": 0.2
+    },
+    "proposal": {
+      "support_threshold": 0.3,
+      "knn": 10,
+      "min_region_points": 20
+    },
+    "calibration": {
+      "method": "offset_fix",
+      "detail": "subtract log(pos_weight) per action; pos_weight from training-set positive rates, capped at 50 (src/utils/trust.py)"
+    }
+  },
+  "definitions": {
+    "model_confidence": "Mean calibrated probability (offset fix) the model assigns to the region's points for the requested action. The model's own belief; one input to the trust score.",
+    "trust_score": "100 x weighted sum of four evidence factors (support, coherence, corroboration, condition reliability). A ranking score, not a probability of being correct.",
+    "rule_status": "Result of each validation check. A failed mandatory check makes the action Not Trusted whatever the trust score.",
+    "decision": "What the robot should do, derived from the verdict.",
+    "empirical_success": "How often regions in the same score band were correct (>= 50% of their points truly afford the action) on held-out validation data. Historical evidence, not a guarantee for this object."
+  },
+  "reproducibility": {
+    "config_hash": "954bbcf91900",
+    "input_hash": "1807646bbf8f",
+    "deterministic": true
+  },
+  "request_checks": [
+    {
+      "id": "C1",
+      "name": "Input validity",
+      "mandatory": true,
+      "what": "The object is a usable point cloud, the scores are valid probabilities, the action is one of the 18.",
+      "evidence": "1024 finite points, 18 probabilities per point in [0, 1], action 'sittable' known",
+      "result": "pass",
+      "why": "Nothing downstream is meaningful on malformed input.",
+      "impact": "Evaluation continues."
+    },
+    {
+      "id": "C2",
+      "name": "Sufficient supporting evidence",
+      "mandatory": true,
+      "what": "At least one connected part of the object is supported for 'sit on' by enough points.",
+      "evidence": "1 candidate region(s) with >= 20 points scoring >= 0.3 for 'sit on'; 1 smaller fragment(s) set aside (sizes [1])",
+      "result": "pass",
+      "why": "Acting on a handful of scattered points is guessing, not evidence.",
+      "impact": "Candidates are scored."
+    }
+  ],
+  "fragments_set_aside": [
+    1
+  ],
+  "candidates": [
+    {
+      "id": 0,
+      "n_points": 89,
+      "share_of_object": 0.0869140625,
+      "centroid": [
+        -0.005,
+        0.035,
+        0.2
+      ],
+      "points": [
+        9,
+        11,
+        21,
+        33,
+        40,
+        47,
+        63,
+        72,
+        74,
+        88,
+        91,
+        121,
+        133,
+        136,
+        150,
+        151,
+        154,
+        166,
+        182,
+        198,
+        210,
+        246,
+        252,
+        253,
+        256,
+        262,
+        272,
+        284,
+        295,
+        321,
+        324,
+        348,
+        358,
+        361,
+        378,
+        403,
+        408,
+        412,
+        419,
+        425,
+        448,
+        455,
+        467,
+        472,
+        481,
+        492,
+        511,
+        513,
+        517,
+        532,
+        540,
+        541,
+        543,
+        548,
+        558,
+        569,
+        576,
+        598,
+        610,
+        636,
+        642,
+        650,
+        653,
+        662,
+        673,
+        712,
+        717,
+        745,
+        769,
+        776,
+        784,
+        792,
+        803,
+        815,
+        820,
+        833,
+        839,
+        846,
+        848,
+        876,
+        904,
+        915,
+        917,
+        954,
+        970,
+        982,
+        991,
+        1006,
+        1013
+      ],
+      "model_confidence": {
+        "mean": 0.5054892897605896,
+        "max": 0.6530532836914062
+      },
+      "factors": {
+        "support": {
+          "value": 0.5054892897605896,
+          "evidence": "mean calibrated probability 0.505 over 89 points (min 0.30, max 0.65)",
+          "weight": 0.848242,
+          "contribution": 42.87772461251021,
+          "deduction": "-41.9 points: value 0.51 of a possible 1.00"
+        },
+        "coherence": {
+          "value": 0.8393258426966292,
+          "evidence": "84% of the region's nearest-neighbour links stay inside the region (1.0 = one solid part)",
+          "weight": 0.0,
+          "contribution": 0.0,
+          "deduction": null
+        },
+        "corroboration": {
+          "value": 1.0,
+          "evidence": "the independently trained 'baseline' model also scores 100% of these points >= 0.3",
+          "weight": 0.066865,
+          "contribution": 6.6865,
+          "deduction": null
+        },
+        "condition_reliability": {
+          "value": 0.8693,
+          "evidence": "1 - promise gap (0.131) of the calibrated language model on full 3d objects, fit half of validation (1143 clouds; scripts/16_fit_trust_score.py)",
+          "weight": 0.084893,
+          "contribution": 7.37974849,
+          "deduction": "-1.1 points: value 0.87 of a possible 1.00"
+        }
+      },
+      "trust_score": 56.94,
+      "checks": [
+        {
+          "id": "C3",
+          "name": "Hazard exclusion (safety)",
+          "mandatory": true,
+          "why": "A hand-contact action on a cutting edge or point can injure or damage; this is a hard constraint, not a trade-off.",
+          "what": "For hand-contact actions, at most 5% of the region may be scored >= 0.3 for cut, stab.",
+          "result": "not applicable",
+          "evidence": "'sit on' is not a hand-contact action",
+          "impact": "None."
+        },
+        {
+          "id": "C4",
+          "name": "Operating condition is one where this model's confidence has held up",
+          "mandatory": false,
+          "what": "Measured honesty of this model in this viewing condition.",
+          "evidence": "measured reliability 0.87 for this model and view (threshold 0.75)",
+          "result": "pass",
+          "why": "Our validation shows some models' confidence breaks on single camera views.",
+          "impact": "None."
+        },
+        {
+          "id": "C5",
+          "name": "Familiar object type",
+          "mandatory": false,
+          "what": "The model has been trained on this kind of object.",
+          "evidence": "object type 'Chair' was in the training data",
+          "result": "pass",
+          "why": "On unseen object types our models over-promise by ~0.4 even after calibration (few-shot study).",
+          "impact": "None."
+        },
+        {
+          "id": "C6",
+          "name": "Evidence completeness",
+          "mandatory": false,
+          "what": "Every trust factor could be measured.",
+          "evidence": "all factors measured",
+          "result": "pass",
+          "why": "A missing factor contributes 0 to the score and must not be mistaken for good evidence.",
+          "impact": "None."
+        }
+      ],
+      "passes_mandatory": true,
+      "verdict": "Conditionally Trusted",
+      "verdict_reasons": [
+        "all mandatory checks pass but trust score 56.9 is below the trusted threshold 100.0"
+      ],
+      "empirical_success": {
+        "low": 50,
+        "high": 60,
+        "n": 1480,
+        "success_rate": 0.5905405405405405,
+        "source": "fit half of validation"
+      },
+      "origin": "supported points",
+      "selected": true,
+      "why_not_selected": null
+    }
+  ],
+  "selected": 0,
+  "decision": {
+    "verdict": "Conditionally Trusted",
+    "decision": "ACT ONLY AFTER CONFIRMATION (another view or a human check)",
+    "reasons": [
+      "all mandatory checks pass but trust score 56.9 is below the trusted threshold 100.0"
+    ]
+  },
+  "uncertainties": [],
+  "ground_truth_check": "GROUND-TRUTH CHECK (after the decision; labels never used by the system): 89% of the selected points truly afford 'sittable' \u2192 by our definition (>= 50%) the region is correct. The object has 89 truly 'sittable' points in total."
+}

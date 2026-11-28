@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3.8-flash",
+  "object": "val_247",
+  "category": "Bowl",
+  "secs": 71.85616707801819,
+  "object_type": "pedestal bowl",
+  "actions": [
+    "contain",
+    "grasp",
+    "lift",
+    "move",
+    "push"
+  ],
+  "error": null,
+  "identified": true
+}

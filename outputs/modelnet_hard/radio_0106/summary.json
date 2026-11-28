@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/radio_0106.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Remote Control",
+  "llm_summary": "The rendering shows a typical remote control device with buttons and a display screen, consistent with the shape and features visible in all views.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle - to physically interact with the remote control",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "Buttons - to activate functions on the remote",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Body - to move the remote control",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Display screen - to view information",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Top view - to place the remote control on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Body - to hold the remote control steady",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "press",
+    "lift",
+    "contain",
+    "lay on",
+    "support"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

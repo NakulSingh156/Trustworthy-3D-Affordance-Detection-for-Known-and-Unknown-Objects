@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bowl\",\n  \"summary\": \"The point-cloud data shows a circular, shallow, and slightly curved shape with a darker area in the center, typical of a bowl.\",\n  \"affordances\": [\n    {\n      \"action\": \"pick up\",\n      \"rationale\": \"The bowl shape allows it to be lifted and held.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The shallow depth and circular shape make it suitable for tilting to pour or empty contents.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The bowl can be rotated to serve or present different sides.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The shallow depth and circular shape make it suitable for stacking with other bowls.\"\n    },\n    {\n      \"action\": \"wash\",\n      \"rationale\": \"The bowl shape allows it to be cleaned and used for holding liquids or food.\"\n    },\n    {\n      \"action\": \"serve\",\n      \"rationale\": \"The bowl shape is ideal for serving food or drinks.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bowl",
+    "summary": "The point-cloud data shows a circular, shallow, and slightly curved shape with a darker area in the center, typical of a bowl.",
+    "affordances": [
+      {
+        "action": "pick up",
+        "rationale": "The bowl shape allows it to be lifted and held."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The shallow depth and circular shape make it suitable for tilting to pour or empty contents."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The bowl can be rotated to serve or present different sides."
+      },
+      {
+        "action": "stack",
+        "rationale": "The shallow depth and circular shape make it suitable for stacking with other bowls."
+      },
+      {
+        "action": "wash",
+        "rationale": "The bowl shape allows it to be cleaned and used for holding liquids or food."
+      },
+      {
+        "action": "serve",
+        "rationale": "The bowl shape is ideal for serving food or drinks."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.5,
+  "time": "2026-11-19 18:05:03"
+}

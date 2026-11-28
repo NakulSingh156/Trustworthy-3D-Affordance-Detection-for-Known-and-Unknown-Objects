@@ -1,0 +1,20 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 8192,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Lamp\",\"summary\":\"The rendering shows a floor lamp with a shade and a central stem, consistent with a common household lighting fixture.\",\"affordances\":[{\"action\":\"lift\",\"rationale\":\"The lamp's stem and shade are designed to be held and manipulated.\",\"action\":\"grasp\",\"rationale\":\"The lamp's base is designed to be grasped.\",\"action\":\"support\",\"rationale\":\"The lamp's stem is designed to be supported.\",\"action\":\"display\",\"rationale\":\"The lamp is designed to be displayed as a light source.\",\"action\":\"move\",\"rationale\":\"The lamp's base is designed to be moved.\",\"action\":\"lay on\",\"rationale\":\"The lamp's shade is designed to be laid on.\"}]}",
+  "response": {
+    "object_type": "Lamp",
+    "summary": "The rendering shows a floor lamp with a shade and a central stem, consistent with a common household lighting fixture.",
+    "affordances": [
+      {
+        "action": "lay on",
+        "rationale": "The lamp's shade is designed to be laid on."
+      }
+    ]
+  },
+  "seconds": 8.8,
+  "time": "2026-11-19 16:33:45"
+}

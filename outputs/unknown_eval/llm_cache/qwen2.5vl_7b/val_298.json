@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"pegboard\",\n  \"summary\": \"The object has a rectangular shape with a hole at the bottom, typical of a pegboard used for hanging items.\",\n  \"affordances\": [\n    {\n      \"action\": \"hang\",\n      \"rationale\": \"The hole at the bottom suggests it is designed to be hung on a pegboard.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The rectangular shape and hole at the bottom can support small items.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The pegboard can be used to display items in a structured manner.\"\n    },\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The rectangular shape can be grasped to hang or remove items.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The rectangular shape can be pushed into a pegboard to secure it.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The rectangular shape can be pulled out of a pegboard to remove it.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "pegboard",
+    "summary": "The object has a rectangular shape with a hole at the bottom, typical of a pegboard used for hanging items.",
+    "affordances": [
+      {
+        "action": "hang",
+        "rationale": "The hole at the bottom suggests it is designed to be hung on a pegboard."
+      },
+      {
+        "action": "support",
+        "rationale": "The rectangular shape and hole at the bottom can support small items."
+      },
+      {
+        "action": "display",
+        "rationale": "The pegboard can be used to display items in a structured manner."
+      },
+      {
+        "action": "grasp",
+        "rationale": "The rectangular shape can be grasped to hang or remove items."
+      },
+      {
+        "action": "push",
+        "rationale": "The rectangular shape can be pushed into a pegboard to secure it."
+      },
+      {
+        "action": "pull",
+        "rationale": "The rectangular shape can be pulled out of a pegboard to remove it."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.0,
+  "time": "2026-11-26 08:05:01"
+}

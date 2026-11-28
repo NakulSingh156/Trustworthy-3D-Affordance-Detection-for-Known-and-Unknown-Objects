@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Knife\",\"summary\":\"The point-cloud rendering shows a blade with a handle, consistent with a knife. The various views confirm the shape and overall form of a knife.\", \"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - for secure holding\"}, {\"action\":\"stab\",\"rationale\":\"Blade - for cutting\"}, {\"action\":\"lift\",\"rationale\":\"Handle - for raising\"}, {\"action\":\"push\",\"rationale\":\"Blade - for applying force\"}, {\"action\":\"cut\",\"rationale\":\"Blade - for slicing\"}, {\"action\":\"display\",\"rationale\":\"Blade - for presentation\"}]}",
+  "response": {
+    "object_type": "Knife",
+    "summary": "The point-cloud rendering shows a blade with a handle, consistent with a knife. The various views confirm the shape and overall form of a knife.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - for secure holding"
+      },
+      {
+        "action": "stab",
+        "rationale": "Blade - for cutting"
+      },
+      {
+        "action": "lift",
+        "rationale": "Handle - for raising"
+      },
+      {
+        "action": "push",
+        "rationale": "Blade - for applying force"
+      },
+      {
+        "action": "cut",
+        "rationale": "Blade - for slicing"
+      },
+      {
+        "action": "display",
+        "rationale": "Blade - for presentation"
+      }
+    ]
+  },
+  "seconds": 8.2,
+  "time": "2026-11-19 16:42:00"
+}

@@ -1,0 +1,81 @@
+{
+  "input": "data/raw/modelnet40/hard/cup_0081.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "glass",
+  "llm_summary": "The rendering shows a cylindrical drinking glass with a textured grip.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle - for picking up the glass",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Body - for raising the glass",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "pour",
+      "rationale": "Mouth - for dispensing liquid",
+      "mapped_to": "pourable",
+      "resolved_to": "pourable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Body - for holding liquid",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Handle - for stabilizing the glass",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Table - for placing the glass down",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    }
+  ],
+  "supported": [
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 42.86,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 103
+    },
+    {
+      "label": "contain",
+      "source": "mapped",
+      "llm_word": "contain",
+      "trust": 37.22,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 23
+    }
+  ],
+  "deferred": [
+    "grasp",
+    "lift",
+    "support",
+    "lay on"
+  ],
+  "scan_supported_without_llm": [
+    "contain",
+    "pourable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

@@ -1,0 +1,66 @@
+{
+  "input": "data/raw/modelnet40/hard/lamp_0127.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Lamp",
+  "llm_summary": "The rendering shows a table lamp with a classic conical shade and a decorative base.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "The shade and base can be grasped to manipulate the lamp.",
+      "mapped_to": "grasp",
+      "resolved_to": "wrap_grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The lamp can be lifted to move it to a new location.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The base can be supported to prevent it from falling over.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The lamp can be laid on a surface to rest it.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "The lamp's base could be pressed to activate a switch (if it had one).",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    }
+  ],
+  "supported": [
+    {
+      "label": "wrap grasp",
+      "source": "mapped",
+      "llm_word": "grasp",
+      "trust": 34.54,
+      "verdict": "Conditionally Trusted",
+      "note": "LLM said 'grasp' \u2192 wrap grasp (grasp family)",
+      "n_points": 324
+    }
+  ],
+  "deferred": [
+    "lift",
+    "support",
+    "lay on",
+    "press"
+  ],
+  "scan_supported_without_llm": [
+    "wrap_grasp",
+    "pourable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

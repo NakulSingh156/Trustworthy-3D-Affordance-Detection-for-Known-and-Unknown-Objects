@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bottle\",\"summary\":\"The object has a rounded body and a distinct neck, consistent with a bottle. The various views confirm this shape from multiple angles.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The rounded body and neck suggest grasping for lifting or pouring.\",\"weight\":\"high\"},{\"action\":\"Rotate\",\"rationale\":\"The shape allows for rotation to view contents or adjust position.\",\"weight\":\"medium\"},{\"action\":\"Lift\",\"rationale\":\"The overall shape and apparent stability suggest lifting.\",\"weight\":\"high\"},{\"action\":\"Pour\",\"rationale\":\"The neck suggests pouring liquid.\",\"weight\":\"medium\"},{\"action\":\"Stabilize\",\"rationale\":\"The base provides a stable surface for support.\",\"weight\":\"low\"},{\"action\":\"Inspect\",\"rationale\":\"The detailed surface allows for close inspection.\",\"weight\":\"low\"}]}",
+  "response": {
+    "object_type": "Bottle",
+    "summary": "The object has a rounded body and a distinct neck, consistent with a bottle. The various views confirm this shape from multiple angles.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The rounded body and neck suggest grasping for lifting or pouring.",
+        "weight": "high"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The shape allows for rotation to view contents or adjust position.",
+        "weight": "medium"
+      },
+      {
+        "action": "Lift",
+        "rationale": "The overall shape and apparent stability suggest lifting.",
+        "weight": "high"
+      },
+      {
+        "action": "Pour",
+        "rationale": "The neck suggests pouring liquid.",
+        "weight": "medium"
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The base provides a stable surface for support.",
+        "weight": "low"
+      },
+      {
+        "action": "Inspect",
+        "rationale": "The detailed surface allows for close inspection.",
+        "weight": "low"
+      }
+    ]
+  },
+  "seconds": 9.3,
+  "time": "2026-11-19 17:05:56"
+}

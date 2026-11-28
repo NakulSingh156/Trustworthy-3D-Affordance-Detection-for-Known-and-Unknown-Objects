@@ -1,0 +1,63 @@
+{
+  "input": "data/raw/modelnet40/hard/airplane_0630.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Airplane",
+  "llm_summary": "The image shows a stylized rendering of an airplane from multiple viewpoints, including front, side, top, and a three-quarter view.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The top view shows the fuselage and wings, suggesting the ability to lift the aircraft.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The front and side views allow for grasping the fuselage or wings.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "move",
+      "rationale": "The overall shape suggests movement and the ability to move the aircraft.",
+      "mapped_to": "move",
+      "resolved_to": "move"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The wings could be supported.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "The aircraft could be displayed.",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The fuselage could be contained.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "grasp",
+    "move",
+    "support",
+    "display",
+    "contain"
+  ],
+  "scan_supported_without_llm": [
+    "layable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

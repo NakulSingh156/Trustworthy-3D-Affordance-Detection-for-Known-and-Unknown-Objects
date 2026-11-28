@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bottle\",\"summary\":\"The rendering shows a plastic bottle with a textured surface, consistent with a water or beverage bottle.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"Handle - the bottle has a defined grip area\"}, {\"action\":\"Lift\",\"rationale\":\"Body - the bottle is designed to be held\"}, {\"action\":\"Rotate\",\"rationale\":\"Neck - the bottle neck allows for turning\"}, {\"action\":\"Pour\",\"rationale\":\"Spout - the bottle has a spout for dispensing liquid\"}, {\"action\":\"Place\",\"rationale\":\"Base - the bottle has a base for stable placement\"}, {\"action\":\"Inspect\",\"rationale\":\"Surface - the textured surface allows for tactile examination\"}]}",
+  "response": {
+    "object_type": "Bottle",
+    "summary": "The rendering shows a plastic bottle with a textured surface, consistent with a water or beverage bottle.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "Handle - the bottle has a defined grip area"
+      },
+      {
+        "action": "Lift",
+        "rationale": "Body - the bottle is designed to be held"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "Neck - the bottle neck allows for turning"
+      },
+      {
+        "action": "Pour",
+        "rationale": "Spout - the bottle has a spout for dispensing liquid"
+      },
+      {
+        "action": "Place",
+        "rationale": "Base - the bottle has a base for stable placement"
+      },
+      {
+        "action": "Inspect",
+        "rationale": "Surface - the textured surface allows for tactile examination"
+      }
+    ]
+  },
+  "seconds": 8.7,
+  "time": "2026-11-19 17:09:24"
+}

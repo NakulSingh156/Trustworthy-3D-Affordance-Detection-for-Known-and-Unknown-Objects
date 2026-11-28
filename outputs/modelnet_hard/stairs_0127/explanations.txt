@@ -1,0 +1,74 @@
+### sit on (LLM said 'sit on': Seat - to occupy the chair)
+
+============================================================================================
+TRUST EVALUATION — action 'sittable' · object chair (NOT seen in training) · view full_3d · model language (reference: baseline)
+config 954bbcf91900 · input da95aba5f15d · deterministic
+============================================================================================
+VERDICT: Conditionally Trusted  →  ACT ONLY AFTER CONFIRMATION (another view or a human check)
+
+A. PROPOSED ACTION
+  'sittable' on region #0: 153 points (15% of the object), centred at (+0.28, -0.01, -0.23); formed from supported points
+
+B. SUPPORTING EVIDENCE
+  model confidence: mean calibrated probability 0.445 (max 0.665) — the model's own belief, reported separately from the trust score
+  Support (calibrated model evidence): mean calibrated probability 0.445 over 153 points (min 0.30, max 0.66)
+  Coherence (one solid part): 88% of the region's nearest-neighbour links stay inside the region (1.0 = one solid part)
+  Corroboration (second model agrees): the independently trained 'baseline' model also scores 20% of these points >= 0.3
+  Condition reliability (measured honesty): 1 - promise gap (0.131) of the calibrated language model on full 3d objects, fit half of validation (1143 clouds; scripts/16_fit_trust_score.py)
+
+C. VALIDATION RESULTS
+  C1 Input validity [mandatory] .... PASS
+       checked : The object is a usable point cloud, the scores are valid probabilities, the action is known (one of the 18, or an LLM word being scored).
+       evidence: 1024 finite points, 24 probabilities per point in [0, 1] (18 trained actions + 6 LLM words), action 'sittable' known
+       why     : Nothing downstream is meaningful on malformed input.
+       impact  : Evaluation continues.
+  C2 Sufficient supporting evidence [mandatory] .... PASS
+       checked : At least one connected part of the object is supported for 'sit on' by enough points.
+       evidence: 1 candidate region(s) with >= 20 points scoring >= 0.3 for 'sit on'
+       why     : Acting on a handful of scattered points is guessing, not evidence.
+       impact  : Candidates are scored.
+  C3 Hazard exclusion (safety) [mandatory] .... NOT APPLICABLE
+       checked : For hand-contact actions, at most 5% of the region may be scored >= 0.3 for cut, stab.
+       evidence: 'sit on' is not a hand-contact action
+       why     : A hand-contact action on a cutting edge or point can injure or damage; this is a hard constraint, not a trade-off.
+       impact  : None.
+  C4 Operating condition is one where this model's confidence has held up [advisory] .... PASS
+       checked : Measured honesty of this model in this viewing condition.
+       evidence: measured reliability 0.87 for this model and view (threshold 0.75)
+       why     : Our validation shows some models' confidence breaks on single camera views.
+       impact  : None.
+  C5 Familiar object type [advisory] .... FAIL
+       checked : The model has been trained on this kind of object.
+       evidence: object type 'chair' was never seen in training
+       why     : On unseen object types our models over-promise by ~0.4 even after calibration (few-shot study).
+       impact  : Verdict capped at Conditionally Trusted.
+  C6 Evidence completeness [advisory] .... PASS
+       checked : Every trust factor could be measured.
+       evidence: all factors measured
+       why     : A missing factor contributes 0 to the score and must not be mistaken for good evidence.
+       impact  : None.
+
+D. TRUST SCORE BREAKDOWN
+  trust_score = 100 * (0.848*support + 0.000*coherence + 0.067*corroboration + 0.085*condition_reliability)
+  factor                                      value  weight  contribution   deduction
+  Support (calibrated model evidence)         0.445   0.848          37.8   -47.0 points: value 0.45 of a possible 1.00
+  Coherence (one solid part)                  0.876   0.000           0.0   —
+  Corroboration (second model agrees)         0.203   0.067           1.4   -5.3 points: value 0.20 of a possible 1.00
+  Condition reliability (measured honesty)    0.869   0.085           7.4   -1.1 points: value 0.87 of a possible 1.00
+  TRUST SCORE                                         1.000          46.5 / 100
+  historical evidence (held-out validation, not a guarantee): regions scoring 40–50 were correct in 30% of 4378 cases
+
+E. DECISION RATIONALE
+  Region #0 is the selected 'sittable' region because it passes every mandatory check (C1, C2; C3 not applicable) and has the highest trust score among candidates that do (46.5/100). Its strongest evidence is support — mean calibrated probability 0.445 over 153 points (min 0.30, max 0.66). The largest deduction comes from support — mean calibrated probability 0.445 over 153 points (min 0.30, max 0.66). Verdict: Conditionally Trusted — verdict capped by C5 Familiar object type: fail.
+
+F. ALTERNATIVE ACTIONS
+  none — only one candidate region was found
+
+G. FINAL VERDICT
+  Conditionally Trusted: no mandatory check fails, but either the trust score lies between the two thresholds or an advisory check (unreliable viewing condition, unfamiliar object, unmeasured factor) caps it
+  (thresholds: Trusted >= 100; Not Trusted < 0)
+
+UNCERTAINTIES / MISSING INFORMATION
+  - C5 Familiar object type: object type 'chair' was never seen in training
+
+Note: a high trust score means the action is well supported by the evidence this system can measure; it is not proof that the action is correct.

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a narrow neck and wider body, typical of beverage bottles.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The wider body provides a larger surface area for a hand or robotic gripper to hold.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The narrow neck allows for tilting to pour the contents.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The cylindrical shape allows for rotation to inspect or fill multiple containers.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The uniform shape and size make it suitable for stacking in a container.\"\n    },\n    {\n      \"action\": \"recycle\",\n      \"rationale\": \"The shape and material suggest it is a recyclable plastic bottle.\"\n    },\n    {\n      \"action\": \"dispense\",\n      \"rationale\": \"The narrow neck can be used to dispense liquid from the bottle.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a narrow neck and wider body, typical of beverage bottles.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The wider body provides a larger surface area for a hand or robotic gripper to hold."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The narrow neck allows for tilting to pour the contents."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The cylindrical shape allows for rotation to inspect or fill multiple containers."
+      },
+      {
+        "action": "stack",
+        "rationale": "The uniform shape and size make it suitable for stacking in a container."
+      },
+      {
+        "action": "recycle",
+        "rationale": "The shape and material suggest it is a recyclable plastic bottle."
+      },
+      {
+        "action": "dispense",
+        "rationale": "The narrow neck can be used to dispense liquid from the bottle."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.3,
+  "time": "2026-11-19 18:11:23"
+}

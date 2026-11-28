@@ -1,0 +1,31 @@
+twopath_v2_1024 (epoch 16)   anchor drift (cos to original): 0.3314
+
+  corr(original similarity matrix, adapted) = 0.0287
+    ~1  = semantics intact (anchors only rotated into reach)
+    ~0  = anchors reshuffled; Path A is no longer semantic
+
+  mean off-diagonal cosine: original -0.056   adapted +0.280
+
+  nearest neighbour, original -> adapted:
+    grasp        wrap grasp   -> wear           CHANGED
+    contain      display      -> wrap grasp     CHANGED
+    lift         lay on       -> stab           CHANGED
+    open         display      -> pull           CHANGED
+    lay on       sit on       -> cut            CHANGED
+    sit on       lay on       -> lift           CHANGED
+    support      display      -> sit on         CHANGED
+    wrap grasp   grasp        -> pour           CHANGED
+    pour         push         -> wrap grasp     CHANGED
+    move         contain      -> support        CHANGED
+    display      support      -> pull           CHANGED
+    push         pull         -> pull        
+    pull         push         -> push        
+    listen       lay on       -> lift           CHANGED
+    wear         listen       -> grasp          CHANGED
+    press        listen       -> stab           CHANGED
+    cut          stab         -> stab        
+    stab         sit on       -> cut            CHANGED
+
+  3/18 nearest neighbours unchanged
+
+[saved] outputs/logs/twopath_v2_1024_anchor_diagnostic.json

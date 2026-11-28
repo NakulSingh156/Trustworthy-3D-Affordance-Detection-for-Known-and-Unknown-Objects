@@ -1,0 +1,47 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"monitor\",\"summary\":\"The image shows a typical computer monitor with its stand, represented by a point cloud.\",\"affordances\":[{\"action\":\"lift\",\"rationale\":\"The monitor stand is a stable base for lifting the monitor.\",\"support\":\"stand\"}, {\"action\":\"display\",\"rationale\":\"The monitor is designed for displaying visual information.\",\"support\":\"screen\"}, {\"action\":\"grasp\",\"rationale\":\"The robot could grasp the monitor's frame for manipulation.\",\"support\":\"frame\"}, {\"action\":\"lay on\",\"rationale\":\"The robot could lay the monitor on a surface.\",\"support\":\"screen\"}, {\"action\":\"support\",\"rationale\":\"The robot could support the monitor's stand.\",\"support\":\"stand\"}, {\"action\":\"move\",\"rationale\":\"The robot could move the monitor to a new location.\",\"support\":\"monitor\"}]}",
+  "response": {
+    "object_type": "monitor",
+    "summary": "The image shows a typical computer monitor with its stand, represented by a point cloud.",
+    "affordances": [
+      {
+        "action": "lift",
+        "rationale": "The monitor stand is a stable base for lifting the monitor.",
+        "support": "stand"
+      },
+      {
+        "action": "display",
+        "rationale": "The monitor is designed for displaying visual information.",
+        "support": "screen"
+      },
+      {
+        "action": "grasp",
+        "rationale": "The robot could grasp the monitor's frame for manipulation.",
+        "support": "frame"
+      },
+      {
+        "action": "lay on",
+        "rationale": "The robot could lay the monitor on a surface.",
+        "support": "screen"
+      },
+      {
+        "action": "support",
+        "rationale": "The robot could support the monitor's stand.",
+        "support": "stand"
+      },
+      {
+        "action": "move",
+        "rationale": "The robot could move the monitor to a new location.",
+        "support": "monitor"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 9.5,
+  "time": "2026-11-26 07:32:24"
+}

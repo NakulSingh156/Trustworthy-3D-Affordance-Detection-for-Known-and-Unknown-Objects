@@ -1,0 +1,225 @@
+### wrap grasp (LLM said 'grasp': The rounded shape and the open top suggest grasping the vase to lift or move it.)
+
+============================================================================================
+TRUST EVALUATION — action 'wrap_grasp' · object vase (NOT seen in training) · view full_3d · model language (reference: baseline)
+config 954bbcf91900 · input 918ec08baaa9 · deterministic
+============================================================================================
+VERDICT: Conditionally Trusted  →  ACT ONLY AFTER CONFIRMATION (another view or a human check)
+
+A. PROPOSED ACTION
+  'wrap_grasp' on region #0: 324 points (32% of the object), centred at (+0.05, +0.12, -0.04); formed from supported points
+
+B. SUPPORTING EVIDENCE
+  model confidence: mean calibrated probability 0.325 (max 0.374) — the model's own belief, reported separately from the trust score
+  Support (calibrated model evidence): mean calibrated probability 0.325 over 324 points (min 0.30, max 0.37)
+  Coherence (one solid part): 73% of the region's nearest-neighbour links stay inside the region (1.0 = one solid part)
+  Corroboration (second model agrees): the independently trained 'baseline' model also scores 25% of these points >= 0.3
+  Condition reliability (measured honesty): 1 - promise gap (0.131) of the calibrated language model on full 3d objects, fit half of validation (1143 clouds; scripts/16_fit_trust_score.py)
+
+C. VALIDATION RESULTS
+  C1 Input validity [mandatory] .... PASS
+       checked : The object is a usable point cloud, the scores are valid probabilities, the action is known (one of the 18, or an LLM word being scored).
+       evidence: 1024 finite points, 23 probabilities per point in [0, 1] (18 trained actions + 5 LLM words), action 'wrap_grasp' known
+       why     : Nothing downstream is meaningful on malformed input.
+       impact  : Evaluation continues.
+  C2 Sufficient supporting evidence [mandatory] .... PASS
+       checked : At least one connected part of the object is supported for 'wrap grasp' by enough points.
+       evidence: 1 candidate region(s) with >= 20 points scoring >= 0.3 for 'wrap grasp'; 1 smaller fragment(s) set aside (sizes [2])
+       why     : Acting on a handful of scattered points is guessing, not evidence.
+       impact  : Candidates are scored.
+  C3 Hazard exclusion (safety) [mandatory] .... PASS
+       checked : For hand-contact actions, at most 5% of the region may be scored >= 0.3 for cut, stab.
+       evidence: 0.0% of the region's 324 points are scored >= 0.3 for a hazard action (max hazard probability in region 0.00)
+       why     : A hand-contact action on a cutting edge or point can injure or damage; this is a hard constraint, not a trade-off.
+       impact  : None.
+  C4 Operating condition is one where this model's confidence has held up [advisory] .... PASS
+       checked : Measured honesty of this model in this viewing condition.
+       evidence: measured reliability 0.87 for this model and view (threshold 0.75)
+       why     : Our validation shows some models' confidence breaks on single camera views.
+       impact  : None.
+  C5 Familiar object type [advisory] .... FAIL
+       checked : The model has been trained on this kind of object.
+       evidence: object type 'vase' was never seen in training
+       why     : On unseen object types our models over-promise by ~0.4 even after calibration (few-shot study).
+       impact  : Verdict capped at Conditionally Trusted.
+  C6 Evidence completeness [advisory] .... PASS
+       checked : Every trust factor could be measured.
+       evidence: all factors measured
+       why     : A missing factor contributes 0 to the score and must not be mistaken for good evidence.
+       impact  : None.
+
+D. TRUST SCORE BREAKDOWN
+  trust_score = 100 * (0.848*support + 0.000*coherence + 0.067*corroboration + 0.085*condition_reliability)
+  factor                                      value  weight  contribution   deduction
+  Support (calibrated model evidence)         0.325   0.848          27.5   -57.3 points: value 0.32 of a possible 1.00
+  Coherence (one solid part)                  0.730   0.000           0.0   —
+  Corroboration (second model agrees)         0.250   0.067           1.7   -5.0 points: value 0.25 of a possible 1.00
+  Condition reliability (measured honesty)    0.869   0.085           7.4   -1.1 points: value 0.87 of a possible 1.00
+  TRUST SCORE                                         1.000          36.6 / 100
+  historical evidence (held-out validation, not a guarantee): regions scoring 20–40 were correct in 26% of 1190 cases
+
+E. DECISION RATIONALE
+  Region #0 is the selected 'wrap_grasp' region because it passes every mandatory check (C1, C2, C3) and has the highest trust score among candidates that do (36.6/100). Its strongest evidence is support — mean calibrated probability 0.325 over 324 points (min 0.30, max 0.37). The largest deduction comes from support — mean calibrated probability 0.325 over 324 points (min 0.30, max 0.37). Verdict: Conditionally Trusted — verdict capped by C5 Familiar object type: fail.
+
+F. ALTERNATIVE ACTIONS
+  none — only one candidate region was found
+  1 fragment(s) too small to count as evidence were set aside
+
+G. FINAL VERDICT
+  Conditionally Trusted: no mandatory check fails, but either the trust score lies between the two thresholds or an advisory check (unreliable viewing condition, unfamiliar object, unmeasured factor) caps it
+  (thresholds: Trusted >= 100; Not Trusted < 0)
+
+UNCERTAINTIES / MISSING INFORMATION
+  - C5 Familiar object type: object type 'vase' was never seen in training
+
+Note: a high trust score means the action is well supported by the evidence this system can measure; it is not proof that the action is correct.
+
+### contain (LLM said 'contain': The open top suggests containing liquid.)
+
+============================================================================================
+TRUST EVALUATION — action 'contain' · object vase (NOT seen in training) · view full_3d · model language (reference: baseline)
+config 954bbcf91900 · input 918ec08baaa9 · deterministic
+============================================================================================
+VERDICT: Conditionally Trusted  →  ACT ONLY AFTER CONFIRMATION (another view or a human check)
+
+A. PROPOSED ACTION
+  'contain' on region #0: 68 points (7% of the object), centred at (-0.02, -0.37, -0.03); formed from supported points
+
+B. SUPPORTING EVIDENCE
+  model confidence: mean calibrated probability 0.390 (max 0.489) — the model's own belief, reported separately from the trust score
+  Support (calibrated model evidence): mean calibrated probability 0.390 over 68 points (min 0.30, max 0.49)
+  Coherence (one solid part): 68% of the region's nearest-neighbour links stay inside the region (1.0 = one solid part)
+  Corroboration (second model agrees): the independently trained 'baseline' model also scores 68% of these points >= 0.3
+  Condition reliability (measured honesty): 1 - promise gap (0.131) of the calibrated language model on full 3d objects, fit half of validation (1143 clouds; scripts/16_fit_trust_score.py)
+
+C. VALIDATION RESULTS
+  C1 Input validity [mandatory] .... PASS
+       checked : The object is a usable point cloud, the scores are valid probabilities, the action is known (one of the 18, or an LLM word being scored).
+       evidence: 1024 finite points, 23 probabilities per point in [0, 1] (18 trained actions + 5 LLM words), action 'contain' known
+       why     : Nothing downstream is meaningful on malformed input.
+       impact  : Evaluation continues.
+  C2 Sufficient supporting evidence [mandatory] .... PASS
+       checked : At least one connected part of the object is supported for 'contain' by enough points.
+       evidence: 1 candidate region(s) with >= 20 points scoring >= 0.3 for 'contain'
+       why     : Acting on a handful of scattered points is guessing, not evidence.
+       impact  : Candidates are scored.
+  C3 Hazard exclusion (safety) [mandatory] .... NOT APPLICABLE
+       checked : For hand-contact actions, at most 5% of the region may be scored >= 0.3 for cut, stab.
+       evidence: 'contain' is not a hand-contact action
+       why     : A hand-contact action on a cutting edge or point can injure or damage; this is a hard constraint, not a trade-off.
+       impact  : None.
+  C4 Operating condition is one where this model's confidence has held up [advisory] .... PASS
+       checked : Measured honesty of this model in this viewing condition.
+       evidence: measured reliability 0.87 for this model and view (threshold 0.75)
+       why     : Our validation shows some models' confidence breaks on single camera views.
+       impact  : None.
+  C5 Familiar object type [advisory] .... FAIL
+       checked : The model has been trained on this kind of object.
+       evidence: object type 'vase' was never seen in training
+       why     : On unseen object types our models over-promise by ~0.4 even after calibration (few-shot study).
+       impact  : Verdict capped at Conditionally Trusted.
+  C6 Evidence completeness [advisory] .... PASS
+       checked : Every trust factor could be measured.
+       evidence: all factors measured
+       why     : A missing factor contributes 0 to the score and must not be mistaken for good evidence.
+       impact  : None.
+
+D. TRUST SCORE BREAKDOWN
+  trust_score = 100 * (0.848*support + 0.000*coherence + 0.067*corroboration + 0.085*condition_reliability)
+  factor                                      value  weight  contribution   deduction
+  Support (calibrated model evidence)         0.390   0.848          33.1   -51.8 points: value 0.39 of a possible 1.00
+  Coherence (one solid part)                  0.684   0.000           0.0   —
+  Corroboration (second model agrees)         0.676   0.067           4.5   -2.2 points: value 0.68 of a possible 1.00
+  Condition reliability (measured honesty)    0.869   0.085           7.4   -1.1 points: value 0.87 of a possible 1.00
+  TRUST SCORE                                         1.000          45.0 / 100
+  historical evidence (held-out validation, not a guarantee): regions scoring 40–50 were correct in 30% of 4378 cases
+
+E. DECISION RATIONALE
+  Region #0 is the selected 'contain' region because it passes every mandatory check (C1, C2; C3 not applicable) and has the highest trust score among candidates that do (45.0/100). Its strongest evidence is support — mean calibrated probability 0.390 over 68 points (min 0.30, max 0.49). The largest deduction comes from support — mean calibrated probability 0.390 over 68 points (min 0.30, max 0.49). Verdict: Conditionally Trusted — verdict capped by C5 Familiar object type: fail.
+
+F. ALTERNATIVE ACTIONS
+  none — only one candidate region was found
+
+G. FINAL VERDICT
+  Conditionally Trusted: no mandatory check fails, but either the trust score lies between the two thresholds or an advisory check (unreliable viewing condition, unfamiliar object, unmeasured factor) caps it
+  (thresholds: Trusted >= 100; Not Trusted < 0)
+
+UNCERTAINTIES / MISSING INFORMATION
+  - C5 Familiar object type: object type 'vase' was never seen in training
+
+Note: a high trust score means the action is well supported by the evidence this system can measure; it is not proof that the action is correct.
+
+### pour (LLM said 'pour': The open top and cylindrical shape are suitable for pouring liquid.)
+
+============================================================================================
+TRUST EVALUATION — action 'pourable' · object vase (NOT seen in training) · view full_3d · model language (reference: baseline)
+config 954bbcf91900 · input 918ec08baaa9 · deterministic
+============================================================================================
+VERDICT: Conditionally Trusted  →  ACT ONLY AFTER CONFIRMATION (another view or a human check)
+
+A. PROPOSED ACTION
+  'pourable' on region #0: 245 points (24% of the object), centred at (-0.03, +0.48, -0.03); formed from supported points
+
+B. SUPPORTING EVIDENCE
+  model confidence: mean calibrated probability 0.423 (max 0.533) — the model's own belief, reported separately from the trust score
+  Support (calibrated model evidence): mean calibrated probability 0.423 over 245 points (min 0.30, max 0.53)
+  Coherence (one solid part): 85% of the region's nearest-neighbour links stay inside the region (1.0 = one solid part)
+  Corroboration (second model agrees): the independently trained 'baseline' model also scores 44% of these points >= 0.3
+  Condition reliability (measured honesty): 1 - promise gap (0.131) of the calibrated language model on full 3d objects, fit half of validation (1143 clouds; scripts/16_fit_trust_score.py)
+
+C. VALIDATION RESULTS
+  C1 Input validity [mandatory] .... PASS
+       checked : The object is a usable point cloud, the scores are valid probabilities, the action is known (one of the 18, or an LLM word being scored).
+       evidence: 1024 finite points, 23 probabilities per point in [0, 1] (18 trained actions + 5 LLM words), action 'pourable' known
+       why     : Nothing downstream is meaningful on malformed input.
+       impact  : Evaluation continues.
+  C2 Sufficient supporting evidence [mandatory] .... PASS
+       checked : At least one connected part of the object is supported for 'pour' by enough points.
+       evidence: 1 candidate region(s) with >= 20 points scoring >= 0.3 for 'pour'
+       why     : Acting on a handful of scattered points is guessing, not evidence.
+       impact  : Candidates are scored.
+  C3 Hazard exclusion (safety) [mandatory] .... NOT APPLICABLE
+       checked : For hand-contact actions, at most 5% of the region may be scored >= 0.3 for cut, stab.
+       evidence: 'pour' is not a hand-contact action
+       why     : A hand-contact action on a cutting edge or point can injure or damage; this is a hard constraint, not a trade-off.
+       impact  : None.
+  C4 Operating condition is one where this model's confidence has held up [advisory] .... PASS
+       checked : Measured honesty of this model in this viewing condition.
+       evidence: measured reliability 0.87 for this model and view (threshold 0.75)
+       why     : Our validation shows some models' confidence breaks on single camera views.
+       impact  : None.
+  C5 Familiar object type [advisory] .... FAIL
+       checked : The model has been trained on this kind of object.
+       evidence: object type 'vase' was never seen in training
+       why     : On unseen object types our models over-promise by ~0.4 even after calibration (few-shot study).
+       impact  : Verdict capped at Conditionally Trusted.
+  C6 Evidence completeness [advisory] .... PASS
+       checked : Every trust factor could be measured.
+       evidence: all factors measured
+       why     : A missing factor contributes 0 to the score and must not be mistaken for good evidence.
+       impact  : None.
+
+D. TRUST SCORE BREAKDOWN
+  trust_score = 100 * (0.848*support + 0.000*coherence + 0.067*corroboration + 0.085*condition_reliability)
+  factor                                      value  weight  contribution   deduction
+  Support (calibrated model evidence)         0.423   0.848          35.9   -48.9 points: value 0.42 of a possible 1.00
+  Coherence (one solid part)                  0.854   0.000           0.0   —
+  Corroboration (second model agrees)         0.437   0.067           2.9   -3.8 points: value 0.44 of a possible 1.00
+  Condition reliability (measured honesty)    0.869   0.085           7.4   -1.1 points: value 0.87 of a possible 1.00
+  TRUST SCORE                                         1.000          46.2 / 100
+  historical evidence (held-out validation, not a guarantee): regions scoring 40–50 were correct in 30% of 4378 cases
+
+E. DECISION RATIONALE
+  Region #0 is the selected 'pourable' region because it passes every mandatory check (C1, C2; C3 not applicable) and has the highest trust score among candidates that do (46.2/100). Its strongest evidence is support — mean calibrated probability 0.423 over 245 points (min 0.30, max 0.53). The largest deduction comes from support — mean calibrated probability 0.423 over 245 points (min 0.30, max 0.53). Verdict: Conditionally Trusted — verdict capped by C5 Familiar object type: fail.
+
+F. ALTERNATIVE ACTIONS
+  none — only one candidate region was found
+
+G. FINAL VERDICT
+  Conditionally Trusted: no mandatory check fails, but either the trust score lies between the two thresholds or an advisory check (unreliable viewing condition, unfamiliar object, unmeasured factor) caps it
+  (thresholds: Trusted >= 100; Not Trusted < 0)
+
+UNCERTAINTIES / MISSING INFORMATION
+  - C5 Familiar object type: object type 'vase' was never seen in training
+
+Note: a high trust score means the action is well supported by the evidence this system can measure; it is not proof that the action is correct.

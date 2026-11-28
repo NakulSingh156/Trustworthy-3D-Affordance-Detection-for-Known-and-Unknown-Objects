@@ -1,0 +1,55 @@
+LLM: gemma3:4b (Ollama, local)
+235 unknown objects (full_3d): {'Faucet': 62, 'Scissors': 6, 'Display': 88, 'Microwave': 18, 'Mug': 19, 'Laptop': 42}
+  10/235 objects (326s)
+  20/235 objects (421s)
+  30/235 objects (527s)
+  40/235 objects (622s)
+  50/235 objects (717s)
+  60/235 objects (822s)
+  70/235 objects (918s)
+  80/235 objects (1016s)
+  90/235 objects (1117s)
+  100/235 objects (1216s)
+  110/235 objects (1315s)
+  120/235 objects (1418s)
+  130/235 objects (1517s)
+  140/235 objects (1621s)
+  150/235 objects (1721s)
+  160/235 objects (1819s)
+  170/235 objects (1922s)
+  180/235 objects (2066s)
+  190/235 objects (2079s)
+  200/235 objects (2173s)
+  210/235 objects (2289s)
+  220/235 objects (2401s)
+  230/235 objects (2634s)
+
+==========================================================================================
+1. OBJECT IDENTIFICATION (gemma3:4b (Ollama, local))
+   Mug      74%
+   Scissors 67%
+   Faucet   58%
+   Laptop   0%
+   Display  16%
+   Microwave 0%
+   all      29%
+   Mug      named as: [('mug', 13), ('jar', 1), ('Pot', 1), ('mirror', 1), ('golf_tee', 1)]
+   Scissors named as: [('scissors', 4), ('pen', 1), ('Head', 1)]
+   Faucet   named as: [('Faucet', 36), ('chair', 7), ('deer', 2), ('bottle', 2), ('Duck', 1)]
+   Laptop   named as: [('Box', 11), ('chair', 11), ('shoe', 9), ('box', 3), ('Chair', 3)]
+   Display  named as: [('chair', 19), ('monitor', 12), ('Speaker', 10), ('speaker', 8), ('Box', 7)]
+   Microwave named as: [('Box', 7), ('Cube', 4), ('cabinet', 2), ('cube', 2), ('Earbud Case', 1)]
+2. AFFORDANCE RELEVANCE (vs ground-truth actions of each object)
+   scan (no LLM)                  precision 0.13  recall 0.08  actions/object 0.9
+   oracle (perfect LLM) ∩ scan    precision 0.16  recall 0.08  actions/object 0.2
+   LLM proposals                  precision 0.13  recall 0.36  actions/object 4.8
+   LLM ∩ scan (final map)         precision 0.11  recall 0.06  actions/object 0.3
+3. REGION QUALITY (region correct = >= 50% of its points truly afford the action)
+   all supported regions (scan)   n  213  mean precision 0.05  correct 3%  mean trust 43.3  {'Conditionally Trusted': 213}
+   regions for true actions       n   40  mean precision 0.27  correct 15%  mean trust 44.3  {'Conditionally Trusted': 40}
+   regions for false actions      n  173  mean precision 0.00  correct 0%  mean trust 43.1  {'Conditionally Trusted': 173}
+   final map (LLM ∩ scan)         n   80  mean precision 0.09  correct 4%  mean trust 44.1  {'Conditionally Trusted': 80}
+   open vocabulary: {'llm_words': 1129, 'mapped_words': 1121, 'unmapped_words': 8, 'supported_rate_mapped': 0.058876003568242644, 'supported_rate_unmapped': 0.0, 'mean_iou_with_mapped_region': 0.9097587865731155, 'precision_vs_truth': 0.105797685755335}
+4. TRUST LAYER: config 954bbcf91900 — decision code and configuration unchanged; unknown objects are marked unseen, so verdicts are capped at Conditionally Trusted (C5)
+
+[saved] outputs/logs/unknown_eval_asym_full_3d_gemma3_4b_vocab.json  (2700s)

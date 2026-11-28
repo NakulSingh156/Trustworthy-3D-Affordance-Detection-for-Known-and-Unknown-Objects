@@ -1,0 +1,7 @@
+[job-17] gemma3:4b prompt=vocab view=full_3d at Mon Nov 23 01:56:55 IST 2026
+[job-17] qwen2.5vl:7b prompt=vocab view=full_3d at Mon Nov 23 01:59:41 IST 2026
+[job-17] gemma3:4b prompt=free view=full_3d at Mon Nov 23 02:02:18 IST 2026
+[job-17] qwen2.5vl:7b prompt=free view=full_3d at Mon Nov 23 02:04:59 IST 2026
+[job-17] gemma3:4b prompt=vocab view=single_view at Mon Nov 23 02:07:45 IST 2026
+[job-17] qwen2.5vl:7b prompt=vocab view=single_view at Mon Nov 23 02:10:22 IST 2026
+[job-17] done at Mon Nov 23 02:13:00 IST 2026

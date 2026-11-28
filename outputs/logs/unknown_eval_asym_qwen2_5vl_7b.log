@@ -1,0 +1,55 @@
+LLM: qwen2.5vl:7b (Ollama, local)
+235 unknown objects (full_3d): {'Faucet': 62, 'Scissors': 6, 'Display': 88, 'Microwave': 18, 'Mug': 19, 'Laptop': 42}
+  10/235 objects (218s)
+  20/235 objects (417s)
+  30/235 objects (623s)
+  40/235 objects (826s)
+  50/235 objects (1033s)
+  60/235 objects (1230s)
+  70/235 objects (1429s)
+  80/235 objects (1636s)
+  90/235 objects (1840s)
+  100/235 objects (2046s)
+  110/235 objects (2247s)
+  120/235 objects (2451s)
+  130/235 objects (2654s)
+  140/235 objects (2856s)
+  150/235 objects (3058s)
+  160/235 objects (3264s)
+  170/235 objects (3480s)
+  180/235 objects (3569s)
+  190/235 objects (3581s)
+  200/235 objects (3732s)
+  210/235 objects (3937s)
+  220/235 objects (4144s)
+  230/235 objects (4352s)
+
+==========================================================================================
+1. OBJECT IDENTIFICATION (qwen2.5vl:7b (Ollama, local))
+   Mug      100%
+   Scissors 100%
+   Faucet   68%
+   Laptop   57%
+   Display  65%
+   Microwave 6%
+   all      63%
+   Mug      named as: [('mug', 14), ('cup', 5)]
+   Scissors named as: [('scissors', 6)]
+   Faucet   named as: [('faucet', 42), ('door handle', 3), ('shower head', 3), ('hook', 2), ('earphone', 2)]
+   Laptop   named as: [('laptop', 24), ('box', 14), ('L-shaped bracket', 3), ('cup', 1)]
+   Display  named as: [('monitor', 57), ('box', 6), ('brick', 4), ('book', 4), ('pen', 3)]
+   Microwave named as: [('box', 11), ('microwave', 1), ('wallet', 1), ('drawer', 1), ('filing cabinet', 1)]
+2. AFFORDANCE RELEVANCE (vs ground-truth actions of each object)
+   scan (no LLM)                  precision 0.13  recall 0.08  actions/object 0.9
+   oracle (perfect LLM) ∩ scan    precision 0.16  recall 0.08  actions/object 0.2
+   LLM proposals                  precision 0.24  recall 0.84  actions/object 5.7
+   LLM ∩ scan (final map)         precision 0.12  recall 0.07  actions/object 0.4
+3. REGION QUALITY (region correct = >= 50% of its points truly afford the action)
+   all supported regions (scan)   n  213  mean precision 0.05  correct 3%  mean trust 43.3  {'Conditionally Trusted': 213}
+   regions for true actions       n   40  mean precision 0.27  correct 15%  mean trust 44.3  {'Conditionally Trusted': 40}
+   regions for false actions      n  173  mean precision 0.00  correct 0%  mean trust 43.1  {'Conditionally Trusted': 173}
+   final map (LLM ∩ scan)         n   96  mean precision 0.10  correct 5%  mean trust 41.6  {'Conditionally Trusted': 96}
+   open vocabulary: {'llm_words': 1383, 'mapped_words': 1362, 'unmapped_words': 21, 'supported_rate_mapped': 0.04331864904552129, 'supported_rate_unmapped': 0.0, 'mean_iou_with_mapped_region': 0.9521002210759028, 'precision_vs_truth': 0.15999721366191863}
+4. TRUST LAYER: config 954bbcf91900 — decision code and configuration unchanged; unknown objects are marked unseen, so verdicts are capped at Conditionally Trusted (C5)
+
+[saved] outputs/logs/unknown_eval_asym_full_3d_qwen2_5vl_7b_vocab.json  (4453s)

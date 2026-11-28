@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/lamp_0126.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Lamp",
+  "llm_summary": "The rendering shows a classic table lamp with a shade and a stem. The views confirm this basic shape and proportions.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "The lamp's base can be grasped to lift it.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The lamp's base can be lifted to reposition it.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The lamp's base can be supported to prevent it from falling.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "open",
+      "rationale": "The lamp shade can be opened to change the bulb.",
+      "mapped_to": "openable",
+      "resolved_to": "openable"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The lamp can be laid on a surface.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "The lamp can be placed on a table to display.",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "support",
+    "open",
+    "lay on",
+    "display"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

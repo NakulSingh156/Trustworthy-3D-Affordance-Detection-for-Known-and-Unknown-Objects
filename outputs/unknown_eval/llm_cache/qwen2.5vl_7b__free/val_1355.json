@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"mug\",\n  \"summary\": \"The object has a cylindrical shape with a handle, typical of a mug.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is designed for holding, allowing a person to grip and lift the mug.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The top view shows a circular opening, which is where liquid would be poured into the mug.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The side view shows the mug's cylindrical shape, which can be rotated to pour liquid from any angle.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The handle allows the mug to be lifted, which is a common action when drinking from it.\"\n    },\n    {\n      \"action\": \"place\",\n      \"rationale\": \"The bottom view shows the base of the mug, which can be placed on a surface to rest.\"\n    },\n    {\n      \"action\": \"tilt_for_pouring\",\n      \"rationale\": \"The top view shows the opening, which can be tilted to pour liquid from the mug.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The object has a cylindrical shape with a handle, typical of a mug.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is designed for holding, allowing a person to grip and lift the mug."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The top view shows a circular opening, which is where liquid would be poured into the mug."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The side view shows the mug's cylindrical shape, which can be rotated to pour liquid from any angle."
+      },
+      {
+        "action": "lift",
+        "rationale": "The handle allows the mug to be lifted, which is a common action when drinking from it."
+      },
+      {
+        "action": "place",
+        "rationale": "The bottom view shows the base of the mug, which can be placed on a surface to rest."
+      },
+      {
+        "action": "tilt_for_pouring",
+        "rationale": "The top view shows the opening, which can be tilted to pour liquid from the mug."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.6,
+  "time": "2026-11-19 18:24:48"
+}

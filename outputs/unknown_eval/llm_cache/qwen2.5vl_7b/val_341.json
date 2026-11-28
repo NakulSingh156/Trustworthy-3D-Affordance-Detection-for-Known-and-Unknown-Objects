@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"scissors\",\n  \"summary\": \"The object has two handles and a central pivot point, characteristic of scissors.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handles are designed for manual gripping.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The central pivot and the shape of the handles suggest they are meant to cut.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The handles can be moved apart, indicating the ability to open.\"\n    },\n    {\n      \"action\": \"close\",\n      \"rationale\": \"The handles can be moved together, indicating the ability to close.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object can be held and displayed in various orientations.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The handles can be used to support a surface or object.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "scissors",
+    "summary": "The object has two handles and a central pivot point, characteristic of scissors.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handles are designed for manual gripping."
+      },
+      {
+        "action": "cut",
+        "rationale": "The central pivot and the shape of the handles suggest they are meant to cut."
+      },
+      {
+        "action": "open",
+        "rationale": "The handles can be moved apart, indicating the ability to open."
+      },
+      {
+        "action": "close",
+        "rationale": "The handles can be moved together, indicating the ability to close."
+      },
+      {
+        "action": "display",
+        "rationale": "The object can be held and displayed in various orientations."
+      },
+      {
+        "action": "support",
+        "rationale": "The handles can be used to support a surface or object."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.1,
+  "time": "2026-11-26 08:19:35"
+}

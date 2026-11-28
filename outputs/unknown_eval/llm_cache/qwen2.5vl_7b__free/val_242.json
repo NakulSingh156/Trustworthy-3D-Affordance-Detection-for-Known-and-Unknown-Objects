@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"knife\",\n  \"summary\": \"The object has a long, narrow shape with a handle, typical of a knife. The side view shows a blade and handle, and the front view shows the blade extending from the handle.\",\n  \"affordances\": [\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The long, narrow shape with a blade is designed for cutting.\"\n    },\n    {\n      \"action\": \"slice\",\n      \"rationale\": \"The blade is long and thin, suitable for slicing through materials.\"\n    },\n    {\n      \"action\": \"chop\",\n      \"rationale\": \"The handle and blade design allows for a firm grip and controlled chopping motion.\"\n    },\n    {\n      \"action\": \"shred\",\n      \"rationale\": \"The blade's sharp edge can be used to shred or tear through materials.\"\n    },\n    {\n      \"action\": \"pry\",\n      \"rationale\": \"The handle can be used to apply leverage to pry open objects or surfaces.\"\n    },\n    {\n      \"action\": \"stab\",\n      \"rationale\": \"The blade is long and sharp, suitable for stabbing.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "knife",
+    "summary": "The object has a long, narrow shape with a handle, typical of a knife. The side view shows a blade and handle, and the front view shows the blade extending from the handle.",
+    "affordances": [
+      {
+        "action": "cut",
+        "rationale": "The long, narrow shape with a blade is designed for cutting."
+      },
+      {
+        "action": "slice",
+        "rationale": "The blade is long and thin, suitable for slicing through materials."
+      },
+      {
+        "action": "chop",
+        "rationale": "The handle and blade design allows for a firm grip and controlled chopping motion."
+      },
+      {
+        "action": "shred",
+        "rationale": "The blade's sharp edge can be used to shred or tear through materials."
+      },
+      {
+        "action": "pry",
+        "rationale": "The handle can be used to apply leverage to pry open objects or surfaces."
+      },
+      {
+        "action": "stab",
+        "rationale": "The blade is long and sharp, suitable for stabbing."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.0,
+  "time": "2026-11-19 17:57:59"
+}

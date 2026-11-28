@@ -1,0 +1,29 @@
+{
+  "llm_object": "chair",
+  "supported": [
+    {
+      "label": "sit on",
+      "source": "mapped",
+      "llm_word": "sit on",
+      "trust": 44.45,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 0.44",
+      "n_points": 191
+    },
+    {
+      "label": "support",
+      "source": "mapped",
+      "llm_word": "support",
+      "trust": 39.06,
+      "verdict": "Conditionally Trusted",
+      "note": "",
+      "n_points": 79
+    }
+  ],
+  "scan_supported_without_llm": [
+    "sittable",
+    "support",
+    "move"
+  ]
+}
+[saved] outputs/unknown_affordance_base/stool_0099/ (views.png, affordance_map.png, explanations.txt, summary.json)

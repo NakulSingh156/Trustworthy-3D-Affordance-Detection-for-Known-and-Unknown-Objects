@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"box\",\n  \"summary\": \"The object has a rectangular shape with a divided interior, suggesting it is designed to hold or contain items.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface that could be used to hold or support objects.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The front and side views show a division that could be opened to access the interior.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The divided interior suggests it is designed to hold or contain items.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The object appears to be lightweight and could be lifted without difficulty.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object could be used to display items in a store or exhibition.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The object could be pushed into a storage space or onto a shelf.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "box",
+    "summary": "The object has a rectangular shape with a divided interior, suggesting it is designed to hold or contain items.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface that could be used to hold or support objects."
+      },
+      {
+        "action": "open",
+        "rationale": "The front and side views show a division that could be opened to access the interior."
+      },
+      {
+        "action": "contain",
+        "rationale": "The divided interior suggests it is designed to hold or contain items."
+      },
+      {
+        "action": "lift",
+        "rationale": "The object appears to be lightweight and could be lifted without difficulty."
+      },
+      {
+        "action": "display",
+        "rationale": "The object could be used to display items in a store or exhibition."
+      },
+      {
+        "action": "push",
+        "rationale": "The object could be pushed into a storage space or onto a shelf."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.1,
+  "time": "2026-11-26 08:54:41"
+}

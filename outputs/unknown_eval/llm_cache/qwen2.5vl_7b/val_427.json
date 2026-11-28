@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"speaker\",\n  \"summary\": \"The object has a rectangular shape with a grid-like pattern, suggesting it is a speaker grille, and the side view shows a column-like structure typical of a speaker column.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface that could be used to hold or support the object.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The side view shows a column-like structure that could be lifted or moved.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows the grille, which is typically used to display the speaker.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The side view shows a column-like structure that could support the object.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The front view shows a rectangular shape that could be pushed into a cabinet or stand.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The side view shows a column-like structure that could be cut to fit into a specific space.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "speaker",
+    "summary": "The object has a rectangular shape with a grid-like pattern, suggesting it is a speaker grille, and the side view shows a column-like structure typical of a speaker column.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface that could be used to hold or support the object."
+      },
+      {
+        "action": "lift",
+        "rationale": "The side view shows a column-like structure that could be lifted or moved."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows the grille, which is typically used to display the speaker."
+      },
+      {
+        "action": "support",
+        "rationale": "The side view shows a column-like structure that could support the object."
+      },
+      {
+        "action": "push",
+        "rationale": "The front view shows a rectangular shape that could be pushed into a cabinet or stand."
+      },
+      {
+        "action": "cut",
+        "rationale": "The side view shows a column-like structure that could be cut to fit into a specific space."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.7,
+  "time": "2026-11-26 08:48:42"
+}

@@ -1,0 +1,359 @@
+{
+  "config": {
+    "version": 1,
+    "calibration": {
+      "method": "offset_fix",
+      "detail": "subtract log(pos_weight) per action; pos_weight from training-set positive rates, capped at 50 (src/utils/trust.py)"
+    },
+    "proposal": {
+      "support_threshold": 0.3,
+      "knn": 10,
+      "min_region_points": 20
+    },
+    "rules": {
+      "min_points_in_cloud": 256,
+      "contact_actions": [
+        "grasp",
+        "wrap_grasp",
+        "lift",
+        "move",
+        "pushable",
+        "pull",
+        "press",
+        "openable"
+      ],
+      "hazard_actions": [
+        "cut",
+        "stab"
+      ],
+      "hazard_threshold": 0.3,
+      "max_hazard_overlap": 0.05,
+      "min_condition_reliability": 0.75,
+      "cap_if_object_type_unknown": true,
+      "cap_if_factor_missing": true
+    },
+    "reliability_table": {
+      "baseline|full_3d": {
+        "value": 0.9387,
+        "source": "1 - promise gap (0.061) of the calibrated baseline model on full 3d objects, fit half of validation (1143 clouds; scripts/16_fit_trust_score.py)"
+      },
+      "baseline|single_view": {
+        "value": 0.9208,
+        "source": "1 - promise gap (0.079) of the calibrated baseline model on single view objects, fit half of validation (2286 clouds; scripts/16_fit_trust_score.py)"
+      },
+      "language|full_3d": {
+        "value": 0.8693,
+        "source": "1 - promise gap (0.131) of the calibrated language model on full 3d objects, fit half of validation (1143 clouds; scripts/16_fit_trust_score.py)"
+      },
+      "language|single_view": {
+        "value": 0.8808,
+        "source": "1 - promise gap (0.119) of the calibrated language model on single view objects, fit half of validation (2286 clouds; scripts/16_fit_trust_score.py)"
+      }
+    },
+    "factors": {
+      "support": {
+        "weight": 0.848242,
+        "description": "mean calibrated probability of the region's points for the action"
+      },
+      "coherence": {
+        "weight": 0.0,
+        "description": "share of the region's nearest-neighbour links that stay inside the region"
+      },
+      "corroboration": {
+        "weight": 0.066865,
+        "description": "share of the region's points an independently trained second model also supports"
+      },
+      "condition_reliability": {
+        "weight": 0.084893,
+        "description": "1 - measured promise gap of this model in this viewing condition"
+      }
+    },
+    "verdict": {
+      "not_trusted_below": 0.0,
+      "trusted_at_least": 100.0,
+      "success_definition": "a region is correct when >= 50% of its points truly afford the action",
+      "trusted_target": 0.8,
+      "reject_target": 0.2
+    },
+    "empirical_success_by_band": [
+      {
+        "low": 0,
+        "high": 20,
+        "n": 0,
+        "success_rate": null,
+        "source": "fit half of validation"
+      },
+      {
+        "low": 20,
+        "high": 40,
+        "n": 1190,
+        "success_rate": 0.26134453781512607,
+        "source": "fit half of validation"
+      },
+      {
+        "low": 40,
+        "high": 50,
+        "n": 4378,
+        "success_rate": 0.3003654636820466,
+        "source": "fit half of validation"
+      },
+      {
+        "low": 50,
+        "high": 60,
+        "n": 1480,
+        "success_rate": 0.5905405405405405,
+        "source": "fit half of validation"
+      },
+      {
+        "low": 60,
+        "high": 70,
+        "n": 178,
+        "success_rate": 0.7415730337078652,
+        "source": "fit half of validation"
+      },
+      {
+        "low": 70,
+        "high": 80,
+        "n": 1,
+        "success_rate": 0.0,
+        "source": "fit half of validation"
+      },
+      {
+        "low": 80,
+        "high": 90,
+        "n": 0,
+        "success_rate": null,
+        "source": "fit half of validation"
+      },
+      {
+        "low": 90,
+        "high": 100,
+        "n": 0,
+        "success_rate": null,
+        "source": "fit half of validation"
+      }
+    ],
+    "provenance": {
+      "written_by": "scripts/16_fit_trust_score.py",
+      "date": "2026-10-15",
+      "models": {
+        "baseline": "baseline_fix",
+        "language": "language_fix"
+      },
+      "reference_pairs": {
+        "baseline": "language",
+        "language": "baseline"
+      },
+      "fit_data": "validation fit half (even positions): 3429 clouds, 7227 candidate regions",
+      "weights_method": "logistic regression of region correctness on the four factors; coefficients normalised to sum to 1",
+      "logistic_regression": {
+        "coefficients": {
+          "support": 7.696660817163842,
+          "corroboration": 0.6067119633678733,
+          "condition_reliability": 0.7702860545987664
+        },
+        "intercept": -4.740967982970886,
+        "dropped": [
+          {
+            "factor": "coherence",
+            "coefficient": -0.5762394005284192
+          }
+        ]
+      },
+      "test_auroc": {
+        "trust_score": 0.6500710013877166,
+        "support": 0.6372130547951502,
+        "coherence": 0.4878811307191676,
+        "corroboration": 0.5856899143053389,
+        "condition_reliability": 0.48761539599221065
+      }
+    }
+  },
+  "test_auroc": {
+    "trust_score": 0.6500710013877166,
+    "support": 0.6372130547951502,
+    "coherence": 0.4878811307191676,
+    "corroboration": 0.5856899143053389,
+    "condition_reliability": 0.48761539599221065
+  },
+  "test_bands": [
+    {
+      "low": 0,
+      "high": 20,
+      "n": 0,
+      "success_rate": null
+    },
+    {
+      "low": 20,
+      "high": 40,
+      "n": 1130,
+      "success_rate": 0.2761061946902655
+    },
+    {
+      "low": 40,
+      "high": 50,
+      "n": 4392,
+      "success_rate": 0.30965391621129323
+    },
+    {
+      "low": 50,
+      "high": 60,
+      "n": 1477,
+      "success_rate": 0.6073121191604604
+    },
+    {
+      "low": 60,
+      "high": 70,
+      "n": 154,
+      "success_rate": 0.7272727272727273
+    },
+    {
+      "low": 70,
+      "high": 80,
+      "n": 4,
+      "success_rate": 0.5
+    },
+    {
+      "low": 80,
+      "high": 90,
+      "n": 1,
+      "success_rate": 1.0
+    },
+    {
+      "low": 90,
+      "high": 100,
+      "n": 0,
+      "success_rate": null
+    }
+  ],
+  "test_decisions": [
+    {
+      "model": "baseline",
+      "view": "full_3d",
+      "request": "absent",
+      "verdict": "Conditionally Trusted",
+      "n": 2,
+      "selected_correct_rate": 0.0
+    },
+    {
+      "model": "baseline",
+      "view": "full_3d",
+      "request": "absent",
+      "verdict": "Insufficient Evidence",
+      "n": 1140,
+      "selected_correct_rate": null
+    },
+    {
+      "model": "baseline",
+      "view": "full_3d",
+      "request": "present",
+      "verdict": "Conditionally Trusted",
+      "n": 1562,
+      "selected_correct_rate": 0.3681177976952625
+    },
+    {
+      "model": "baseline",
+      "view": "full_3d",
+      "request": "present",
+      "verdict": "Insufficient Evidence",
+      "n": 927,
+      "selected_correct_rate": null
+    },
+    {
+      "model": "baseline",
+      "view": "single_view",
+      "request": "absent",
+      "verdict": "Conditionally Trusted",
+      "n": 23,
+      "selected_correct_rate": 0.0
+    },
+    {
+      "model": "baseline",
+      "view": "single_view",
+      "request": "absent",
+      "verdict": "Insufficient Evidence",
+      "n": 2261,
+      "selected_correct_rate": null
+    },
+    {
+      "model": "baseline",
+      "view": "single_view",
+      "request": "present",
+      "verdict": "Conditionally Trusted",
+      "n": 1763,
+      "selected_correct_rate": 0.4429948950652297
+    },
+    {
+      "model": "baseline",
+      "view": "single_view",
+      "request": "present",
+      "verdict": "Insufficient Evidence",
+      "n": 2525,
+      "selected_correct_rate": null
+    },
+    {
+      "model": "language",
+      "view": "full_3d",
+      "request": "absent",
+      "verdict": "Conditionally Trusted",
+      "n": 3,
+      "selected_correct_rate": 0.0
+    },
+    {
+      "model": "language",
+      "view": "full_3d",
+      "request": "absent",
+      "verdict": "Insufficient Evidence",
+      "n": 1139,
+      "selected_correct_rate": null
+    },
+    {
+      "model": "language",
+      "view": "full_3d",
+      "request": "present",
+      "verdict": "Conditionally Trusted",
+      "n": 1514,
+      "selected_correct_rate": 0.37450462351387054
+    },
+    {
+      "model": "language",
+      "view": "full_3d",
+      "request": "present",
+      "verdict": "Insufficient Evidence",
+      "n": 975,
+      "selected_correct_rate": null
+    },
+    {
+      "model": "language",
+      "view": "single_view",
+      "request": "absent",
+      "verdict": "Conditionally Trusted",
+      "n": 24,
+      "selected_correct_rate": 0.0
+    },
+    {
+      "model": "language",
+      "view": "single_view",
+      "request": "absent",
+      "verdict": "Insufficient Evidence",
+      "n": 2260,
+      "selected_correct_rate": null
+    },
+    {
+      "model": "language",
+      "view": "single_view",
+      "request": "present",
+      "verdict": "Conditionally Trusted",
+      "n": 1662,
+      "selected_correct_rate": 0.3850782190132371
+    },
+    {
+      "model": "language",
+      "view": "single_view",
+      "request": "present",
+      "verdict": "Insufficient Evidence",
+      "n": 2626,
+      "selected_correct_rate": null
+    }
+  ]
+}

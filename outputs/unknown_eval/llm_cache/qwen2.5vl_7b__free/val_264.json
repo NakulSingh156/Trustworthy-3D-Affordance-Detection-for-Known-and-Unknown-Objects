@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bowl\",\n  \"summary\": \"The point-cloud rendering shows a bowl-like structure with a wide opening and a narrower base, typical of a bowl.\",\n  \"affordances\": [\n    {\n      \"action\": \"pick up\",\n      \"rationale\": \"The bowl has a wide opening and a narrow base, which allows it to be lifted and placed down without spilling.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The bowl can be tilted to pour out its contents, such as liquid or dry ingredients.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The bowl has a narrow base, which can be used to stack multiple bowls on top of each other for storage.\"\n    },\n    {\n      \"action\": \"clean\",\n      \"rationale\": \"The bowl can be cleaned by washing it with water and soap.\"\n    },\n    {\n      \"action\": \"serve\",\n      \"rationale\": \"The bowl can be used to serve food or drinks, with its wide opening allowing easy access.\"\n    },\n    {\n      \"action\": \"store\",\n      \"rationale\": \"The bowl can be used to store dry ingredients or small items, with its wide opening allowing easy access.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bowl",
+    "summary": "The point-cloud rendering shows a bowl-like structure with a wide opening and a narrower base, typical of a bowl.",
+    "affordances": [
+      {
+        "action": "pick up",
+        "rationale": "The bowl has a wide opening and a narrow base, which allows it to be lifted and placed down without spilling."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The bowl can be tilted to pour out its contents, such as liquid or dry ingredients."
+      },
+      {
+        "action": "stack",
+        "rationale": "The bowl has a narrow base, which can be used to stack multiple bowls on top of each other for storage."
+      },
+      {
+        "action": "clean",
+        "rationale": "The bowl can be cleaned by washing it with water and soap."
+      },
+      {
+        "action": "serve",
+        "rationale": "The bowl can be used to serve food or drinks, with its wide opening allowing easy access."
+      },
+      {
+        "action": "store",
+        "rationale": "The bowl can be used to store dry ingredients or small items, with its wide opening allowing easy access."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.7,
+  "time": "2026-11-19 18:05:24"
+}

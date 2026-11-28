@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"battery\",\n  \"summary\": \"The object has a rectangular shape with a flat top and a small protrusion on one side, typical of a battery design.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The rectangular shape and flat top make it suitable for being held and manipulated.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The small protrusion could be a button or a latch that might need to be opened to access the battery terminals.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The object's shape and size suggest it can be lifted and moved from one place to another.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object's design is consistent with a battery, which is often displayed for charging or replacement.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The small protrusion could be a button or a latch that might need to be pressed to open the battery.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The object's shape and material suggest it could be cut if it is part of a larger assembly that needs to be disassembled.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "battery",
+    "summary": "The object has a rectangular shape with a flat top and a small protrusion on one side, typical of a battery design.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The rectangular shape and flat top make it suitable for being held and manipulated."
+      },
+      {
+        "action": "open",
+        "rationale": "The small protrusion could be a button or a latch that might need to be opened to access the battery terminals."
+      },
+      {
+        "action": "lift",
+        "rationale": "The object's shape and size suggest it can be lifted and moved from one place to another."
+      },
+      {
+        "action": "display",
+        "rationale": "The object's design is consistent with a battery, which is often displayed for charging or replacement."
+      },
+      {
+        "action": "press",
+        "rationale": "The small protrusion could be a button or a latch that might need to be pressed to open the battery."
+      },
+      {
+        "action": "cut",
+        "rationale": "The object's shape and material suggest it could be cut if it is part of a larger assembly that needs to be disassembled."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.1,
+  "time": "2026-11-19 17:33:38"
+}

@@ -1,0 +1,56 @@
+{
+  "input": "data/raw/modelnet40/hard/toilet_0346.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "toilet",
+  "llm_summary": "The rendering shows a classic toilet bowl shape with a seat and a pedestal base, consistent with a standard toilet design.",
+  "llm_actions": [
+    {
+      "llm_action": "sit on",
+      "rationale": "The seat and bowl shape are designed for sitting.",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The bowl can be lifted for cleaning or maintenance.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "pour",
+      "rationale": "The bowl is designed to receive liquid.",
+      "mapped_to": "pourable",
+      "resolved_to": "pourable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The pedestal base supports the bowl.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The robot could grasp the bowl to move it.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "sit on",
+    "lift",
+    "pour",
+    "support",
+    "grasp"
+  ],
+  "scan_supported_without_llm": [
+    "move"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

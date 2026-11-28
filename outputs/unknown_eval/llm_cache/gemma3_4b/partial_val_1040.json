@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Bowl\",\"summary\":\"The point cloud shows a rounded, concave shape with a defined rim, consistent with a bowl or dish.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Hand - to pick up the bowl\"}, {\"action\":\"lift\",\"rationale\":\"Arm - to raise the bowl\"}, {\"action\":\"contain\",\"rationale\":\"Hand - to hold contents within the bowl\"}, {\"action\":\"pour\",\"rationale\":\"Arm - to dispense contents from the bowl\"}, {\"action\":\"lay on\",\"rationale\":\"Arm - to place the bowl on a surface\"}, {\"action\":\"support\",\"rationale\":\"Arm - to stabilize the bowl\"}]}",
+  "response": {
+    "object_type": "Bowl",
+    "summary": "The point cloud shows a rounded, concave shape with a defined rim, consistent with a bowl or dish.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Hand - to pick up the bowl"
+      },
+      {
+        "action": "lift",
+        "rationale": "Arm - to raise the bowl"
+      },
+      {
+        "action": "contain",
+        "rationale": "Hand - to hold contents within the bowl"
+      },
+      {
+        "action": "pour",
+        "rationale": "Arm - to dispense contents from the bowl"
+      },
+      {
+        "action": "lay on",
+        "rationale": "Arm - to place the bowl on a surface"
+      },
+      {
+        "action": "support",
+        "rationale": "Arm - to stabilize the bowl"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.4,
+  "time": "2026-11-19 19:34:09"
+}

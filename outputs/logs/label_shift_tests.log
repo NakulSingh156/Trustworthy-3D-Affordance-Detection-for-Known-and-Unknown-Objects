@@ -1,0 +1,36 @@
+
+=== baseline: real frequency vs model's mean calibrated score vs EM estimate (new objects)
+  grasp       real 0.0544   model mean 0.0093 (0.2x)   EM 0.3113
+  contain     real 0.0401   model mean 0.0929 (2.3x)   EM 0.8398
+  openable    real 0.0186   model mean 0.0074 (0.4x)   EM 0.3310
+  wrap_grasp  real 0.0446   model mean 0.1472 (3.3x)   EM 0.9142
+  pourable    real 0.0350   model mean 0.0804 (2.3x)   EM 0.8357
+  cut         real 0.0082   model mean 0.0000 (0.0x)   EM 0.0000
+  stab        real 0.0028   model mean 0.0000 (0.0x)   EM 0.0000
+  EM per cloud: ECE 0.2015  promise gap 0.9403294452457602
+=== baseline: frequency matching from k examples (ECE / promise gap / NLL)
+  k= 1 full_3d     offset_fix 0.0124/0.407/0.0626  platt_known 0.0069/0.091/0.0578  frequency_match_k 0.0204/0.625/0.0767
+  k= 1 single_view offset_fix 0.0082/0.398/0.0716  platt_known 0.0087/0.074/0.0753  frequency_match_k 0.1257/0.779/0.3740
+  k= 5 full_3d     offset_fix 0.0124/0.407/0.0626  platt_known 0.0069/0.091/0.0578  frequency_match_k 0.0064/0.552/0.0484
+  k= 5 single_view offset_fix 0.0082/0.398/0.0716  platt_known 0.0087/0.074/0.0753  frequency_match_k 0.0204/0.641/0.0831
+  k=20 full_3d     offset_fix 0.0124/0.407/0.0626  platt_known 0.0069/0.091/0.0578  frequency_match_k 0.0036/0.273/0.0445
+  k=20 single_view offset_fix 0.0082/0.398/0.0716  platt_known 0.0087/0.074/0.0753  frequency_match_k 0.0120/0.443/0.0667
+
+=== language: real frequency vs model's mean calibrated score vs EM estimate (new objects)
+  grasp       real 0.0544   model mean 0.0062 (0.1x)   EM 0.2207
+  contain     real 0.0401   model mean 0.1056 (2.6x)   EM 0.8058
+  openable    real 0.0186   model mean 0.0069 (0.4x)   EM 0.2037
+  wrap_grasp  real 0.0446   model mean 0.1550 (3.5x)   EM 0.9064
+  pourable    real 0.0350   model mean 0.0821 (2.3x)   EM 0.7956
+  cut         real 0.0082   model mean 0.0000 (0.0x)   EM 0.0000
+  stab        real 0.0028   model mean 0.0000 (0.0x)   EM 0.0000
+  EM per cloud: ECE 0.1940  promise gap 0.9450836821088507
+=== language: frequency matching from k examples (ECE / promise gap / NLL)
+  k= 1 full_3d     offset_fix 0.0147/0.137/0.0628  platt_known 0.0062/0.046/0.0599  frequency_match_k 0.0086/0.552/0.0557
+  k= 1 single_view offset_fix 0.0114/0.405/0.0752  platt_known 0.0097/0.581/0.0849  frequency_match_k 0.0549/0.695/0.1615
+  k= 5 full_3d     offset_fix 0.0147/0.137/0.0628  platt_known 0.0062/0.046/0.0599  frequency_match_k 0.0049/0.329/0.0458
+  k= 5 single_view offset_fix 0.0114/0.405/0.0752  platt_known 0.0097/0.581/0.0849  frequency_match_k 0.0282/0.626/0.0971
+  k=20 full_3d     offset_fix 0.0147/0.137/0.0628  platt_known 0.0062/0.046/0.0599  frequency_match_k 0.0031/0.278/0.0435
+  k=20 single_view offset_fix 0.0114/0.405/0.0752  platt_known 0.0097/0.581/0.0849  frequency_match_k 0.0156/0.566/0.0768
+
+[saved] outputs/logs/label_shift_tests.json

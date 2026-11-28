@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/person_0091.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "statue",
+  "llm_summary": "The rendering shows a human-like figure, likely a statue, with a detailed torso and limbs. The multiple views confirm this is a three-dimensional representation of a sculpted form.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Hand - to physically hold the statue",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Arms - to raise the statue",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Torso - to provide stability",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Body - to place the statue on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "Body - to present the statue",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    },
+    {
+      "llm_action": "wear",
+      "rationale": "Arms - to hold the statue as a decorative item",
+      "mapped_to": "wear",
+      "resolved_to": "wear"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "support",
+    "lay on",
+    "display",
+    "wear"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

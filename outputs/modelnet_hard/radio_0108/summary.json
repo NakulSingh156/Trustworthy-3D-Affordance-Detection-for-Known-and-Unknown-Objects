@@ -1,0 +1,72 @@
+{
+  "input": "data/raw/modelnet40/hard/radio_0108.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "box",
+  "llm_summary": "The object appears to be a rectangular box with a somewhat irregular shape, indicated by the shading.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "The object's shape is suitable for grasping with a gripper.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The object's shape is suitable for lifting with a manipulator arm.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The object's shape is suitable for placing on a surface.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The object's shape is suitable for pushing.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The object's shape is suitable for containing items.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The object's shape is suitable for supporting other objects.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    }
+  ],
+  "supported": [
+    {
+      "label": "contain",
+      "source": "mapped",
+      "llm_word": "contain",
+      "trust": 42.73,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 83
+    }
+  ],
+  "deferred": [
+    "grasp",
+    "lift",
+    "lay on",
+    "push",
+    "support"
+  ],
+  "scan_supported_without_llm": [
+    "contain"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

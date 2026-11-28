@@ -1,0 +1,17 @@
+{
+  "model": "gemini-3-flash-preview",
+  "object": "val_248",
+  "category": "Bowl",
+  "secs": 5.582006931304932,
+  "object_type": "bowl",
+  "actions": [
+    "contain",
+    "grasp",
+    "lift",
+    "move",
+    "pour",
+    "support"
+  ],
+  "error": null,
+  "identified": true
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"stick\",\n  \"summary\": \"The object has a long, thin, rectangular shape with a uniform cross-section, typical of a stick.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The rectangular shape and uniform cross-section suggest it can be held and manipulated by a hand or robotic gripper.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The long, thin shape allows for pushing or sliding along a surface.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The object's length and shape suggest it can be pulled or dragged from one place to another.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The stick's length and thinness make it suitable for supporting or balancing on a surface.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The rectangular shape and uniform cross-section suggest it can be cut or sliced into smaller pieces.\"\n    },\n    {\n      \"action\": \"stab\",\n      \"rationale\": \"The thin, long shape allows for inserting or piercing into a surface or object.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "stick",
+    "summary": "The object has a long, thin, rectangular shape with a uniform cross-section, typical of a stick.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The rectangular shape and uniform cross-section suggest it can be held and manipulated by a hand or robotic gripper."
+      },
+      {
+        "action": "push",
+        "rationale": "The long, thin shape allows for pushing or sliding along a surface."
+      },
+      {
+        "action": "pull",
+        "rationale": "The object's length and shape suggest it can be pulled or dragged from one place to another."
+      },
+      {
+        "action": "support",
+        "rationale": "The stick's length and thinness make it suitable for supporting or balancing on a surface."
+      },
+      {
+        "action": "cut",
+        "rationale": "The rectangular shape and uniform cross-section suggest it can be cut or sliced into smaller pieces."
+      },
+      {
+        "action": "stab",
+        "rationale": "The thin, long shape allows for inserting or piercing into a surface or object."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.4,
+  "time": "2026-11-26 08:34:30"
+}

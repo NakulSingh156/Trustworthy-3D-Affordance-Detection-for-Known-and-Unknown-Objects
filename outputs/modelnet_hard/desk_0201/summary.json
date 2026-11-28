@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/desk_0201.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "desk",
+  "llm_summary": "The rendering shows a desk with a drawer and shelves, consistent with a typical study or work desk.",
+  "llm_actions": [
+    {
+      "llm_action": "open",
+      "rationale": "drawer, to access contents",
+      "mapped_to": "openable",
+      "resolved_to": "openable"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "shelf, to move items",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "desk, to place objects on it",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "desk, to rest on",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "move",
+      "rationale": "desk, to reposition it",
+      "mapped_to": "move",
+      "resolved_to": "move"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "drawer, to retrieve items",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "open",
+    "lift",
+    "support",
+    "lay on",
+    "move",
+    "grasp"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

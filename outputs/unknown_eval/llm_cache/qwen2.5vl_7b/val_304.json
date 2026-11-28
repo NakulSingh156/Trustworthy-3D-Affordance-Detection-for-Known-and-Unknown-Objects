@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"hammer\",\n  \"summary\": \"The object has a handle and a head, typical of a hammer, with a pointed end suggesting it is used for striking.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is designed for a hand to grip, allowing the user to hold and manipulate the hammer.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The handle allows the user to lift the hammer to strike a surface or object.\"\n    },\n    {\n      \"action\": \"strike\",\n      \"rationale\": \"The pointed end of the head is designed to strike surfaces or objects.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The pointed end could be used to push objects or clear spaces.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The pointed end could be used to cut through soft materials if the hammer is modified with a cutting edge.\"\n    },\n    {\n      \"action\": \"stab\",\n      \"rationale\": \"The pointed end could be used to stab or pierce objects if the hammer is modified with a sharp edge.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "hammer",
+    "summary": "The object has a handle and a head, typical of a hammer, with a pointed end suggesting it is used for striking.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is designed for a hand to grip, allowing the user to hold and manipulate the hammer."
+      },
+      {
+        "action": "lift",
+        "rationale": "The handle allows the user to lift the hammer to strike a surface or object."
+      },
+      {
+        "action": "strike",
+        "rationale": "The pointed end of the head is designed to strike surfaces or objects."
+      },
+      {
+        "action": "push",
+        "rationale": "The pointed end could be used to push objects or clear spaces."
+      },
+      {
+        "action": "cut",
+        "rationale": "The pointed end could be used to cut through soft materials if the hammer is modified with a cutting edge."
+      },
+      {
+        "action": "stab",
+        "rationale": "The pointed end could be used to stab or pierce objects if the hammer is modified with a sharp edge."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.5,
+  "time": "2026-11-26 08:07:05"
+}

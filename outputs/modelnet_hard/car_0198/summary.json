@@ -1,0 +1,63 @@
+{
+  "input": "data/raw/modelnet40/hard/car_0198.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "car",
+  "llm_summary": "The rendering shows a classic car shape with a distinct hood and body profile, consistent with a sedan or coupe.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle the body of the car",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Raise the car for inspection or transport",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "open",
+      "rationale": "Open the doors",
+      "mapped_to": "openable",
+      "resolved_to": "openable"
+    },
+    {
+      "llm_action": "move",
+      "rationale": "Drive the car",
+      "mapped_to": "move",
+      "resolved_to": "move"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Provide stability to the car",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Hold the car for storage",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "open",
+    "move",
+    "support",
+    "contain"
+  ],
+  "scan_supported_without_llm": [
+    "layable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

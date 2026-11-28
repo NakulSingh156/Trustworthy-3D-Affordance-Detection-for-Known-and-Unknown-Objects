@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"laptop\",\n  \"summary\": \"The object has a rectangular shape with a screen and keyboard, typical of a laptop.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a rectangular shape with a darker area at the bottom, which could be the keyboard area.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The side view shows a thin profile, indicating the object is lightweight and can be lifted.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The front view shows a screen, which can be opened or closed.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows a screen, which can be used to display content.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The top view shows a darker area, which could be the keyboard area, where keys can be pressed.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The side view shows a thin profile, which could be cut along the edges for disassembly.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "laptop",
+    "summary": "The object has a rectangular shape with a screen and keyboard, typical of a laptop.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a rectangular shape with a darker area at the bottom, which could be the keyboard area."
+      },
+      {
+        "action": "lift",
+        "rationale": "The side view shows a thin profile, indicating the object is lightweight and can be lifted."
+      },
+      {
+        "action": "open",
+        "rationale": "The front view shows a screen, which can be opened or closed."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows a screen, which can be used to display content."
+      },
+      {
+        "action": "press",
+        "rationale": "The top view shows a darker area, which could be the keyboard area, where keys can be pressed."
+      },
+      {
+        "action": "cut",
+        "rationale": "The side view shows a thin profile, which could be cut along the edges for disassembly."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.3,
+  "time": "2026-11-26 08:59:35"
+}

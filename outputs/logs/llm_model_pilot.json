@@ -1,0 +1,746 @@
+{
+  "summary": {
+    "gemini-3.8-flash": {
+      "answered": "4/8",
+      "identified": "3/8",
+      "median_secs": 60.413381695747375,
+      "names": [
+        [
+          "Knife",
+          "knife"
+        ],
+        [
+          "Knife",
+          null
+        ],
+        [
+          "Bowl",
+          "pedestal bowl"
+        ],
+        [
+          "Bowl",
+          null
+        ],
+        [
+          "Bottle",
+          "jar"
+        ],
+        [
+          "Bottle",
+          null
+        ],
+        [
+          "Mug",
+          "mug"
+        ],
+        [
+          "Mug",
+          null
+        ]
+      ]
+    },
+    "gemini-flash-latest": {
+      "answered": "0/8",
+      "identified": "0/8",
+      "median_secs": null,
+      "names": [
+        [
+          "Knife",
+          null
+        ],
+        [
+          "Knife",
+          null
+        ],
+        [
+          "Bowl",
+          null
+        ],
+        [
+          "Bowl",
+          null
+        ],
+        [
+          "Bottle",
+          null
+        ],
+        [
+          "Bottle",
+          null
+        ],
+        [
+          "Mug",
+          null
+        ],
+        [
+          "Mug",
+          null
+        ]
+      ]
+    },
+    "gemini-3.6-flash": {
+      "answered": "0/8",
+      "identified": "0/8",
+      "median_secs": null,
+      "names": [
+        [
+          "Knife",
+          null
+        ],
+        [
+          "Knife",
+          null
+        ],
+        [
+          "Bowl",
+          null
+        ],
+        [
+          "Bowl",
+          null
+        ],
+        [
+          "Bottle",
+          null
+        ],
+        [
+          "Bottle",
+          null
+        ],
+        [
+          "Mug",
+          null
+        ],
+        [
+          "Mug",
+          null
+        ]
+      ]
+    },
+    "gemini-3.5-flash": {
+      "answered": "2/8",
+      "identified": "2/8",
+      "median_secs": 90.44585311412811,
+      "names": [
+        [
+          "Knife",
+          "knife"
+        ],
+        [
+          "Knife",
+          "knife"
+        ],
+        [
+          "Bowl",
+          null
+        ],
+        [
+          "Bowl",
+          null
+        ],
+        [
+          "Bottle",
+          null
+        ],
+        [
+          "Bottle",
+          null
+        ],
+        [
+          "Mug",
+          null
+        ],
+        [
+          "Mug",
+          null
+        ]
+      ]
+    },
+    "gemini-3-flash-preview": {
+      "answered": "8/8",
+      "identified": "5/8",
+      "median_secs": 6.0601701736450195,
+      "names": [
+        [
+          "Knife",
+          "pen"
+        ],
+        [
+          "Knife",
+          "knife"
+        ],
+        [
+          "Bowl",
+          "trophy"
+        ],
+        [
+          "Bowl",
+          "bowl"
+        ],
+        [
+          "Bottle",
+          "jar"
+        ],
+        [
+          "Bottle",
+          "bottle"
+        ],
+        [
+          "Mug",
+          "mug"
+        ],
+        [
+          "Mug",
+          "mug"
+        ]
+      ]
+    },
+    "gemini-pro-latest": {
+      "answered": "0/8",
+      "identified": "0/8",
+      "median_secs": null,
+      "names": [
+        [
+          "Knife",
+          null
+        ],
+        [
+          "Knife",
+          null
+        ],
+        [
+          "Bowl",
+          null
+        ],
+        [
+          "Bowl",
+          null
+        ],
+        [
+          "Bottle",
+          null
+        ],
+        [
+          "Bottle",
+          null
+        ],
+        [
+          "Mug",
+          null
+        ],
+        [
+          "Mug",
+          null
+        ]
+      ]
+    }
+  },
+  "results": [
+    {
+      "model": "gemini-3.8-flash",
+      "object": "val_216",
+      "category": "Knife",
+      "secs": 32.832605838775635,
+      "object_type": "knife",
+      "actions": [
+        "grasp",
+        "lift",
+        "cut",
+        "stab",
+        "move"
+      ],
+      "error": null,
+      "identified": true
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "object": "val_217",
+      "category": "Knife",
+      "secs": 346.19408202171326,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "object": "val_247",
+      "category": "Bowl",
+      "secs": 71.85616707801819,
+      "object_type": "pedestal bowl",
+      "actions": [
+        "contain",
+        "grasp",
+        "lift",
+        "move",
+        "push"
+      ],
+      "error": null,
+      "identified": true
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "object": "val_248",
+      "category": "Bowl",
+      "secs": 50.154863119125366,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "object": "val_1044",
+      "category": "Bottle",
+      "secs": 48.97059631347656,
+      "object_type": "jar",
+      "actions": [
+        "wrap grasp",
+        "grasp",
+        "lift",
+        "contain",
+        "open",
+        "push"
+      ],
+      "error": null,
+      "identified": false
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "object": "val_1045",
+      "category": "Bottle",
+      "secs": 50.47997498512268,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "object": "val_1339",
+      "category": "Mug",
+      "secs": 96.1009521484375,
+      "object_type": "mug",
+      "actions": [
+        "grasp",
+        "contain",
+        "lift",
+        "pour",
+        "wrap grasp",
+        "push"
+      ],
+      "error": null,
+      "identified": true
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "object": "val_1340",
+      "category": "Mug",
+      "secs": 64.32675790786743,
+      "error": "Gemini API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"",
+      "identified": false
+    },
+    {
+      "model": "gemini-flash-latest",
+      "object": "val_216",
+      "category": "Knife",
+      "secs": 49.629002809524536,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-flash-latest",
+      "object": "val_217",
+      "category": "Knife",
+      "secs": 49.09616804122925,
+      "error": "Gemini API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"",
+      "identified": false
+    },
+    {
+      "model": "gemini-flash-latest",
+      "object": "val_247",
+      "category": "Bowl",
+      "secs": 47.115185022354126,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-flash-latest",
+      "object": "val_248",
+      "category": "Bowl",
+      "secs": 47.053157806396484,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-flash-latest",
+      "object": "val_1044",
+      "category": "Bottle",
+      "secs": 46.492636919021606,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-flash-latest",
+      "object": "val_1045",
+      "category": "Bottle",
+      "secs": 46.787426710128784,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-flash-latest",
+      "object": "val_1339",
+      "category": "Mug",
+      "secs": 47.33261203765869,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-flash-latest",
+      "object": "val_1340",
+      "category": "Mug",
+      "secs": 46.85008192062378,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "object": "val_216",
+      "category": "Knife",
+      "secs": 182.96174907684326,
+      "error": "Gemini API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "object": "val_217",
+      "category": "Knife",
+      "secs": 439.10214591026306,
+      "error": "Gemini API unreachable after 3 attempts: The read operation timed out",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "object": "val_247",
+      "category": "Bowl",
+      "secs": 425.16769790649414,
+      "error": "Gemini API unreachable after 3 attempts: The read operation timed out",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "object": "val_248",
+      "category": "Bowl",
+      "secs": 160.09608221054077,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "object": "val_1044",
+      "category": "Bottle",
+      "secs": 134.96244931221008,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "object": "val_1045",
+      "category": "Bottle",
+      "secs": 120.02414298057556,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "object": "val_1339",
+      "category": "Mug",
+      "secs": 97.10937190055847,
+      "error": "Gemini API HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "object": "val_1340",
+      "category": "Mug",
+      "secs": 346.4469430446625,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "object": "val_216",
+      "category": "Knife",
+      "secs": 90.12372922897339,
+      "object_type": "knife",
+      "actions": [
+        "grasp",
+        "lift",
+        "cut",
+        "move",
+        "push"
+      ],
+      "error": null,
+      "identified": true
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "object": "val_217",
+      "category": "Knife",
+      "secs": 90.76797699928284,
+      "object_type": "knife",
+      "actions": [
+        "wrap grasp",
+        "cut",
+        "stab",
+        "lift",
+        "move"
+      ],
+      "error": null,
+      "identified": true
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "object": "val_247",
+      "category": "Bowl",
+      "secs": 346.31461668014526,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "object": "val_248",
+      "category": "Bowl",
+      "secs": 47.05329203605652,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "object": "val_1044",
+      "category": "Bottle",
+      "secs": 47.25566267967224,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "object": "val_1045",
+      "category": "Bottle",
+      "secs": 46.68307304382324,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "object": "val_1339",
+      "category": "Mug",
+      "secs": 47.16003680229187,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "object": "val_1340",
+      "category": "Mug",
+      "secs": 47.16747307777405,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "object": "val_216",
+      "category": "Knife",
+      "secs": 8.312219858169556,
+      "object_type": "pen",
+      "actions": [
+        "grasp",
+        "lift",
+        "move",
+        "wrap grasp",
+        "push",
+        "stab"
+      ],
+      "error": null,
+      "identified": false
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "object": "val_217",
+      "category": "Knife",
+      "secs": 5.763389348983765,
+      "object_type": "knife",
+      "actions": [
+        "grasp",
+        "wrap grasp",
+        "lift",
+        "move",
+        "cut",
+        "stab"
+      ],
+      "error": null,
+      "identified": true
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "object": "val_247",
+      "category": "Bowl",
+      "secs": 6.356950998306274,
+      "object_type": "trophy",
+      "actions": [
+        "contain",
+        "grasp",
+        "lift",
+        "display",
+        "support",
+        "move"
+      ],
+      "error": null,
+      "identified": false
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "object": "val_248",
+      "category": "Bowl",
+      "secs": 5.582006931304932,
+      "object_type": "bowl",
+      "actions": [
+        "contain",
+        "grasp",
+        "lift",
+        "move",
+        "pour",
+        "support"
+      ],
+      "error": null,
+      "identified": true
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "object": "val_1044",
+      "category": "Bottle",
+      "secs": 5.526233196258545,
+      "object_type": "jar",
+      "actions": [
+        "grasp",
+        "lift",
+        "contain",
+        "open",
+        "move",
+        "pour"
+      ],
+      "error": null,
+      "identified": false
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "object": "val_1045",
+      "category": "Bottle",
+      "secs": 5.319110870361328,
+      "object_type": "bottle",
+      "actions": [
+        "grasp",
+        "wrap grasp",
+        "contain",
+        "lift",
+        "pour",
+        "support"
+      ],
+      "error": null,
+      "identified": true
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "object": "val_1339",
+      "category": "Mug",
+      "secs": 6.394333839416504,
+      "object_type": "mug",
+      "actions": [
+        "contain",
+        "grasp",
+        "lift",
+        "pour",
+        "wrap grasp",
+        "move"
+      ],
+      "error": null,
+      "identified": true
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "object": "val_1340",
+      "category": "Mug",
+      "secs": 52.630759954452515,
+      "object_type": "mug",
+      "actions": [
+        "grasp",
+        "contain",
+        "lift",
+        "pour",
+        "move",
+        "support"
+      ],
+      "error": null,
+      "identified": true
+    },
+    {
+      "model": "gemini-pro-latest",
+      "object": "val_216",
+      "category": "Knife",
+      "secs": 46.59606313705444,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-pro-latest",
+      "object": "val_217",
+      "category": "Knife",
+      "secs": 46.762731075286865,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-pro-latest",
+      "object": "val_247",
+      "category": "Bowl",
+      "secs": 47.08501195907593,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-pro-latest",
+      "object": "val_248",
+      "category": "Bowl",
+      "secs": 46.804508209228516,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-pro-latest",
+      "object": "val_1044",
+      "category": "Bottle",
+      "secs": 46.970439195632935,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-pro-latest",
+      "object": "val_1045",
+      "category": "Bottle",
+      "secs": 46.10938906669617,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-pro-latest",
+      "object": "val_1339",
+      "category": "Mug",
+      "secs": 46.89977693557739,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    },
+    {
+      "model": "gemini-pro-latest",
+      "object": "val_1340",
+      "category": "Mug",
+      "secs": 46.93426704406738,
+      "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+      "identified": false
+    }
+  ]
+}

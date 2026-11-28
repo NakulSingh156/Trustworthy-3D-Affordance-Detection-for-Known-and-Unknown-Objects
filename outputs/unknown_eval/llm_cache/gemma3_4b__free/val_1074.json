@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bottle\",\"summary\":\"The rendering shows a bottle with a typical cylindrical shape and a rounded base, consistent with a beverage container.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The bottle's shape is suitable for gripping with a robotic gripper.\",\"probability\":0.8},{\"action\":\"Lift\",\"rationale\":\"The bottle's shape and apparent weight suggest it can be lifted.\",\"probability\":0.7},{\"action\":\"Rotate\",\"rationale\":\"The bottle's shape allows for rotation around its central axis.\",\"probability\":0.6},{\"action\":\"Pour\",\"rationale\":\"The bottle's shape is suitable for pouring liquid.\",\"probability\":0.5},{\"action\":\"Stabilize\",\"rationale\":\"The bottle's base can be used for stabilization.\",\"probability\":0.4},{\"action\":\"Detect\",\"rationale\":\"The robot could use a sensor to detect the bottle's presence and properties.\",\"probability\":0.3}]}",
+  "response": {
+    "object_type": "Bottle",
+    "summary": "The rendering shows a bottle with a typical cylindrical shape and a rounded base, consistent with a beverage container.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The bottle's shape is suitable for gripping with a robotic gripper.",
+        "probability": 0.8
+      },
+      {
+        "action": "Lift",
+        "rationale": "The bottle's shape and apparent weight suggest it can be lifted.",
+        "probability": 0.7
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The bottle's shape allows for rotation around its central axis.",
+        "probability": 0.6
+      },
+      {
+        "action": "Pour",
+        "rationale": "The bottle's shape is suitable for pouring liquid.",
+        "probability": 0.5
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The bottle's base can be used for stabilization.",
+        "probability": 0.4
+      },
+      {
+        "action": "Detect",
+        "rationale": "The robot could use a sensor to detect the bottle's presence and properties.",
+        "probability": 0.3
+      }
+    ]
+  },
+  "seconds": 10.0,
+  "time": "2026-11-19 17:07:45"
+}

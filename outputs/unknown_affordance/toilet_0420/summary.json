@@ -1,0 +1,72 @@
+{
+  "input": "data/raw/modelnet40/demo/toilet_0420.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "toilet",
+  "llm_summary": "The object's shape, particularly the bowl and the raised seat, strongly suggests a toilet.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle - to pick up the toilet bowl",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Seat - to raise the seat",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "sit on",
+      "rationale": "Seat - to perform the primary function of a toilet",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    },
+    {
+      "llm_action": "pour",
+      "rationale": "Bowl - to dispose of waste",
+      "mapped_to": "pourable",
+      "resolved_to": "pourable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Base - to stabilize the toilet",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Bowl - to rest on",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    }
+  ],
+  "supported": [
+    {
+      "label": "support",
+      "source": "mapped",
+      "llm_word": "support",
+      "trust": 45.52,
+      "verdict": "Conditionally Trusted",
+      "note": "",
+      "n_points": 31
+    }
+  ],
+  "deferred": [
+    "grasp",
+    "lift",
+    "sit on",
+    "pour",
+    "lay on"
+  ],
+  "scan_supported_without_llm": [
+    "support"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_base",
+    "baseline_base"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

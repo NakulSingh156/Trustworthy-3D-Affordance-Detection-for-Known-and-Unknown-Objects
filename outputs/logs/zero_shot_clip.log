@@ -1,0 +1,42 @@
+
+val (600 clouds)   mean AUC  raw 0.5085   centred 0.4677
+  grasp        raw 0.518   centred 0.497
+  contain      raw 0.446   centred 0.466
+  lift         raw 0.305   centred 0.357
+  open         raw 0.488   centred 0.480
+  lay on       raw 0.506   centred 0.465
+  sit on       raw 0.482   centred 0.501
+  support      raw 0.477   centred 0.510
+  wrap grasp   raw 0.488   centred 0.536
+  pour         raw 0.474   centred 0.447
+  move         raw 0.502   centred 0.526
+  display      raw 0.466   centred 0.500
+  push         raw 0.643   centred 0.499
+  pull         raw 0.536   centred 0.690
+  listen       raw 0.482   centred 0.414
+  wear         raw 0.493   centred 0.352
+  press        raw 0.430   centred 0.464
+  cut          raw 0.650   centred 0.334
+  stab         raw 0.768   centred 0.378
+
+partial_val (600 clouds)   mean AUC  raw 0.4786   centred 0.5110
+  grasp        raw 0.522   centred 0.538
+  contain      raw 0.442   centred 0.431
+  lift         raw   n/a   centred   n/a
+  open         raw 0.550   centred 0.457
+  lay on       raw 0.488   centred 0.472
+  sit on       raw 0.501   centred 0.459
+  support      raw 0.511   centred 0.456
+  wrap grasp   raw 0.535   centred 0.607
+  pour         raw 0.418   centred 0.505
+  move         raw 0.513   centred 0.491
+  display      raw 0.384   centred 0.477
+  push         raw 0.523   centred 0.481
+  pull         raw 0.191   centred 0.545
+  listen       raw 0.331   centred 0.597
+  wear         raw 0.454   centred 0.765
+  press        raw 0.540   centred 0.579
+  cut          raw 0.603   centred 0.557
+  stab         raw 0.629   centred 0.273
+
+[saved] outputs/logs/zero_shot_clip.json

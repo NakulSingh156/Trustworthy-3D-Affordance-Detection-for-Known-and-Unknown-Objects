@@ -1,0 +1,81 @@
+{
+  "input": "data/raw/modelnet40/hard/sofa_0681.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "chair",
+  "llm_summary": "The rendering shows a chair with a boxy, segmented back and four legs.",
+  "llm_actions": [
+    {
+      "llm_action": "sit on",
+      "rationale": "The chair's shape and dimensions suggest it is designed for sitting.",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The chair has legs, implying it can be lifted.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The chair's structure is designed to support a person.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The robot could grasp the chair's armrest or the seat.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The chair's shape is suitable for lying down.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The robot could push the chair to move it.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    }
+  ],
+  "supported": [
+    {
+      "label": "sit on",
+      "source": "mapped",
+      "llm_word": "sit on",
+      "trust": 49.67,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 0.56",
+      "n_points": 61
+    },
+    {
+      "label": "support",
+      "source": "mapped",
+      "llm_word": "support",
+      "trust": 43.24,
+      "verdict": "Conditionally Trusted",
+      "note": "",
+      "n_points": 47
+    }
+  ],
+  "deferred": [
+    "lift",
+    "grasp",
+    "lay on",
+    "push"
+  ],
+  "scan_supported_without_llm": [
+    "sittable",
+    "support"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

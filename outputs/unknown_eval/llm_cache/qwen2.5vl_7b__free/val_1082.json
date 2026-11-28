@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a narrow neck and a wider base, typical of beverage bottles.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle's shape allows for a firm grip around the body.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The bottle's wide base can be used to stabilize it when being tilted.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The narrow neck suggests a cap that can be unscrewed.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The bottle's shape is suitable for holding liquids and pouring them out.\"\n    },\n    {\n      \"action\": \"transport\",\n      \"rationale\": \"The bottle's size and shape make it easy to carry and transport.\"\n    },\n    {\n      \"action\": \"recycle\",\n      \"rationale\": \"The bottle's design is consistent with common recyclable plastic bottles.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a narrow neck and a wider base, typical of beverage bottles.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle's shape allows for a firm grip around the body."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The bottle's wide base can be used to stabilize it when being tilted."
+      },
+      {
+        "action": "open",
+        "rationale": "The narrow neck suggests a cap that can be unscrewed."
+      },
+      {
+        "action": "pour",
+        "rationale": "The bottle's shape is suitable for holding liquids and pouring them out."
+      },
+      {
+        "action": "transport",
+        "rationale": "The bottle's size and shape make it easy to carry and transport."
+      },
+      {
+        "action": "recycle",
+        "rationale": "The bottle's design is consistent with common recyclable plastic bottles."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.2,
+  "time": "2026-11-19 18:18:23"
+}

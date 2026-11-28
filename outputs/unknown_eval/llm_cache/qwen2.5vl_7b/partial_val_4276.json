@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The shape and structure are consistent with a bottle, with a narrow neck and a wider body.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle has a handle-like structure at the top, which is suitable for gripping.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The wide body and narrow neck suggest it could be used to pour liquid.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bottle's shape is typical for decorative or display purposes.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The bottle could be used to support smaller objects due to its stable base.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The narrow neck suggests it could be used to contain something that needs to be sealed.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The bottle's shape and handle make it easy to lift and carry.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The shape and structure are consistent with a bottle, with a narrow neck and a wider body.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle has a handle-like structure at the top, which is suitable for gripping."
+      },
+      {
+        "action": "pour",
+        "rationale": "The wide body and narrow neck suggest it could be used to pour liquid."
+      },
+      {
+        "action": "display",
+        "rationale": "The bottle's shape is typical for decorative or display purposes."
+      },
+      {
+        "action": "support",
+        "rationale": "The bottle could be used to support smaller objects due to its stable base."
+      },
+      {
+        "action": "open",
+        "rationale": "The narrow neck suggests it could be used to contain something that needs to be sealed."
+      },
+      {
+        "action": "lift",
+        "rationale": "The bottle's shape and handle make it easy to lift and carry."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.5,
+  "time": "2026-11-19 18:50:42"
+}

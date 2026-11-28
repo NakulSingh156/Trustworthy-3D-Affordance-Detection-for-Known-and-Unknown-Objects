@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Duck\",\"summary\":\"The shape, particularly the rounded front and side views, along with the curved top view, strongly suggests a duck.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Front view - to pick up the duck\"}, {\"action\":\"lift\",\"rationale\":\"Side view - to raise the duck\"}, {\"action\":\"contain\",\"rationale\":\"Top view - to hold the duck\"}, {\"action\":\"lay on\",\"rationale\":\"3/4 view - to place the duck down\"}, {\"action\":\"support\",\"rationale\":\"Front view - to stabilize the duck\"}, {\"action\":\"push\",\"rationale\":\"Side view - to gently nudge the duck\"}]}",
+  "response": {
+    "object_type": "Duck",
+    "summary": "The shape, particularly the rounded front and side views, along with the curved top view, strongly suggests a duck.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Front view - to pick up the duck"
+      },
+      {
+        "action": "lift",
+        "rationale": "Side view - to raise the duck"
+      },
+      {
+        "action": "contain",
+        "rationale": "Top view - to hold the duck"
+      },
+      {
+        "action": "lay on",
+        "rationale": "3/4 view - to place the duck down"
+      },
+      {
+        "action": "support",
+        "rationale": "Front view - to stabilize the duck"
+      },
+      {
+        "action": "push",
+        "rationale": "Side view - to gently nudge the duck"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.7,
+  "time": "2026-11-26 07:39:28"
+}

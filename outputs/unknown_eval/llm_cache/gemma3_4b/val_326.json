@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Smartphone\",\"summary\":\"The rendering shows a rectangular device with a screen and a camera, consistent with a smartphone.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Hand - to pick up the device\"}, {\"action\":\"lift\",\"rationale\":\"Hand - to raise the device\"}, {\"action\":\"press\",\"rationale\":\"Thumb - to activate the screen\"}, {\"action\":\"contain\",\"rationale\":\"Hand - to hold the device\"}, {\"action\":\"display\",\"rationale\":\"Screen - to show information\"}, {\"action\":\"listen\",\"rationale\":\"Microphone - to record audio\"}]}",
+  "response": {
+    "object_type": "Smartphone",
+    "summary": "The rendering shows a rectangular device with a screen and a camera, consistent with a smartphone.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Hand - to pick up the device"
+      },
+      {
+        "action": "lift",
+        "rationale": "Hand - to raise the device"
+      },
+      {
+        "action": "press",
+        "rationale": "Thumb - to activate the screen"
+      },
+      {
+        "action": "contain",
+        "rationale": "Hand - to hold the device"
+      },
+      {
+        "action": "display",
+        "rationale": "Screen - to show information"
+      },
+      {
+        "action": "listen",
+        "rationale": "Microphone - to record audio"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 7.9,
+  "time": "2026-11-26 07:24:14"
+}

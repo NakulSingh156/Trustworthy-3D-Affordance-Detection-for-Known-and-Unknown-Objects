@@ -1,0 +1,1078 @@
+{
+  "setup": {
+    "held_out": [
+      "Mug",
+      "Scissors",
+      "Faucet",
+      "Laptop",
+      "Display",
+      "Microwave"
+    ],
+    "model": "language_asym",
+    "reference": "baseline_asym",
+    "objects": 235,
+    "configured": {
+      "support_threshold": 0.3,
+      "min_points": 20,
+      "knn": 10
+    },
+    "trust_config_hash": "954bbcf91900"
+  },
+  "sweep": [
+    {
+      "support_threshold": 0.2,
+      "min_points": 5,
+      "scan": {
+        "precision": 0.18943533697632062,
+        "recall": 0.12695035460992907,
+        "objects_with_map": 183,
+        "objects": 235,
+        "actions_per_object": 1.4808510638297872,
+        "region_correct": 0.02586206896551724,
+        "regions": 348
+      },
+      "gemma3_4b": {
+        "precision": 0.32051282051282054,
+        "recall": 0.09184397163120567,
+        "objects_with_map": 104,
+        "objects": 235,
+        "actions_per_object": 0.6085106382978723,
+        "region_correct": 0.04895104895104895,
+        "regions": 143
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3261494252873563,
+        "recall": 0.11631205673758865,
+        "objects_with_map": 116,
+        "objects": 235,
+        "actions_per_object": 0.676595744680851,
+        "region_correct": 0.05660377358490566,
+        "regions": 159
+      }
+    },
+    {
+      "support_threshold": 0.2,
+      "min_points": 10,
+      "scan": {
+        "precision": 0.1936685288640596,
+        "recall": 0.11737588652482268,
+        "objects_with_map": 179,
+        "objects": 235,
+        "actions_per_object": 1.4170212765957446,
+        "region_correct": 0.024024024024024024,
+        "regions": 333
+      },
+      "gemma3_4b": {
+        "precision": 0.326797385620915,
+        "recall": 0.09078014184397162,
+        "objects_with_map": 102,
+        "objects": 235,
+        "actions_per_object": 0.5829787234042553,
+        "region_correct": 0.043795620437956206,
+        "regions": 137
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3171091445427729,
+        "recall": 0.10673758865248227,
+        "objects_with_map": 113,
+        "objects": 235,
+        "actions_per_object": 0.6468085106382979,
+        "region_correct": 0.05263157894736842,
+        "regions": 152
+      }
+    },
+    {
+      "support_threshold": 0.2,
+      "min_points": 20,
+      "scan": {
+        "precision": 0.20114942528735633,
+        "recall": 0.11099290780141843,
+        "objects_with_map": 174,
+        "objects": 235,
+        "actions_per_object": 1.3446808510638297,
+        "region_correct": 0.022151898734177215,
+        "regions": 316
+      },
+      "gemma3_4b": {
+        "precision": 0.3333333333333333,
+        "recall": 0.08439716312056737,
+        "objects_with_map": 96,
+        "objects": 235,
+        "actions_per_object": 0.5276595744680851,
+        "region_correct": 0.04032258064516129,
+        "regions": 124
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3256880733944954,
+        "recall": 0.100354609929078,
+        "objects_with_map": 109,
+        "objects": 235,
+        "actions_per_object": 0.6042553191489362,
+        "region_correct": 0.04929577464788732,
+        "regions": 142
+      }
+    },
+    {
+      "support_threshold": 0.2,
+      "min_points": 40,
+      "scan": {
+        "precision": 0.21827956989247313,
+        "recall": 0.1024822695035461,
+        "objects_with_map": 155,
+        "objects": 235,
+        "actions_per_object": 1.174468085106383,
+        "region_correct": 0.025362318840579712,
+        "regions": 276
+      },
+      "gemma3_4b": {
+        "precision": 0.36585365853658536,
+        "recall": 0.0801418439716312,
+        "objects_with_map": 82,
+        "objects": 235,
+        "actions_per_object": 0.4553191489361702,
+        "region_correct": 0.04672897196261682,
+        "regions": 107
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.32673267326732675,
+        "recall": 0.09184397163120567,
+        "objects_with_map": 101,
+        "objects": 235,
+        "actions_per_object": 0.5617021276595745,
+        "region_correct": 0.05303030303030303,
+        "regions": 132
+      }
+    },
+    {
+      "support_threshold": 0.2,
+      "min_points": 80,
+      "scan": {
+        "precision": 0.2423076923076923,
+        "recall": 0.09397163120567376,
+        "objects_with_map": 130,
+        "objects": 235,
+        "actions_per_object": 0.9957446808510638,
+        "region_correct": 0.021367521367521368,
+        "regions": 234
+      },
+      "gemma3_4b": {
+        "precision": 0.391304347826087,
+        "recall": 0.07375886524822695,
+        "objects_with_map": 69,
+        "objects": 235,
+        "actions_per_object": 0.3829787234042553,
+        "region_correct": 0.03333333333333333,
+        "regions": 90
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3465909090909091,
+        "recall": 0.08546099290780142,
+        "objects_with_map": 88,
+        "objects": 235,
+        "actions_per_object": 0.4978723404255319,
+        "region_correct": 0.042735042735042736,
+        "regions": 117
+      }
+    },
+    {
+      "support_threshold": 0.25,
+      "min_points": 5,
+      "scan": {
+        "precision": 0.21626984126984125,
+        "recall": 0.10886524822695035,
+        "objects_with_map": 168,
+        "objects": 235,
+        "actions_per_object": 1.2468085106382978,
+        "region_correct": 0.027303754266211604,
+        "regions": 293
+      },
+      "gemma3_4b": {
+        "precision": 0.34782608695652173,
+        "recall": 0.08439716312056737,
+        "objects_with_map": 92,
+        "objects": 235,
+        "actions_per_object": 0.4978723404255319,
+        "region_correct": 0.042735042735042736,
+        "regions": 117
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.36082474226804123,
+        "recall": 0.09822695035460992,
+        "objects_with_map": 97,
+        "objects": 235,
+        "actions_per_object": 0.5446808510638298,
+        "region_correct": 0.0625,
+        "regions": 128
+      }
+    },
+    {
+      "support_threshold": 0.25,
+      "min_points": 10,
+      "scan": {
+        "precision": 0.22290388548057258,
+        "recall": 0.10886524822695035,
+        "objects_with_map": 163,
+        "objects": 235,
+        "actions_per_object": 1.1829787234042553,
+        "region_correct": 0.02877697841726619,
+        "regions": 278
+      },
+      "gemma3_4b": {
+        "precision": 0.37209302325581395,
+        "recall": 0.08439716312056737,
+        "objects_with_map": 86,
+        "objects": 235,
+        "actions_per_object": 0.46808510638297873,
+        "region_correct": 0.045454545454545456,
+        "regions": 110
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.36082474226804123,
+        "recall": 0.09822695035460992,
+        "objects_with_map": 97,
+        "objects": 235,
+        "actions_per_object": 0.5361702127659574,
+        "region_correct": 0.06349206349206349,
+        "regions": 126
+      }
+    },
+    {
+      "support_threshold": 0.25,
+      "min_points": 20,
+      "scan": {
+        "precision": 0.22737306843267105,
+        "recall": 0.09893617021276596,
+        "objects_with_map": 151,
+        "objects": 235,
+        "actions_per_object": 1.102127659574468,
+        "region_correct": 0.03088803088803089,
+        "regions": 259
+      },
+      "gemma3_4b": {
+        "precision": 0.3780487804878049,
+        "recall": 0.07872340425531915,
+        "objects_with_map": 82,
+        "objects": 235,
+        "actions_per_object": 0.4340425531914894,
+        "region_correct": 0.049019607843137254,
+        "regions": 102
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3626373626373626,
+        "recall": 0.08829787234042553,
+        "objects_with_map": 91,
+        "objects": 235,
+        "actions_per_object": 0.4978723404255319,
+        "region_correct": 0.06837606837606838,
+        "regions": 117
+      }
+    },
+    {
+      "support_threshold": 0.25,
+      "min_points": 40,
+      "scan": {
+        "precision": 0.22519083969465647,
+        "recall": 0.0851063829787234,
+        "objects_with_map": 131,
+        "objects": 235,
+        "actions_per_object": 0.9574468085106383,
+        "region_correct": 0.02666666666666667,
+        "regions": 225
+      },
+      "gemma3_4b": {
+        "precision": 0.36764705882352944,
+        "recall": 0.06702127659574468,
+        "objects_with_map": 68,
+        "objects": 235,
+        "actions_per_object": 0.3702127659574468,
+        "region_correct": 0.034482758620689655,
+        "regions": 87
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.34146341463414637,
+        "recall": 0.07659574468085106,
+        "objects_with_map": 82,
+        "objects": 235,
+        "actions_per_object": 0.451063829787234,
+        "region_correct": 0.05660377358490566,
+        "regions": 106
+      }
+    },
+    {
+      "support_threshold": 0.25,
+      "min_points": 80,
+      "scan": {
+        "precision": 0.22935779816513763,
+        "recall": 0.07021276595744681,
+        "objects_with_map": 109,
+        "objects": 235,
+        "actions_per_object": 0.774468085106383,
+        "region_correct": 0.02197802197802198,
+        "regions": 182
+      },
+      "gemma3_4b": {
+        "precision": 0.375,
+        "recall": 0.0574468085106383,
+        "objects_with_map": 56,
+        "objects": 235,
+        "actions_per_object": 0.30638297872340425,
+        "region_correct": 0.027777777777777776,
+        "regions": 72
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3484848484848485,
+        "recall": 0.06170212765957447,
+        "objects_with_map": 66,
+        "objects": 235,
+        "actions_per_object": 0.3617021276595745,
+        "region_correct": 0.047058823529411764,
+        "regions": 85
+      }
+    },
+    {
+      "support_threshold": 0.3,
+      "min_points": 5,
+      "scan": {
+        "precision": 0.21827956989247313,
+        "recall": 0.09680851063829787,
+        "objects_with_map": 155,
+        "objects": 235,
+        "actions_per_object": 1.0808510638297872,
+        "region_correct": 0.031496062992125984,
+        "regions": 254
+      },
+      "gemma3_4b": {
+        "precision": 0.379746835443038,
+        "recall": 0.07659574468085106,
+        "objects_with_map": 79,
+        "objects": 235,
+        "actions_per_object": 0.4085106382978723,
+        "region_correct": 0.052083333333333336,
+        "regions": 96
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.38095238095238093,
+        "recall": 0.08829787234042553,
+        "objects_with_map": 84,
+        "objects": 235,
+        "actions_per_object": 0.46808510638297873,
+        "region_correct": 0.06363636363636363,
+        "regions": 110
+      }
+    },
+    {
+      "support_threshold": 0.3,
+      "min_points": 10,
+      "scan": {
+        "precision": 0.20717592592592593,
+        "recall": 0.08617021276595745,
+        "objects_with_map": 144,
+        "objects": 235,
+        "actions_per_object": 1.0,
+        "region_correct": 0.03404255319148936,
+        "regions": 235
+      },
+      "gemma3_4b": {
+        "precision": 0.38028169014084506,
+        "recall": 0.07021276595744681,
+        "objects_with_map": 71,
+        "objects": 235,
+        "actions_per_object": 0.3702127659574468,
+        "region_correct": 0.05747126436781609,
+        "regions": 87
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3684210526315789,
+        "recall": 0.07765957446808511,
+        "objects_with_map": 76,
+        "objects": 235,
+        "actions_per_object": 0.4340425531914894,
+        "region_correct": 0.06862745098039216,
+        "regions": 102
+      }
+    },
+    {
+      "support_threshold": 0.3,
+      "min_points": 20,
+      "scan": {
+        "precision": 0.208955223880597,
+        "recall": 0.0797872340425532,
+        "objects_with_map": 134,
+        "objects": 235,
+        "actions_per_object": 0.9063829787234042,
+        "region_correct": 0.028169014084507043,
+        "regions": 213
+      },
+      "gemma3_4b": {
+        "precision": 0.375,
+        "recall": 0.06382978723404255,
+        "objects_with_map": 64,
+        "objects": 235,
+        "actions_per_object": 0.3404255319148936,
+        "region_correct": 0.0375,
+        "regions": 80
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3611111111111111,
+        "recall": 0.07127659574468086,
+        "objects_with_map": 72,
+        "objects": 235,
+        "actions_per_object": 0.4085106382978723,
+        "region_correct": 0.052083333333333336,
+        "regions": 96
+      }
+    },
+    {
+      "support_threshold": 0.3,
+      "min_points": 40,
+      "scan": {
+        "precision": 0.23423423423423423,
+        "recall": 0.07446808510638298,
+        "objects_with_map": 111,
+        "objects": 235,
+        "actions_per_object": 0.7787234042553192,
+        "region_correct": 0.03278688524590164,
+        "regions": 183
+      },
+      "gemma3_4b": {
+        "precision": 0.4230769230769231,
+        "recall": 0.06063829787234042,
+        "objects_with_map": 52,
+        "objects": 235,
+        "actions_per_object": 0.28936170212765955,
+        "region_correct": 0.058823529411764705,
+        "regions": 68
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3790322580645161,
+        "recall": 0.06595744680851064,
+        "objects_with_map": 62,
+        "objects": 235,
+        "actions_per_object": 0.3617021276595745,
+        "region_correct": 0.058823529411764705,
+        "regions": 85
+      }
+    },
+    {
+      "support_threshold": 0.3,
+      "min_points": 80,
+      "scan": {
+        "precision": 0.23333333333333334,
+        "recall": 0.05602836879432624,
+        "objects_with_map": 90,
+        "objects": 235,
+        "actions_per_object": 0.6,
+        "region_correct": 0.02127659574468085,
+        "regions": 141
+      },
+      "gemma3_4b": {
+        "precision": 0.38636363636363635,
+        "recall": 0.0475177304964539,
+        "objects_with_map": 44,
+        "objects": 235,
+        "actions_per_object": 0.22127659574468084,
+        "region_correct": 0.019230769230769232,
+        "regions": 52
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.375,
+        "recall": 0.0475177304964539,
+        "objects_with_map": 48,
+        "objects": 235,
+        "actions_per_object": 0.251063829787234,
+        "region_correct": 0.03389830508474576,
+        "regions": 59
+      }
+    },
+    {
+      "support_threshold": 0.35,
+      "min_points": 5,
+      "scan": {
+        "precision": 0.22391857506361323,
+        "recall": 0.08191489361702127,
+        "objects_with_map": 131,
+        "objects": 235,
+        "actions_per_object": 0.8765957446808511,
+        "region_correct": 0.05825242718446602,
+        "regions": 206
+      },
+      "gemma3_4b": {
+        "precision": 0.40476190476190477,
+        "recall": 0.06595744680851064,
+        "objects_with_map": 63,
+        "objects": 235,
+        "actions_per_object": 0.32340425531914896,
+        "region_correct": 0.07894736842105263,
+        "regions": 76
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3897058823529412,
+        "recall": 0.07340425531914893,
+        "objects_with_map": 68,
+        "objects": 235,
+        "actions_per_object": 0.3872340425531915,
+        "region_correct": 0.12087912087912088,
+        "regions": 91
+      }
+    },
+    {
+      "support_threshold": 0.35,
+      "min_points": 10,
+      "scan": {
+        "precision": 0.22268907563025211,
+        "recall": 0.07446808510638298,
+        "objects_with_map": 119,
+        "objects": 235,
+        "actions_per_object": 0.7914893617021277,
+        "region_correct": 0.05913978494623656,
+        "regions": 186
+      },
+      "gemma3_4b": {
+        "precision": 0.4056603773584906,
+        "recall": 0.05851063829787234,
+        "objects_with_map": 53,
+        "objects": 235,
+        "actions_per_object": 0.28085106382978725,
+        "region_correct": 0.07575757575757576,
+        "regions": 66
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.38524590163934425,
+        "recall": 0.06595744680851064,
+        "objects_with_map": 61,
+        "objects": 235,
+        "actions_per_object": 0.34893617021276596,
+        "region_correct": 0.12195121951219512,
+        "regions": 82
+      }
+    },
+    {
+      "support_threshold": 0.35,
+      "min_points": 20,
+      "scan": {
+        "precision": 0.22272727272727272,
+        "recall": 0.06808510638297872,
+        "objects_with_map": 110,
+        "objects": 235,
+        "actions_per_object": 0.7404255319148936,
+        "region_correct": 0.05172413793103448,
+        "regions": 174
+      },
+      "gemma3_4b": {
+        "precision": 0.4056603773584906,
+        "recall": 0.05851063829787234,
+        "objects_with_map": 53,
+        "objects": 235,
+        "actions_per_object": 0.28085106382978725,
+        "region_correct": 0.07575757575757576,
+        "regions": 66
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.3644067796610169,
+        "recall": 0.059574468085106386,
+        "objects_with_map": 59,
+        "objects": 235,
+        "actions_per_object": 0.3404255319148936,
+        "region_correct": 0.1,
+        "regions": 80
+      }
+    },
+    {
+      "support_threshold": 0.35,
+      "min_points": 40,
+      "scan": {
+        "precision": 0.23232323232323232,
+        "recall": 0.06028368794326241,
+        "objects_with_map": 99,
+        "objects": 235,
+        "actions_per_object": 0.6170212765957447,
+        "region_correct": 0.04827586206896552,
+        "regions": 145
+      },
+      "gemma3_4b": {
+        "precision": 0.41304347826086957,
+        "recall": 0.05177304964539007,
+        "objects_with_map": 46,
+        "objects": 235,
+        "actions_per_object": 0.23829787234042554,
+        "region_correct": 0.07142857142857142,
+        "regions": 56
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.40816326530612246,
+        "recall": 0.05177304964539007,
+        "objects_with_map": 49,
+        "objects": 235,
+        "actions_per_object": 0.2680851063829787,
+        "region_correct": 0.09523809523809523,
+        "regions": 63
+      }
+    },
+    {
+      "support_threshold": 0.35,
+      "min_points": 80,
+      "scan": {
+        "precision": 0.19852941176470587,
+        "recall": 0.03900709219858156,
+        "objects_with_map": 68,
+        "objects": 235,
+        "actions_per_object": 0.37446808510638296,
+        "region_correct": 0.011363636363636364,
+        "regions": 88
+      },
+      "gemma3_4b": {
+        "precision": 0.4482758620689655,
+        "recall": 0.03687943262411347,
+        "objects_with_map": 29,
+        "objects": 235,
+        "actions_per_object": 0.12340425531914893,
+        "region_correct": 0.034482758620689655,
+        "regions": 29
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.4166666666666667,
+        "recall": 0.03049645390070922,
+        "objects_with_map": 24,
+        "objects": 235,
+        "actions_per_object": 0.10638297872340426,
+        "region_correct": 0.0,
+        "regions": 25
+      }
+    },
+    {
+      "support_threshold": 0.4,
+      "min_points": 5,
+      "scan": {
+        "precision": 0.22477064220183487,
+        "recall": 0.06808510638297872,
+        "objects_with_map": 109,
+        "objects": 235,
+        "actions_per_object": 0.6638297872340425,
+        "region_correct": 0.08333333333333333,
+        "regions": 156
+      },
+      "gemma3_4b": {
+        "precision": 0.4387755102040816,
+        "recall": 0.05851063829787234,
+        "objects_with_map": 49,
+        "objects": 235,
+        "actions_per_object": 0.251063829787234,
+        "region_correct": 0.15254237288135594,
+        "regions": 59
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.4215686274509804,
+        "recall": 0.059574468085106386,
+        "objects_with_map": 51,
+        "objects": 235,
+        "actions_per_object": 0.28936170212765955,
+        "region_correct": 0.17647058823529413,
+        "regions": 68
+      }
+    },
+    {
+      "support_threshold": 0.4,
+      "min_points": 10,
+      "scan": {
+        "precision": 0.23267326732673269,
+        "recall": 0.06312056737588652,
+        "objects_with_map": 101,
+        "objects": 235,
+        "actions_per_object": 0.6042553191489362,
+        "region_correct": 0.08450704225352113,
+        "regions": 142
+      },
+      "gemma3_4b": {
+        "precision": 0.4166666666666667,
+        "recall": 0.053546099290780136,
+        "objects_with_map": 48,
+        "objects": 235,
+        "actions_per_object": 0.23829787234042554,
+        "region_correct": 0.14285714285714285,
+        "regions": 56
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.4270833333333333,
+        "recall": 0.05460992907801418,
+        "objects_with_map": 48,
+        "objects": 235,
+        "actions_per_object": 0.25957446808510637,
+        "region_correct": 0.18032786885245902,
+        "regions": 61
+      }
+    },
+    {
+      "support_threshold": 0.4,
+      "min_points": 20,
+      "scan": {
+        "precision": 0.22282608695652173,
+        "recall": 0.052127659574468084,
+        "objects_with_map": 92,
+        "objects": 235,
+        "actions_per_object": 0.502127659574468,
+        "region_correct": 0.06779661016949153,
+        "regions": 118
+      },
+      "gemma3_4b": {
+        "precision": 0.4166666666666667,
+        "recall": 0.045744680851063826,
+        "objects_with_map": 42,
+        "objects": 235,
+        "actions_per_object": 0.2,
+        "region_correct": 0.10638297872340426,
+        "regions": 47
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.4268292682926829,
+        "recall": 0.043617021276595745,
+        "objects_with_map": 41,
+        "objects": 235,
+        "actions_per_object": 0.19574468085106383,
+        "region_correct": 0.15217391304347827,
+        "regions": 46
+      }
+    },
+    {
+      "support_threshold": 0.4,
+      "min_points": 40,
+      "scan": {
+        "precision": 0.20422535211267606,
+        "recall": 0.039361702127659576,
+        "objects_with_map": 71,
+        "objects": 235,
+        "actions_per_object": 0.35319148936170214,
+        "region_correct": 0.04819277108433735,
+        "regions": 83
+      },
+      "gemma3_4b": {
+        "precision": 0.43333333333333335,
+        "recall": 0.036170212765957444,
+        "objects_with_map": 30,
+        "objects": 235,
+        "actions_per_object": 0.13191489361702127,
+        "region_correct": 0.0967741935483871,
+        "regions": 31
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.4583333333333333,
+        "recall": 0.030851063829787233,
+        "objects_with_map": 24,
+        "objects": 235,
+        "actions_per_object": 0.10638297872340426,
+        "region_correct": 0.12,
+        "regions": 25
+      }
+    },
+    {
+      "support_threshold": 0.4,
+      "min_points": 80,
+      "scan": {
+        "precision": 0.1509433962264151,
+        "recall": 0.029787234042553193,
+        "objects_with_map": 53,
+        "objects": 235,
+        "actions_per_object": 0.23404255319148937,
+        "region_correct": 0.01818181818181818,
+        "regions": 55
+      },
+      "gemma3_4b": {
+        "precision": 0.35,
+        "recall": 0.027659574468085105,
+        "objects_with_map": 20,
+        "objects": 235,
+        "actions_per_object": 0.0851063829787234,
+        "region_correct": 0.05,
+        "regions": 20
+      },
+      "qwen2_5vl_7b": {
+        "precision": 0.5714285714285714,
+        "recall": 0.02127659574468085,
+        "objects_with_map": 7,
+        "objects": 235,
+        "actions_per_object": 0.029787234042553193,
+        "region_correct": 0.0,
+        "regions": 7
+      }
+    }
+  ],
+  "miss_reasons": {
+    "gemma3_4b": {
+      "found": 32,
+      "LLM did not propose it": 218,
+      "3D: no point above threshold": 136,
+      "3D: largest connected part < 20 points": 8
+    },
+    "qwen2_5vl_7b": {
+      "found": 36,
+      "3D: no point above threshold": 287,
+      "3D: largest connected part < 20 points": 9,
+      "LLM did not propose it": 62
+    }
+  },
+  "miss_reasons_by_object_action": {
+    "gemma3_4b": {
+      "Faucet:grasp": {
+        "found": 5,
+        "LLM did not propose it": 7,
+        "3D: no point above threshold": 41,
+        "3D: largest connected part < 20 points": 5
+      },
+      "Faucet:openable": {
+        "LLM did not propose it": 46,
+        "3D: no point above threshold": 12
+      },
+      "Scissors:cut": {
+        "3D: no point above threshold": 4,
+        "LLM did not propose it": 1
+      },
+      "Scissors:grasp": {
+        "3D: no point above threshold": 5,
+        "LLM did not propose it": 1
+      },
+      "Scissors:stab": {
+        "LLM did not propose it": 4
+      },
+      "Display:displaY": {
+        "LLM did not propose it": 70,
+        "3D: no point above threshold": 18
+      },
+      "Microwave:contain": {
+        "found": 7,
+        "LLM did not propose it": 6,
+        "3D: no point above threshold": 1,
+        "3D: largest connected part < 20 points": 2
+      },
+      "Microwave:openable": {
+        "LLM did not propose it": 7,
+        "3D: no point above threshold": 9
+      },
+      "Mug:contain": {
+        "found": 10,
+        "LLM did not propose it": 2,
+        "3D: no point above threshold": 1
+      },
+      "Mug:pourable": {
+        "found": 10,
+        "3D: no point above threshold": 3,
+        "LLM did not propose it": 3,
+        "3D: largest connected part < 20 points": 1
+      },
+      "Mug:wrap_grasp": {
+        "3D: no point above threshold": 16,
+        "LLM did not propose it": 1
+      },
+      "Mug:grasp": {
+        "3D: no point above threshold": 16,
+        "LLM did not propose it": 1
+      },
+      "Laptop:displaY": {
+        "LLM did not propose it": 38,
+        "3D: no point above threshold": 4
+      },
+      "Laptop:press": {
+        "LLM did not propose it": 31,
+        "3D: no point above threshold": 6
+      }
+    },
+    "qwen2_5vl_7b": {
+      "Faucet:grasp": {
+        "found": 7,
+        "3D: no point above threshold": 46,
+        "3D: largest connected part < 20 points": 5
+      },
+      "Faucet:openable": {
+        "3D: no point above threshold": 37,
+        "LLM did not propose it": 21
+      },
+      "Scissors:cut": {
+        "3D: no point above threshold": 5
+      },
+      "Scissors:grasp": {
+        "3D: no point above threshold": 6
+      },
+      "Scissors:stab": {
+        "LLM did not propose it": 4
+      },
+      "Display:displaY": {
+        "3D: no point above threshold": 82,
+        "LLM did not propose it": 4,
+        "found": 1,
+        "3D: largest connected part < 20 points": 1
+      },
+      "Microwave:contain": {
+        "LLM did not propose it": 6,
+        "3D: no point above threshold": 3,
+        "found": 5,
+        "3D: largest connected part < 20 points": 2
+      },
+      "Microwave:openable": {
+        "3D: no point above threshold": 10,
+        "LLM did not propose it": 6
+      },
+      "Mug:contain": {
+        "found": 12,
+        "3D: no point above threshold": 1
+      },
+      "Mug:pourable": {
+        "found": 11,
+        "3D: no point above threshold": 5,
+        "3D: largest connected part < 20 points": 1
+      },
+      "Mug:wrap_grasp": {
+        "3D: no point above threshold": 17
+      },
+      "Mug:grasp": {
+        "3D: no point above threshold": 17
+      },
+      "Laptop:displaY": {
+        "3D: no point above threshold": 42
+      },
+      "Laptop:press": {
+        "LLM did not propose it": 21,
+        "3D: no point above threshold": 16
+      }
+    }
+  },
+  "too_few_points": {
+    "Faucet:grasp": {
+      "cases": 5,
+      "median_largest_part": 8.0,
+      "median_true_points": 20.0
+    },
+    "Display:displaY": {
+      "cases": 1,
+      "median_largest_part": 6.0,
+      "median_true_points": 177.0
+    },
+    "Microwave:contain": {
+      "cases": 3,
+      "median_largest_part": 7.0,
+      "median_true_points": 17.0
+    },
+    "Mug:pourable": {
+      "cases": 1,
+      "median_largest_part": 1.0,
+      "median_true_points": 24.0
+    }
+  },
+  "symmetry": {
+    "Mug": {
+      "n": 19,
+      "asymmetry": 0.03579559177160263,
+      "gemma3_4b": {
+        "identified": 0.7368421052631579,
+        "recall": 0.31578947368421045,
+        "precision": 0.75,
+        "objects_with_map": 16
+      },
+      "qwen2_5vl_7b": {
+        "identified": 1.0,
+        "recall": 0.3552631578947368,
+        "precision": 0.7777777777777778,
+        "objects_with_map": 18
+      }
+    },
+    "Scissors": {
+      "n": 6,
+      "asymmetry": 0.046844374388456345,
+      "gemma3_4b": {
+        "identified": 0.6666666666666666,
+        "recall": 0.0,
+        "precision": null,
+        "objects_with_map": 0
+      },
+      "qwen2_5vl_7b": {
+        "identified": 1.0,
+        "recall": 0.0,
+        "precision": null,
+        "objects_with_map": 0
+      }
+    },
+    "Faucet": {
+      "n": 62,
+      "asymmetry": 0.0633014589548111,
+      "gemma3_4b": {
+        "identified": 0.5806451612903226,
+        "recall": 0.07258064516129033,
+        "precision": 0.4166666666666667,
+        "objects_with_map": 12
+      },
+      "qwen2_5vl_7b": {
+        "identified": 0.6774193548387096,
+        "recall": 0.08870967741935484,
+        "precision": 0.2857142857142857,
+        "objects_with_map": 21
+      }
+    },
+    "Laptop": {
+      "n": 42,
+      "asymmetry": 0.056471001356840134,
+      "gemma3_4b": {
+        "identified": 0.0,
+        "recall": 0.0,
+        "precision": 0.0,
+        "objects_with_map": 21
+      },
+      "qwen2_5vl_7b": {
+        "identified": 0.5714285714285714,
+        "recall": 0.0,
+        "precision": 0.0,
+        "objects_with_map": 20
+      }
+    },
+    "Display": {
+      "n": 88,
+      "asymmetry": 0.037537720054388046,
+      "gemma3_4b": {
+        "identified": 0.1590909090909091,
+        "recall": 0.0,
+        "precision": 0.0,
+        "objects_with_map": 7
+      },
+      "qwen2_5vl_7b": {
+        "identified": 0.6477272727272727,
+        "recall": 0.011363636363636364,
+        "precision": 0.25,
+        "objects_with_map": 4
+      }
+    },
+    "Microwave": {
+      "n": 18,
+      "asymmetry": 0.03647622466087341,
+      "gemma3_4b": {
+        "identified": 0.0,
+        "recall": 0.25,
+        "precision": 0.875,
+        "objects_with_map": 8
+      },
+      "qwen2_5vl_7b": {
+        "identified": 0.05555555555555555,
+        "recall": 0.19444444444444445,
+        "precision": 0.5555555555555556,
+        "objects_with_map": 9
+      }
+    }
+  },
+  "found_by_true_part_size": {
+    "20-49": {
+      "true_actions": 132,
+      "found": 0.14393939393939395
+    },
+    "50-99": {
+      "true_actions": 63,
+      "found": 0.12698412698412698
+    },
+    "100-199": {
+      "true_actions": 93,
+      "found": 0.021505376344086023
+    },
+    "0-19": {
+      "true_actions": 72,
+      "found": 0.1388888888888889
+    },
+    "200+": {
+      "true_actions": 34,
+      "found": 0.029411764705882353
+    }
+  }
+}

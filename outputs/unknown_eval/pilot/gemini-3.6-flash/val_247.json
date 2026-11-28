@@ -1,0 +1,8 @@
+{
+  "model": "gemini-3.6-flash",
+  "object": "val_247",
+  "category": "Bowl",
+  "secs": 425.16769790649414,
+  "error": "Gemini API unreachable after 3 attempts: The read operation timed out",
+  "identified": false
+}

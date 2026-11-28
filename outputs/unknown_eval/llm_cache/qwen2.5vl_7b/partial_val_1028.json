@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bowl\",\n  \"summary\": \"The object has a circular shape with a raised rim, typical of a bowl. The varying shades suggest depth and a bowl-like contour.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The rim is wide and flat, making it suitable for holding.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The bowl shape is designed to hold and contain objects.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The rim allows the bowl to be lifted from a surface.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bowl's shape and size are ideal for showcasing items.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The rim can be used to support objects placed inside.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The bowl's shape allows for pouring liquids or granular materials.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bowl",
+    "summary": "The object has a circular shape with a raised rim, typical of a bowl. The varying shades suggest depth and a bowl-like contour.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The rim is wide and flat, making it suitable for holding."
+      },
+      {
+        "action": "contain",
+        "rationale": "The bowl shape is designed to hold and contain objects."
+      },
+      {
+        "action": "lift",
+        "rationale": "The rim allows the bowl to be lifted from a surface."
+      },
+      {
+        "action": "display",
+        "rationale": "The bowl's shape and size are ideal for showcasing items."
+      },
+      {
+        "action": "support",
+        "rationale": "The rim can be used to support objects placed inside."
+      },
+      {
+        "action": "pour",
+        "rationale": "The bowl's shape allows for pouring liquids or granular materials."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.3,
+  "time": "2026-11-19 18:39:40"
+}

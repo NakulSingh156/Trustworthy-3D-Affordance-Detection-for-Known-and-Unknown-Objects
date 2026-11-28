@@ -1,0 +1,53 @@
+{
+  "input": "data/raw/modelnet40/hard/range_hood_0118.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Box",
+  "llm_summary": "The rendering shows a rectangular box with a cylindrical element protruding from one side.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "The box shape is easily grasped by a robotic hand.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The box can be lifted due to its shape.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "place",
+      "rationale": "The box can be placed on a surface.",
+      "mapped_to": null
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The box can be pushed.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The box can contain other objects.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "place",
+    "push",
+    "contain"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

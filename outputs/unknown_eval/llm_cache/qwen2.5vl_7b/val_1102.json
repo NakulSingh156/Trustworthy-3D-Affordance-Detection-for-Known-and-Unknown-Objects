@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"cable\",\n  \"summary\": \"The object has a rectangular shape with a cable extending from one end, suggesting it is a cable or a similar electronic component.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The rectangular shape and the presence of a cable suggest it could be grasped for handling.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The cable could be pulled to extend or shorten it.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The cable could be pushed into a socket or connector.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object could be displayed for inspection or identification.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The object could be moved to a different location or orientation.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The rectangular part could support a surface or another object.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "cable",
+    "summary": "The object has a rectangular shape with a cable extending from one end, suggesting it is a cable or a similar electronic component.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The rectangular shape and the presence of a cable suggest it could be grasped for handling."
+      },
+      {
+        "action": "pull",
+        "rationale": "The cable could be pulled to extend or shorten it."
+      },
+      {
+        "action": "push",
+        "rationale": "The cable could be pushed into a socket or connector."
+      },
+      {
+        "action": "display",
+        "rationale": "The object could be displayed for inspection or identification."
+      },
+      {
+        "action": "move",
+        "rationale": "The object could be moved to a different location or orientation."
+      },
+      {
+        "action": "support",
+        "rationale": "The rectangular part could support a surface or another object."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.4,
+  "time": "2026-11-26 08:56:44"
+}

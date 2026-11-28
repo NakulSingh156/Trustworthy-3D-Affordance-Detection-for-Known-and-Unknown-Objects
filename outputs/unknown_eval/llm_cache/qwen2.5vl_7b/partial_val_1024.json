@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"ring\",\n  \"summary\": \"The object is circular with a hollow center, typical of a ring.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The ring's circular shape allows for a firm grip around its circumference.\"\n    },\n    {\n      \"action\": \"wear\",\n      \"rationale\": \"Rings are commonly worn on fingers, suggesting a potential for wearing.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The ring's aesthetic appearance makes it suitable for display purposes.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The hollow center could potentially support a small object or structure.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The ring's circular shape could be used to cut or trim other objects.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The ring's surface could be used to apply pressure or force.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "ring",
+    "summary": "The object is circular with a hollow center, typical of a ring.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The ring's circular shape allows for a firm grip around its circumference."
+      },
+      {
+        "action": "wear",
+        "rationale": "Rings are commonly worn on fingers, suggesting a potential for wearing."
+      },
+      {
+        "action": "display",
+        "rationale": "The ring's aesthetic appearance makes it suitable for display purposes."
+      },
+      {
+        "action": "support",
+        "rationale": "The hollow center could potentially support a small object or structure."
+      },
+      {
+        "action": "cut",
+        "rationale": "The ring's circular shape could be used to cut or trim other objects."
+      },
+      {
+        "action": "press",
+        "rationale": "The ring's surface could be used to apply pressure or force."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.8,
+  "time": "2026-11-19 18:39:20"
+}

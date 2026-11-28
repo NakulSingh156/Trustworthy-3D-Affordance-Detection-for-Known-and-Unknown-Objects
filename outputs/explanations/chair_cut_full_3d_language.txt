@@ -1,0 +1,43 @@
+============================================================================================
+TRUST EVALUATION — action 'cut' · object Chair (seen in training) · view full_3d · model language (reference: baseline)
+config 954bbcf91900 · input 8693563da0c7 · deterministic
+============================================================================================
+VERDICT: Insufficient Evidence  →  DEFER: not enough evidence to act; gather more (e.g. another view)
+
+A. PROPOSED ACTION
+  'cut' — no region selected
+
+B. SUPPORTING EVIDENCE
+  none — see checks
+
+C. VALIDATION RESULTS
+  C1 Input validity [mandatory] .... PASS
+       checked : The object is a usable point cloud, the scores are valid probabilities, the action is one of the 18.
+       evidence: 1024 finite points, 18 probabilities per point in [0, 1], action 'cut' known
+       why     : Nothing downstream is meaningful on malformed input.
+       impact  : Evaluation continues.
+  C2 Sufficient supporting evidence [mandatory] .... FAIL
+       checked : At least one connected part of the object is supported for 'cut' by enough points.
+       evidence: 0 candidate region(s) with >= 20 points scoring >= 0.3 for 'cut'
+       why     : Acting on a handful of scattered points is guessing, not evidence.
+       impact  : No candidate to act on: Insufficient Evidence.
+
+D. TRUST SCORE BREAKDOWN
+  trust_score = 100 * (0.848*support + 0.000*coherence + 0.067*corroboration + 0.085*condition_reliability)
+
+E. DECISION RATIONALE
+  No region can be acted on. no part of the object is supported for this action: 0 candidate region(s) with >= 20 points scoring >= 0.3 for 'cut'.
+
+F. ALTERNATIVE ACTIONS
+  none — no candidate region was found
+
+G. FINAL VERDICT
+  Insufficient Evidence: the input is invalid, or no part of the object has enough supporting evidence
+  (thresholds: Trusted >= 100; Not Trusted < 0)
+
+UNCERTAINTIES / MISSING INFORMATION
+  - the model does not find this action on the visible object; either the object does not afford it or the relevant part is not visible
+
+Note: a high trust score means the action is well supported by the evidence this system can measure; it is not proof that the action is correct.
+
+GROUND-TRUTH CHECK (after the decision; labels never used by the system): no region selected; the object has 0 truly 'cut' points.

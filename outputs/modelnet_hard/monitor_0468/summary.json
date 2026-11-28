@@ -1,0 +1,26 @@
+{
+  "input": "data/raw/modelnet40/hard/monitor_0468.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Speaker",
+  "llm_summary": "The rendering shows a cylindrical speaker with a prominent grill, consistent with a portable Bluetooth speaker design.",
+  "llm_actions": [
+    {
+      "llm_action": "press",
+      "rationale": "Activate the speaker controls",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "press"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

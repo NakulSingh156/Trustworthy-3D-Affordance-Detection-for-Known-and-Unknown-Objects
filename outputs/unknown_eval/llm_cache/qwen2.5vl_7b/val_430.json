@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"monitor\",\n  \"summary\": \"The object has a rectangular shape with a screen and a stand, typical of computer monitors.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface that could be held.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows a screen, which is used for displaying content.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The stand appears to be designed to hold the monitor upright.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The stand allows the monitor to be lifted off a surface.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The monitor can be moved to different positions on a desk or stand.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The buttons on the monitor can be pressed to control the device.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "monitor",
+    "summary": "The object has a rectangular shape with a screen and a stand, typical of computer monitors.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface that could be held."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows a screen, which is used for displaying content."
+      },
+      {
+        "action": "support",
+        "rationale": "The stand appears to be designed to hold the monitor upright."
+      },
+      {
+        "action": "lift",
+        "rationale": "The stand allows the monitor to be lifted off a surface."
+      },
+      {
+        "action": "move",
+        "rationale": "The monitor can be moved to different positions on a desk or stand."
+      },
+      {
+        "action": "press",
+        "rationale": "The buttons on the monitor can be pressed to control the device."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.3,
+  "time": "2026-11-26 08:49:44"
+}

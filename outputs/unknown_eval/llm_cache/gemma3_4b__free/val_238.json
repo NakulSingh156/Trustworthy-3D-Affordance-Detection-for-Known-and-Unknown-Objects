@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"pen\",\"summary\":\"The renderings show a slender, elongated object with a rounded tip, consistent with a pen or marker.\",\"affordances\":[{\"action\":\"pick up\",\"rationale\":\"The rounded tip and overall shape suggest grasping and lifting.\",\"object\":\"tip\"}, {\"action\":\"extend\",\"rationale\":\"The elongated shape suggests pushing or extending.\",\"object\":\"shaft\"}, {\"action\":\"point\",\"rationale\":\"The tip is clearly defined, suggesting directing or pointing.\",\"object\":\"tip\"}, {\"action\":\"press\",\"rationale\":\"The rounded tip suggests applying pressure to a surface.\",\"object\":\"tip\"}, {\"action\":\"rotate\",\"rationale\":\"The elongated shape and multiple views suggest rotating the object.\",\"object\":\"shaft\"}, {\"action\":\"place\",\"rationale\":\"The overall shape and length suggest setting down the object.\",\"object\":\"shaft\"}]}",
+  "response": {
+    "object_type": "pen",
+    "summary": "The renderings show a slender, elongated object with a rounded tip, consistent with a pen or marker.",
+    "affordances": [
+      {
+        "action": "pick up",
+        "rationale": "The rounded tip and overall shape suggest grasping and lifting.",
+        "object": "tip"
+      },
+      {
+        "action": "extend",
+        "rationale": "The elongated shape suggests pushing or extending.",
+        "object": "shaft"
+      },
+      {
+        "action": "point",
+        "rationale": "The tip is clearly defined, suggesting directing or pointing.",
+        "object": "tip"
+      },
+      {
+        "action": "press",
+        "rationale": "The rounded tip suggests applying pressure to a surface.",
+        "object": "tip"
+      },
+      {
+        "action": "rotate",
+        "rationale": "The elongated shape and multiple views suggest rotating the object.",
+        "object": "shaft"
+      },
+      {
+        "action": "place",
+        "rationale": "The overall shape and length suggest setting down the object.",
+        "object": "shaft"
+      }
+    ]
+  },
+  "seconds": 9.6,
+  "time": "2026-11-19 16:52:31"
+}

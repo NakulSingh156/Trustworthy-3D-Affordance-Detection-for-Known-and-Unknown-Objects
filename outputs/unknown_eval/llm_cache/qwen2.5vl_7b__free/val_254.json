@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"cylinder\",\n  \"summary\": \"The object has a circular cross-section and a uniform height, typical of a cylinder.\",\n  \"affordances\": [\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The top view shows a circular cross-section, which is a common shape for objects that can be rotated.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The side view shows a uniform height, which is suitable for stacking with other cylinders.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The three-quarter view shows a slight asymmetry, which could allow the object to be tilted for different orientations.\"\n    },\n    {\n      \"action\": \"extract\",\n      \"rationale\": \"The circular cross-section suggests that parts can be removed or extracted from the cylinder, such as a lid or a section of the body.\"\n    },\n    {\n      \"action\": \"insert\",\n      \"rationale\": \"The circular cross-section allows for the insertion of smaller objects or parts into the cylinder.\"\n    },\n    {\n      \"action\": \"slide\",\n      \"rationale\": \"The uniform height and circular cross-section suggest that the cylinder can slide over other similar objects.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "cylinder",
+    "summary": "The object has a circular cross-section and a uniform height, typical of a cylinder.",
+    "affordances": [
+      {
+        "action": "rotate",
+        "rationale": "The top view shows a circular cross-section, which is a common shape for objects that can be rotated."
+      },
+      {
+        "action": "stack",
+        "rationale": "The side view shows a uniform height, which is suitable for stacking with other cylinders."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The three-quarter view shows a slight asymmetry, which could allow the object to be tilted for different orientations."
+      },
+      {
+        "action": "extract",
+        "rationale": "The circular cross-section suggests that parts can be removed or extracted from the cylinder, such as a lid or a section of the body."
+      },
+      {
+        "action": "insert",
+        "rationale": "The circular cross-section allows for the insertion of smaller objects or parts into the cylinder."
+      },
+      {
+        "action": "slide",
+        "rationale": "The uniform height and circular cross-section suggest that the cylinder can slide over other similar objects."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.7,
+  "time": "2026-11-19 18:02:02"
+}

@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 8192,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"toilet\",\"summary\":\"The object's shape, particularly the bowl and the raised seat, strongly suggests a toilet.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - to pick up the toilet bowl\"}, {\"action\":\"lift\",\"rationale\":\"Seat - to raise the seat\"}, {\"action\":\"sit on\",\"rationale\":\"Seat - to perform the primary function of a toilet\"}, {\"action\":\"pour\",\"rationale\":\"Bowl - to dispose of waste\"}, {\"action\":\"support\",\"rationale\":\"Base - to stabilize the toilet\"}, {\"action\":\"lay on\",\"rationale\":\"Bowl - to rest on\"}]}",
+  "response": {
+    "object_type": "toilet",
+    "summary": "The object's shape, particularly the bowl and the raised seat, strongly suggests a toilet.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - to pick up the toilet bowl"
+      },
+      {
+        "action": "lift",
+        "rationale": "Seat - to raise the seat"
+      },
+      {
+        "action": "sit on",
+        "rationale": "Seat - to perform the primary function of a toilet"
+      },
+      {
+        "action": "pour",
+        "rationale": "Bowl - to dispose of waste"
+      },
+      {
+        "action": "support",
+        "rationale": "Base - to stabilize the toilet"
+      },
+      {
+        "action": "lay on",
+        "rationale": "Bowl - to rest on"
+      }
+    ]
+  },
+  "seconds": 8.1,
+  "time": "2026-11-19 16:34:47"
+}

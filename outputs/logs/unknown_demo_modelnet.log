@@ -1,0 +1,109 @@
+{
+  "llm_object": "Box",
+  "supported": [],
+  "scan_supported_without_llm": [
+    "support"
+  ]
+}
+[saved] outputs/unknown_affordance/bench_0175/ (views.png, affordance_map.png, explanations.txt, summary.json)
+{
+  "llm_object": "mug",
+  "supported": [
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 37.63,
+      "verdict": "Conditionally Trusted",
+      "n_points": 170
+    },
+    {
+      "label": "\u201cpour\u201d",
+      "source": "open vocabulary",
+      "llm_word": "pour",
+      "trust": 37.63,
+      "verdict": "Conditionally Trusted",
+      "n_points": 170
+    },
+    {
+      "label": "contain",
+      "source": "mapped",
+      "llm_word": "contain",
+      "trust": 43.49,
+      "verdict": "Conditionally Trusted",
+      "n_points": 47
+    },
+    {
+      "label": "\u201ccontain\u201d",
+      "source": "open vocabulary",
+      "llm_word": "contain",
+      "trust": 38.66,
+      "verdict": "Conditionally Trusted",
+      "n_points": 47
+    }
+  ],
+  "scan_supported_without_llm": [
+    "contain",
+    "pourable"
+  ]
+}
+[saved] outputs/unknown_affordance/cup_0091/ (views.png, affordance_map.png, explanations.txt, summary.json)
+{
+  "llm_object": "guitar",
+  "supported": [],
+  "scan_supported_without_llm": []
+}
+[saved] outputs/unknown_affordance/guitar_0176/ (views.png, affordance_map.png, explanations.txt, summary.json)
+{
+  "llm_object": "Guitar",
+  "supported": [],
+  "scan_supported_without_llm": []
+}
+[saved] outputs/unknown_affordance/guitar_0224/ (views.png, affordance_map.png, explanations.txt, summary.json)
+{
+  "llm_object": "Lamp",
+  "supported": [],
+  "scan_supported_without_llm": []
+}
+[saved] outputs/unknown_affordance/lamp_0139/ (views.png, affordance_map.png, explanations.txt, summary.json)
+{
+  "llm_object": "chair",
+  "supported": [
+    {
+      "label": "sit on",
+      "source": "mapped",
+      "llm_word": "sit on",
+      "trust": 44.61,
+      "verdict": "Conditionally Trusted",
+      "n_points": 242
+    },
+    {
+      "label": "\u201csit on\u201d",
+      "source": "open vocabulary",
+      "llm_word": "sit on",
+      "trust": 38.28,
+      "verdict": "Conditionally Trusted",
+      "n_points": 119
+    },
+    {
+      "label": "support",
+      "source": "mapped",
+      "llm_word": "support",
+      "trust": 42.78,
+      "verdict": "Conditionally Trusted",
+      "n_points": 163
+    }
+  ],
+  "scan_supported_without_llm": [
+    "sittable",
+    "support",
+    "move"
+  ]
+}
+[saved] outputs/unknown_affordance/stool_0099/ (views.png, affordance_map.png, explanations.txt, summary.json)
+{
+  "llm_object": "toilet",
+  "supported": [],
+  "scan_supported_without_llm": []
+}
+[saved] outputs/unknown_affordance/toilet_0420/ (views.png, affordance_map.png, explanations.txt, summary.json)

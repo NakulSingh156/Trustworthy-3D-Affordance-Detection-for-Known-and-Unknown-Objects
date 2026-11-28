@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"key\",\n  \"summary\": \"The object has a long, thin shaft with a bent end, typical of a key design.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The shaft is long and thin, making it suitable for a robot to hold with a gripper.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The bent end of the key could be used to unlock a lock.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The small protrusion at the end of the shaft could be used to press a button or activate a mechanism.\"\n    },\n    {\n      \"action\": \"insert\",\n      \"rationale\": \"The key could be inserted into a lock to unlock it.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The key could be rotated to align with a lock mechanism.\"\n    },\n    {\n      \"action\": \"lock\",\n      \"rationale\": \"The key could be used to lock a mechanism, though this is less common for keys.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "key",
+    "summary": "The object has a long, thin shaft with a bent end, typical of a key design.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The shaft is long and thin, making it suitable for a robot to hold with a gripper."
+      },
+      {
+        "action": "open",
+        "rationale": "The bent end of the key could be used to unlock a lock."
+      },
+      {
+        "action": "press",
+        "rationale": "The small protrusion at the end of the shaft could be used to press a button or activate a mechanism."
+      },
+      {
+        "action": "insert",
+        "rationale": "The key could be inserted into a lock to unlock it."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The key could be rotated to align with a lock mechanism."
+      },
+      {
+        "action": "lock",
+        "rationale": "The key could be used to lock a mechanism, though this is less common for keys."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.8,
+  "time": "2026-11-26 07:59:17"
+}

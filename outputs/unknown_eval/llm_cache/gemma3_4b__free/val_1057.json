@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bottle\",\"summary\":\"The rendering shows a bottle with a distinct neck and a rounded body, consistent with a typical beverage container.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The rounded body and neck suggest grasping for lifting or pouring.\"},{\"action\":\"Rotate\",\"rationale\":\"The side view and 3/4 view indicate the ability to rotate the bottle for dispensing or pouring.\"},{\"action\":\"Lift\",\"rationale\":\"The overall shape and the presence of a neck suggest lifting the bottle.\"},{\"action\":\"Pour\",\"rationale\":\"The neck and rounded body are suitable for pouring liquid.\"},{\"action\":\"Stabilize\",\"rationale\":\"The base of the bottle suggests stabilization for holding.\"},{\"action\":\"Inspect\",\"rationale\":\"The detailed rendering allows for close inspection of the bottle's features.\"}]}",
+  "response": {
+    "object_type": "Bottle",
+    "summary": "The rendering shows a bottle with a distinct neck and a rounded body, consistent with a typical beverage container.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The rounded body and neck suggest grasping for lifting or pouring."
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The side view and 3/4 view indicate the ability to rotate the bottle for dispensing or pouring."
+      },
+      {
+        "action": "Lift",
+        "rationale": "The overall shape and the presence of a neck suggest lifting the bottle."
+      },
+      {
+        "action": "Pour",
+        "rationale": "The neck and rounded body are suitable for pouring liquid."
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The base of the bottle suggests stabilization for holding."
+      },
+      {
+        "action": "Inspect",
+        "rationale": "The detailed rendering allows for close inspection of the bottle's features."
+      }
+    ]
+  },
+  "seconds": 9.0,
+  "time": "2026-11-19 17:04:36"
+}

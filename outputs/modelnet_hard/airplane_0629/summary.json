@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/airplane_0629.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Boeing B-52 Stratofortress",
+  "llm_summary": "The aircraft's distinctive shape, with a long fuselage, swept wings, and prominent engines, strongly suggests a large strategic bomber.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "Fuselage - to physically raise the aircraft",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Wings - to provide stability and balance",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "Engines - to handle and manipulate the propulsion system",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "move",
+      "rationale": "Fuselage - to reposition the aircraft",
+      "mapped_to": "move",
+      "resolved_to": "move"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "Fuselage - to show its overall form",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "Control Surfaces - to simulate adjusting flight controls",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "support",
+    "grasp",
+    "move",
+    "display",
+    "press"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

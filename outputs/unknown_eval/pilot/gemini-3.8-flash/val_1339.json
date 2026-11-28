@@ -1,0 +1,17 @@
+{
+  "model": "gemini-3.8-flash",
+  "object": "val_1339",
+  "category": "Mug",
+  "secs": 96.1009521484375,
+  "object_type": "mug",
+  "actions": [
+    "grasp",
+    "contain",
+    "lift",
+    "pour",
+    "wrap grasp",
+    "push"
+  ],
+  "error": null,
+  "identified": true
+}

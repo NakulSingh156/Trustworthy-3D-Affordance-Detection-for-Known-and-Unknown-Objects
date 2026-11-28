@@ -1,0 +1,47 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 8192,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Airplane\",\"summary\":\"The rendering shows a small, propeller-driven aircraft with a distinct fuselage, wings, and tail.\",\"affordances\":[{\"action\":\"lift\",\"rationale\":\"Wings - the geometry clearly shows the wings are designed for lift.\",\"weight\": 1},{\"action\":\"grasp\",\"rationale\":\"Fuselage - the central body of the aircraft is suitable for grasping.\",\"weight\": 1},{\"action\":\"move\",\"rationale\":\"Propeller - the rotating propeller suggests movement or propulsion.\",\"weight\": 1},{\"action\":\"contain\",\"rationale\":\"Cockpit - the enclosed cockpit area suggests containment or observation.\",\"weight\": 1},{\"action\":\"support\",\"rationale\":\"Tail - the tail fin provides a stable base for support.\",\"weight\": 1},{\"action\":\"display\",\"rationale\":\"Overall shape - the aircraft's form is suitable for display purposes.\",\"weight\": 1}]}",
+  "response": {
+    "object_type": "Airplane",
+    "summary": "The rendering shows a small, propeller-driven aircraft with a distinct fuselage, wings, and tail.",
+    "affordances": [
+      {
+        "action": "lift",
+        "rationale": "Wings - the geometry clearly shows the wings are designed for lift.",
+        "weight": 1
+      },
+      {
+        "action": "grasp",
+        "rationale": "Fuselage - the central body of the aircraft is suitable for grasping.",
+        "weight": 1
+      },
+      {
+        "action": "move",
+        "rationale": "Propeller - the rotating propeller suggests movement or propulsion.",
+        "weight": 1
+      },
+      {
+        "action": "contain",
+        "rationale": "Cockpit - the enclosed cockpit area suggests containment or observation.",
+        "weight": 1
+      },
+      {
+        "action": "support",
+        "rationale": "Tail - the tail fin provides a stable base for support.",
+        "weight": 1
+      },
+      {
+        "action": "display",
+        "rationale": "Overall shape - the aircraft's form is suitable for display purposes.",
+        "weight": 1
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 12.6,
+  "time": "2026-11-26 09:12:32"
+}

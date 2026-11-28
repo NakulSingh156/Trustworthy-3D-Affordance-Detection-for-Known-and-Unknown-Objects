@@ -1,0 +1,40 @@
+checkpoint: vl_1024 (epoch 11)
+val shapes: 2285 on mps
+  200/2285
+  400/2285
+  600/2285
+  800/2285
+  1000/2285
+  1200/2285
+  1400/2285
+  1600/2285
+  1800/2285
+  2000/2285
+  2200/2285
+
+  mIoU @0.5        0.0685
+  mIoU @best thr   0.1636   <-- comparable to published
+  AUC              0.9584
+  ECE              0.1000
+
+  threshold tuning alone multiplies mIoU by 2.4x — that gap IS the miscalibration this project targets.
+
+  per-affordance:  IoU@0.5 -> IoU@best (at threshold)
+    grasp        0.0461 -> 0.1462 (t=0.90)
+    contain      0.0657 -> 0.1232 (t=0.90)
+    lift         0.1606 -> 0.1750 (t=0.55)
+    open         0.0545 -> 0.1213 (t=0.85)
+    lay on       0.0553 -> 0.1294 (t=0.95)
+    sit on       0.1827 -> 0.4043 (t=0.95)
+    support      0.0947 -> 0.2124 (t=0.90)
+    wrap grasp   0.0504 -> 0.0748 (t=0.90)
+    pour         0.0533 -> 0.1838 (t=0.90)
+    move         0.0792 -> 0.1547 (t=0.85)
+    display      0.1363 -> 0.3921 (t=0.95)
+    push         0.0150 -> 0.0543 (t=0.85)
+    pull         0.0051 -> 0.0093 (t=0.65)
+    listen       0.0653 -> 0.1582 (t=0.95)
+    wear         0.0216 -> 0.0859 (t=0.95)
+    press        0.0655 -> 0.1237 (t=0.85)
+    cut          0.0318 -> 0.1058 (t=0.90)
+    stab         0.0505 -> 0.2895 (t=0.85)

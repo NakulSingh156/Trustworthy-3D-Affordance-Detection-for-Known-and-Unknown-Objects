@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"pen\",\n  \"summary\": \"The object has a cylindrical shape with a pointed tip, typical of a pen.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The object has a cylindrical shape with a pointed tip, which is suitable for being held and manipulated by a robot.\"\n    },\n    {\n      \"action\": \"write\",\n      \"rationale\": \"The pointed tip suggests it is designed for writing, which is a common function of a pen.\"\n    },\n    {\n      \"action\": \"hold\",\n      \"rationale\": \"The object's shape allows it to be held securely by a robot's hand.\"\n    },\n    {\n      \"action\": \"draw\",\n      \"rationale\": \"The pointed tip can be used to draw lines, which is another function of a pen.\"\n    },\n    {\n      \"action\": \"mark\",\n      \"rationale\": \"The pointed tip can be used to mark surfaces, which is a function of a pen.\"\n    },\n    {\n      \"action\": \"scribe\",\n      \"rationale\": \"The pointed tip can be used to scribe or etch into materials, which is a function of a pen.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "pen",
+    "summary": "The object has a cylindrical shape with a pointed tip, typical of a pen.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The object has a cylindrical shape with a pointed tip, which is suitable for being held and manipulated by a robot."
+      },
+      {
+        "action": "write",
+        "rationale": "The pointed tip suggests it is designed for writing, which is a common function of a pen."
+      },
+      {
+        "action": "hold",
+        "rationale": "The object's shape allows it to be held securely by a robot's hand."
+      },
+      {
+        "action": "draw",
+        "rationale": "The pointed tip can be used to draw lines, which is another function of a pen."
+      },
+      {
+        "action": "mark",
+        "rationale": "The pointed tip can be used to mark surfaces, which is a function of a pen."
+      },
+      {
+        "action": "scribe",
+        "rationale": "The pointed tip can be used to scribe or etch into materials, which is a function of a pen."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.1,
+  "time": "2026-11-26 08:30:29"
+}

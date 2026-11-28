@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"faucet\",\n  \"summary\": \"The object has a spout and a handle, typical features of a faucet.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is a common feature for gripping and controlling the flow of water.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The spout is designed to allow water to flow out, which can be controlled by the handle.\"\n    },\n    {\n      \"action\": \"close\",\n      \"rationale\": \"The handle can be used to stop the flow of water by closing the faucet.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The faucet can be displayed in a bathroom or kitchen setting.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The faucet can support the weight of a cup or glass when used for drinking.\"\n    },\n    {\n      \"action\": \"wash\",\n      \"rationale\": \"The faucet can be used to wash hands or dishes.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "faucet",
+    "summary": "The object has a spout and a handle, typical features of a faucet.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is a common feature for gripping and controlling the flow of water."
+      },
+      {
+        "action": "open",
+        "rationale": "The spout is designed to allow water to flow out, which can be controlled by the handle."
+      },
+      {
+        "action": "close",
+        "rationale": "The handle can be used to stop the flow of water by closing the faucet."
+      },
+      {
+        "action": "display",
+        "rationale": "The faucet can be displayed in a bathroom or kitchen setting."
+      },
+      {
+        "action": "support",
+        "rationale": "The faucet can support the weight of a cup or glass when used for drinking."
+      },
+      {
+        "action": "wash",
+        "rationale": "The faucet can be used to wash hands or dishes."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.0,
+  "time": "2026-11-26 08:07:46"
+}

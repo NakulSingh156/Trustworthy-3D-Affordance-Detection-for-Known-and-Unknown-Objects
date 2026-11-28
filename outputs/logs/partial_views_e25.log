@@ -1,0 +1,14 @@
+model              split         mIoU@0.5  mIoU@best     AUC     ECE  ECE shifted
+baseline_e25       val             0.0682     0.1764  0.9698  0.0882       0.0077
+baseline_e25       partial_val     0.0506     0.1020  0.9164  0.0827       0.0054
+language_e25       val             0.0663     0.1651  0.9604  0.0946       0.0081
+language_e25       partial_val     0.0496     0.0835  0.9061  0.0881       0.0070
+vl_e25             val             0.0642     0.1648  0.9572  0.0960       0.0083
+vl_e25             partial_val     0.0478     0.0838  0.9066  0.0905       0.0071
+
+full -> partial (2.5-D) change:
+  baseline_e25       mIoU@best 0.1764 -> 0.1020   ECE 0.0882 -> 0.0827   ECE shifted 0.0077 -> 0.0054
+  language_e25       mIoU@best 0.1651 -> 0.0835   ECE 0.0946 -> 0.0881   ECE shifted 0.0081 -> 0.0070
+  vl_e25             mIoU@best 0.1648 -> 0.0838   ECE 0.0960 -> 0.0905   ECE shifted 0.0083 -> 0.0071
+
+[saved] outputs/logs/partial_views.json

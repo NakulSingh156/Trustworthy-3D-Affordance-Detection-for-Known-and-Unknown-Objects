@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a narrow neck, typical of a bottle.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle has a narrow neck, which can be held and manipulated.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The bottle has a narrow neck, which can be opened to access its contents.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The bottle is lightweight and can be lifted without causing damage.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bottle can be displayed for aesthetic or promotional purposes.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The bottle can be used to support or hold other objects.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The bottle has a wide opening at the top, which can contain liquid.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a narrow neck, typical of a bottle.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle has a narrow neck, which can be held and manipulated."
+      },
+      {
+        "action": "open",
+        "rationale": "The bottle has a narrow neck, which can be opened to access its contents."
+      },
+      {
+        "action": "lift",
+        "rationale": "The bottle is lightweight and can be lifted without causing damage."
+      },
+      {
+        "action": "display",
+        "rationale": "The bottle can be displayed for aesthetic or promotional purposes."
+      },
+      {
+        "action": "support",
+        "rationale": "The bottle can be used to support or hold other objects."
+      },
+      {
+        "action": "contain",
+        "rationale": "The bottle has a wide opening at the top, which can contain liquid."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.0,
+  "time": "2026-11-19 17:30:58"
+}

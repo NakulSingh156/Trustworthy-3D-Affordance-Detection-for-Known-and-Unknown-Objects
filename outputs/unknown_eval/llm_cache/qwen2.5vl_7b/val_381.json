@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"syringe\",\n  \"summary\": \"The object has a cylindrical shape with a needle-like tip, typical of a syringe.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The hand-like shape at the base suggests a handle for gripping.\"\n    },\n    {\n      \"action\": \"inject\",\n      \"rationale\": \"The needle-like tip is designed for injecting substances.\"\n    },\n    {\n      \"action\": \"withdraw\",\n      \"rationale\": \"The needle can be used to withdraw substances.\"\n    },\n    {\n      \"action\": \"dispense\",\n      \"rationale\": \"The syringe can be used to dispense substances.\"\n    },\n    {\n      \"action\": \"store\",\n      \"rationale\": \"The syringe can be stored in a container.\"\n    },\n    {\n      \"action\": \"dispose\",\n      \"rationale\": \"The syringe can be disposed of after use.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "syringe",
+    "summary": "The object has a cylindrical shape with a needle-like tip, typical of a syringe.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The hand-like shape at the base suggests a handle for gripping."
+      },
+      {
+        "action": "inject",
+        "rationale": "The needle-like tip is designed for injecting substances."
+      },
+      {
+        "action": "withdraw",
+        "rationale": "The needle can be used to withdraw substances."
+      },
+      {
+        "action": "dispense",
+        "rationale": "The syringe can be used to dispense substances."
+      },
+      {
+        "action": "store",
+        "rationale": "The syringe can be stored in a container."
+      },
+      {
+        "action": "dispose",
+        "rationale": "The syringe can be disposed of after use."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.8,
+  "time": "2026-11-26 08:33:09"
+}

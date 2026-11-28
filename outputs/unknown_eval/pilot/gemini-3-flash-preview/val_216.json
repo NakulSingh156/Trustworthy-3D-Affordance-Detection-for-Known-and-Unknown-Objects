@@ -1,0 +1,17 @@
+{
+  "model": "gemini-3-flash-preview",
+  "object": "val_216",
+  "category": "Knife",
+  "secs": 8.312219858169556,
+  "object_type": "pen",
+  "actions": [
+    "grasp",
+    "lift",
+    "move",
+    "wrap grasp",
+    "push",
+    "stab"
+  ],
+  "error": null,
+  "identified": false
+}

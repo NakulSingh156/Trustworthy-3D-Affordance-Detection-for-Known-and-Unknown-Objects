@@ -1,0 +1,35 @@
+
+==================================================================
+  baseline_e25   (epoch 21, 800 val shapes)
+==================================================================
+  proposed actions: 2,058,274   precision: 0.0697
+
+  AUROC for predicting a FALSE POSITIVE among proposed actions
+  (0.5 = useless; higher = better at spotting the model's own errors)
+    low-prob   (1-p)     0.8478
+    entropy              0.8281
+    margin     -(p-t)    0.6884
+
+==================================================================
+  language_e25   (epoch 17, 800 val shapes)
+==================================================================
+  proposed actions: 2,186,153   precision: 0.0658
+
+  AUROC for predicting a FALSE POSITIVE among proposed actions
+  (0.5 = useless; higher = better at spotting the model's own errors)
+    low-prob   (1-p)     0.8493
+    entropy              0.8052
+    margin     -(p-t)    0.6721
+
+==================================================================
+  vl_e25   (epoch 17, 800 val shapes)
+==================================================================
+  proposed actions: 2,234,069   precision: 0.0646
+
+  AUROC for predicting a FALSE POSITIVE among proposed actions
+  (0.5 = useless; higher = better at spotting the model's own errors)
+    low-prob   (1-p)     0.8508
+    entropy              0.8114
+    margin     -(p-t)    0.6871
+
+[saved] outputs/logs/uncertainty_control.json

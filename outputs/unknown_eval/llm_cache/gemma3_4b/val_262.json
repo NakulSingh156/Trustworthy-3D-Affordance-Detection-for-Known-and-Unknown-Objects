@@ -1,0 +1,21 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"bowl\",\"summary\":\"The rendering shows a bowl with a rounded bottom and a gently sloping sides, consistent with a container for holding liquids or solids.\",\"affordances\":[{\"action\":\"contain\",\"rationale\":\"The bowl's shape is designed for holding contents.\",\"action\":\"lift\",\"rationale\":\"The bowl's shape is designed for being lifted.\",\"action\":\"pour\",\"rationale\":\"The bowl's shape is designed for pouring contents.\",\"action\":\"support\",\"rationale\":\"The bowl's shape is designed for supporting contents.\",\"action\":\"lay on\",\"rationale\":\"The bowl's shape is designed for being placed on a surface.\",\"action\":\"display\",\"rationale\":\"The bowl's shape is designed for presenting contents.\"}]}",
+  "response": {
+    "object_type": "bowl",
+    "summary": "The rendering shows a bowl with a rounded bottom and a gently sloping sides, consistent with a container for holding liquids or solids.",
+    "affordances": [
+      {
+        "action": "display",
+        "rationale": "The bowl's shape is designed for presenting contents."
+      }
+    ],
+    "_seed": 1
+  },
+  "seconds": 105.5,
+  "time": "2026-11-19 19:11:58"
+}

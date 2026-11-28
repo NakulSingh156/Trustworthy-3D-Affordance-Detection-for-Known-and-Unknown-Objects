@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"screw\",\n  \"summary\": \"The object has a cylindrical head and a pointed shaft, typical of screws.\",\n  \"affordances\": [\n    {\n      \"action\": \"screw into material\",\n      \"rationale\": \"The pointed shaft is designed to penetrate and hold materials together.\"\n    },\n    {\n      \"action\": \"fasten\",\n      \"rationale\": \"The cylindrical head provides a surface for gripping and turning to fasten.\"\n    },\n    {\n      \"action\": \"assembly\",\n      \"rationale\": \"Screws are commonly used in assembly processes to connect parts.\"\n    },\n    {\n      \"action\": \"fixation\",\n      \"rationale\": \"Screws are used to secure and fix components in place.\"\n    },\n    {\n      \"action\": \"construction\",\n      \"rationale\": \"Screws are essential in construction for assembling structures.\"\n    },\n    {\n      \"action\": \"repair\",\n      \"rationale\": \"Screws are used in maintenance and repair tasks to fix and secure parts.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "screw",
+    "summary": "The object has a cylindrical head and a pointed shaft, typical of screws.",
+    "affordances": [
+      {
+        "action": "screw into material",
+        "rationale": "The pointed shaft is designed to penetrate and hold materials together."
+      },
+      {
+        "action": "fasten",
+        "rationale": "The cylindrical head provides a surface for gripping and turning to fasten."
+      },
+      {
+        "action": "assembly",
+        "rationale": "Screws are commonly used in assembly processes to connect parts."
+      },
+      {
+        "action": "fixation",
+        "rationale": "Screws are used to secure and fix components in place."
+      },
+      {
+        "action": "construction",
+        "rationale": "Screws are essential in construction for assembling structures."
+      },
+      {
+        "action": "repair",
+        "rationale": "Screws are used in maintenance and repair tasks to fix and secure parts."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.8,
+  "time": "2026-11-19 17:54:27"
+}

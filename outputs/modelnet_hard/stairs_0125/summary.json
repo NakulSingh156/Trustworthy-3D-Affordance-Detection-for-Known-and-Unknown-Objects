@@ -1,0 +1,26 @@
+{
+  "input": "data/raw/modelnet40/hard/stairs_0125.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "box",
+  "llm_summary": "The rendering shows a rectangular prism with a slightly rounded top and bottom, consistent with a box or container.",
+  "llm_actions": [
+    {
+      "llm_action": "open",
+      "rationale": "The rounded top suggests the possibility of opening.",
+      "mapped_to": "openable",
+      "resolved_to": "openable"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "open"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

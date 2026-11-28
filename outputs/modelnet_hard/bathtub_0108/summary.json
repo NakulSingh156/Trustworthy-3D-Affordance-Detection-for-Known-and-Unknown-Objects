@@ -1,0 +1,74 @@
+{
+  "input": "data/raw/modelnet40/hard/bathtub_0108.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Brick",
+  "llm_summary": "The rendering shows a rectangular prism with a textured surface, consistent with a brick. The views provide a comprehensive understanding of its shape and surface details.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The overall shape and the 3/4 view suggest lifting the brick.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The front and side views show a shape suitable for grasping.",
+      "mapped_to": "grasp",
+      "resolved_to": "wrap_grasp"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The top view shows a flat surface suitable for laying the brick on.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The side view suggests pushing the brick, perhaps to move it to a new location.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "The top view shows a surface suitable for displaying the brick.",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The shape is suitable for supporting other objects.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    }
+  ],
+  "supported": [
+    {
+      "label": "wrap grasp",
+      "source": "mapped",
+      "llm_word": "grasp",
+      "trust": 41.08,
+      "verdict": "Conditionally Trusted",
+      "note": "LLM said 'grasp' \u2192 wrap grasp (grasp family)",
+      "n_points": 211
+    }
+  ],
+  "deferred": [
+    "lift",
+    "lay on",
+    "push",
+    "display",
+    "support"
+  ],
+  "scan_supported_without_llm": [
+    "contain",
+    "wrap_grasp",
+    "pourable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

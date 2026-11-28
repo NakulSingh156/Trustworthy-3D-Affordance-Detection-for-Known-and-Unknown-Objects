@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/range_hood_0116.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "chair",
+  "llm_summary": "The object has a rectangular seat and back, typical of a chair. The 3/4 view confirms this basic shape.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The seat and back can be lifted by a robot arm.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The robot could support the chair to prevent it from falling over.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The robot could grasp the chair's legs to move it.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The robot could lay the chair on its side.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The robot could push the chair to move it a short distance.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "sit on",
+      "rationale": "The robot could simulate sitting on the chair (though this is a complex action)",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "support",
+    "grasp",
+    "lay on",
+    "push",
+    "sit on"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"laptop\",\n  \"summary\": \"The point-cloud rendering shows a rectangular shape with a screen and keyboard, typical of a laptop.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a rectangular shape with a flat surface, which is suitable for holding.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The front view shows a screen and keyboard, indicating the laptop can be opened and closed.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows a screen, which is used for displaying content.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The side view shows a thin profile, which suggests the laptop can be supported on a surface.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The side view shows a thin profile, which suggests the laptop can be lifted and moved.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The front view shows a keyboard, which can be pressed to input text or commands.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "laptop",
+    "summary": "The point-cloud rendering shows a rectangular shape with a screen and keyboard, typical of a laptop.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a rectangular shape with a flat surface, which is suitable for holding."
+      },
+      {
+        "action": "open",
+        "rationale": "The front view shows a screen and keyboard, indicating the laptop can be opened and closed."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows a screen, which is used for displaying content."
+      },
+      {
+        "action": "support",
+        "rationale": "The side view shows a thin profile, which suggests the laptop can be supported on a surface."
+      },
+      {
+        "action": "lift",
+        "rationale": "The side view shows a thin profile, which suggests the laptop can be lifted and moved."
+      },
+      {
+        "action": "press",
+        "rationale": "The front view shows a keyboard, which can be pressed to input text or commands."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.3,
+  "time": "2026-11-26 09:03:00"
+}

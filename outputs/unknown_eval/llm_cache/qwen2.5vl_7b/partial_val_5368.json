@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"mug\",\n  \"summary\": \"The object has a circular base, a handle, and a spout, which are characteristic features of a mug.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is designed for holding, allowing a person to grip and lift the mug.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The spout suggests the mug is designed to pour liquid, likely for beverages.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The mug's shape and design are typical for decorative or functional display.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The circular base provides a stable surface for the mug to rest on.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The mug's shape and size are suitable for holding liquids or other contents.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The handle allows the mug to be lifted easily, either to drink from it or to move it.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The object has a circular base, a handle, and a spout, which are characteristic features of a mug.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is designed for holding, allowing a person to grip and lift the mug."
+      },
+      {
+        "action": "pour",
+        "rationale": "The spout suggests the mug is designed to pour liquid, likely for beverages."
+      },
+      {
+        "action": "display",
+        "rationale": "The mug's shape and design are typical for decorative or functional display."
+      },
+      {
+        "action": "support",
+        "rationale": "The circular base provides a stable surface for the mug to rest on."
+      },
+      {
+        "action": "contain",
+        "rationale": "The mug's shape and size are suitable for holding liquids or other contents."
+      },
+      {
+        "action": "lift",
+        "rationale": "The handle allows the mug to be lifted easily, either to drink from it or to move it."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.2,
+  "time": "2026-11-19 18:57:05"
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"mug\",\n  \"summary\": \"The object has a cylindrical shape with a handle, typical of a mug.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is designed for a hand to grip, allowing the user to hold the mug.\"\n    },\n    {\n      \"action\": \"drink\",\n      \"rationale\": \"The cylindrical shape is suitable for holding liquids, and the handle allows for a comfortable grip while drinking.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The cylindrical shape and handle make it easy to pour the contents of the mug.\"\n    },\n    {\n      \"action\": \"carry\",\n      \"rationale\": \"The handle allows the mug to be easily carried from one place to another.\"\n    },\n    {\n      \"action\": \"set down\",\n      \"rationale\": \"The flat bottom of the mug allows it to be placed on a surface without rolling.\"\n    },\n    {\n      \"action\": \"clean\",\n      \"rationale\": \"The smooth surface of the mug can be wiped clean with a cloth.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The object has a cylindrical shape with a handle, typical of a mug.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is designed for a hand to grip, allowing the user to hold the mug."
+      },
+      {
+        "action": "drink",
+        "rationale": "The cylindrical shape is suitable for holding liquids, and the handle allows for a comfortable grip while drinking."
+      },
+      {
+        "action": "pour",
+        "rationale": "The cylindrical shape and handle make it easy to pour the contents of the mug."
+      },
+      {
+        "action": "carry",
+        "rationale": "The handle allows the mug to be easily carried from one place to another."
+      },
+      {
+        "action": "set down",
+        "rationale": "The flat bottom of the mug allows it to be placed on a surface without rolling."
+      },
+      {
+        "action": "clean",
+        "rationale": "The smooth surface of the mug can be wiped clean with a cloth."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.7,
+  "time": "2026-11-19 18:22:24"
+}

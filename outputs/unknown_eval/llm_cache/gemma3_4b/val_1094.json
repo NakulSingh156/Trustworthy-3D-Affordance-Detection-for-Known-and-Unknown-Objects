@@ -1,0 +1,37 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"cube\",\"summary\":\"The rendering shows a cube-like object with a relatively uniform density of points, suggesting a solid, geometric shape. The views confirm a regular, boxy form.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The robot could grasp the cube's flat faces to manipulate it.\"},{\"action\":\"lift\",\"rationale\":\"The robot could lift the cube using its grasping appendages.\"},{\"action\":\"move\",\"rationale\":\"The robot could move the cube across a surface.\"},{\"action\":\"support\",\"rationale\":\"The robot could support the cube by placing it on a surface.\"},{\"action\":\"lay on\",\"rationale\":\"The robot could lay the cube on a surface.\"}]}",
+  "response": {
+    "object_type": "cube",
+    "summary": "The rendering shows a cube-like object with a relatively uniform density of points, suggesting a solid, geometric shape. The views confirm a regular, boxy form.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The robot could grasp the cube's flat faces to manipulate it."
+      },
+      {
+        "action": "lift",
+        "rationale": "The robot could lift the cube using its grasping appendages."
+      },
+      {
+        "action": "move",
+        "rationale": "The robot could move the cube across a surface."
+      },
+      {
+        "action": "support",
+        "rationale": "The robot could support the cube by placing it on a surface."
+      },
+      {
+        "action": "lay on",
+        "rationale": "The robot could lay the cube on a surface."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.9,
+  "time": "2026-11-26 07:43:38"
+}

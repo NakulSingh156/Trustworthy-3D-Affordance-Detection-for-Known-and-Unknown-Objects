@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bottle\",\"summary\":\"The rendering shows a typical plastic water bottle with a cylindrical body and a cap. The views confirm this shape and the presence of a spout/opening at the top.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The bottle's shape is suitable for gripping with a robotic hand.\",\"probability\":0.8}, {\"action\":\"Lift\",\"rationale\":\"The bottle's weight and shape allow for lifting.\",\"probability\":0.9}, {\"action\":\"Rotate\",\"rationale\":\"The cylindrical shape allows for rotation around the central axis.\",\"probability\":0.7}, {\"action\":\"Pour\",\"rationale\":\"The bottle's opening and shape are suitable for pouring liquid.\",\"probability\":0.6}, {\"action\":\"Cap\",\"rationale\":\"The cap is designed to be closed onto the bottle opening.\",\"probability\":0.5}, {\"action\":\"Detect\",\"rationale\":\"The robot could detect the bottle's presence and dimensions.\",\"probability\":0.9}]}",
+  "response": {
+    "object_type": "Bottle",
+    "summary": "The rendering shows a typical plastic water bottle with a cylindrical body and a cap. The views confirm this shape and the presence of a spout/opening at the top.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The bottle's shape is suitable for gripping with a robotic hand.",
+        "probability": 0.8
+      },
+      {
+        "action": "Lift",
+        "rationale": "The bottle's weight and shape allow for lifting.",
+        "probability": 0.9
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The cylindrical shape allows for rotation around the central axis.",
+        "probability": 0.7
+      },
+      {
+        "action": "Pour",
+        "rationale": "The bottle's opening and shape are suitable for pouring liquid.",
+        "probability": 0.6
+      },
+      {
+        "action": "Cap",
+        "rationale": "The cap is designed to be closed onto the bottle opening.",
+        "probability": 0.5
+      },
+      {
+        "action": "Detect",
+        "rationale": "The robot could detect the bottle's presence and dimensions.",
+        "probability": 0.9
+      }
+    ]
+  },
+  "seconds": 10.3,
+  "time": "2026-11-19 17:05:13"
+}

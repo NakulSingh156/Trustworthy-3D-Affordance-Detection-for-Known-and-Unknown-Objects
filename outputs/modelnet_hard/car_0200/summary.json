@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/car_0200.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "car",
+  "llm_summary": "The rendering shows a vehicle with a distinct body shape, wheels, and a recognizable automotive profile across the four views.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Front view - ability to grasp the body of the car",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Side view - ability to lift the car",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Top view - ability to contain the car",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "move",
+      "rationale": "3/4 view - ability to move the car",
+      "mapped_to": "move",
+      "resolved_to": "move"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "Front view - ability to push the car",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Side view - ability to support the car",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "contain",
+    "move",
+    "push",
+    "support"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

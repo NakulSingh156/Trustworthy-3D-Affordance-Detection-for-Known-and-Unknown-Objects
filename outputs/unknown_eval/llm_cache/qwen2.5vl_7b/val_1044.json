@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"can\",\n  \"summary\": \"The object has a cylindrical shape with a circular top and bottom, typical of beverage cans.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top and bottom circular parts are suitable for gripping.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The can's cylindrical shape allows it to be lifted.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The top part appears to be hinged, suggesting it can be opened.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The can's design is commonly used for product display in stores.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The can's cylindrical shape can be pushed into a container or box.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The can can be pulled out of a container or box.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "can",
+    "summary": "The object has a cylindrical shape with a circular top and bottom, typical of beverage cans.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top and bottom circular parts are suitable for gripping."
+      },
+      {
+        "action": "lift",
+        "rationale": "The can's cylindrical shape allows it to be lifted."
+      },
+      {
+        "action": "open",
+        "rationale": "The top part appears to be hinged, suggesting it can be opened."
+      },
+      {
+        "action": "display",
+        "rationale": "The can's design is commonly used for product display in stores."
+      },
+      {
+        "action": "push",
+        "rationale": "The can's cylindrical shape can be pushed into a container or box."
+      },
+      {
+        "action": "pull",
+        "rationale": "The can can be pulled out of a container or box."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.9,
+  "time": "2026-11-19 17:29:39"
+}

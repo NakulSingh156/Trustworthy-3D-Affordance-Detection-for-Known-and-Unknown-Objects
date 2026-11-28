@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bowl\",\n  \"summary\": \"The point-cloud rendering shows a bowl-like shape with a wide opening and a narrower base, consistent with a bowl's structure.\",\n  \"affordances\": [\n    {\n      \"action\": \"pick up\",\n      \"rationale\": \"The bowl's wide opening allows it to be held and lifted, which is a common action for a bowl.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The bowl's shape allows it to be tilted to pour or pour out its contents.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The bowl's circular base allows it to be rotated for different angles or to pour out its contents.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The bowl's shape suggests it could be stacked with other bowls for storage or display.\"\n    },\n    {\n      \"action\": \"clean\",\n      \"rationale\": \"The bowl's wide opening allows it to be cleaned easily with a brush or sponge.\"\n    },\n    {\n      \"action\": \"serve\",\n      \"rationale\": \"The bowl's shape is suitable for serving food or drinks, as it can hold and present items in a visually appealing manner.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bowl",
+    "summary": "The point-cloud rendering shows a bowl-like shape with a wide opening and a narrower base, consistent with a bowl's structure.",
+    "affordances": [
+      {
+        "action": "pick up",
+        "rationale": "The bowl's wide opening allows it to be held and lifted, which is a common action for a bowl."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The bowl's shape allows it to be tilted to pour or pour out its contents."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The bowl's circular base allows it to be rotated for different angles or to pour out its contents."
+      },
+      {
+        "action": "stack",
+        "rationale": "The bowl's shape suggests it could be stacked with other bowls for storage or display."
+      },
+      {
+        "action": "clean",
+        "rationale": "The bowl's wide opening allows it to be cleaned easily with a brush or sponge."
+      },
+      {
+        "action": "serve",
+        "rationale": "The bowl's shape is suitable for serving food or drinks, as it can hold and present items in a visually appealing manner."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.8,
+  "time": "2026-11-19 18:00:42"
+}

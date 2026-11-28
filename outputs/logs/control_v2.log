@@ -1,0 +1,30 @@
+
+==================================================================
+  baseline_1024   (epoch 23, 800 val shapes)
+==================================================================
+  proposed actions: 2,079,705   precision: 0.0694
+
+  AUROC for predicting a FALSE POSITIVE among proposed actions
+  (0.5 = useless; higher = better at spotting the model's own errors)
+    low-prob   (1-p)     0.8365
+    entropy              0.8131
+    margin     -(p-t)    0.7007
+
+==================================================================
+  twopath_v2_1024   (epoch 16, 800 val shapes)
+==================================================================
+  proposed actions: 2,322,748   precision: 0.0621
+
+  AUROC for predicting a FALSE POSITIVE among proposed actions
+  (0.5 = useless; higher = better at spotting the model's own errors)
+    low-prob   (1-p)     0.8621
+    entropy              0.8060
+    margin     -(p-t)    0.7031
+    disagreement         0.6613  <-- OURS
+
+  logistic probe (held-out half) — does disagreement ADD to confidence?
+    p only               0.8634
+    disagreement only    0.6618
+    p + disagreement     0.8630
+
+[saved] outputs/logs/uncertainty_control.json

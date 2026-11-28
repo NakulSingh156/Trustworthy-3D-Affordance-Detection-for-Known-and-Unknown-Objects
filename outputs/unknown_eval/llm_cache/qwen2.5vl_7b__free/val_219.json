@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"saw\",\n  \"summary\": \"The object has a blade with teeth and a handle, typical of a saw.\",\n  \"affordances\": [\n    {\n      \"action\": \"cut wood\",\n      \"rationale\": \"The blade with teeth is designed to cut through materials like wood.\"\n    },\n    {\n      \"action\": \"trim\",\n      \"rationale\": \"The saw can be used to trim edges or shapes in wood.\"\n    },\n    {\n      \"action\": \"pruning\",\n      \"rationale\": \"The saw can be used for pruning branches or small trees.\"\n    },\n    {\n      \"action\": \"carving\",\n      \"rationale\": \"The saw can be used for detailed carving in wood.\"\n    },\n    {\n      \"action\": \"cutting\",\n      \"rationale\": \"The saw can be used for general cutting tasks in wood.\"\n    },\n    {\n      \"action\": \"sawing\",\n      \"rationale\": \"The saw can be used for sawing through wood.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "saw",
+    "summary": "The object has a blade with teeth and a handle, typical of a saw.",
+    "affordances": [
+      {
+        "action": "cut wood",
+        "rationale": "The blade with teeth is designed to cut through materials like wood."
+      },
+      {
+        "action": "trim",
+        "rationale": "The saw can be used to trim edges or shapes in wood."
+      },
+      {
+        "action": "pruning",
+        "rationale": "The saw can be used for pruning branches or small trees."
+      },
+      {
+        "action": "carving",
+        "rationale": "The saw can be used for detailed carving in wood."
+      },
+      {
+        "action": "cutting",
+        "rationale": "The saw can be used for general cutting tasks in wood."
+      },
+      {
+        "action": "sawing",
+        "rationale": "The saw can be used for sawing through wood."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.7,
+  "time": "2026-11-19 17:50:30"
+}

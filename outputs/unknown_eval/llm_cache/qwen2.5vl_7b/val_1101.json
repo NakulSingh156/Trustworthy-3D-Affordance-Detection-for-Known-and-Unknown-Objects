@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"box\",\n  \"summary\": \"The object has a rectangular shape with a flat top and sides, typical of a box.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface that could be used to hold or carry the object.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The object has a defined top surface, which could be used to lift it.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The side view suggests the object might have a lid or a hinged top, which could be opened.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows a clear front face, which could be used to display the contents of the box.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The object has a defined front face, which could be used to push it into a container or onto a surface.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The object has a defined front face, which could be used to pull it out of a container or off a surface.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "box",
+    "summary": "The object has a rectangular shape with a flat top and sides, typical of a box.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface that could be used to hold or carry the object."
+      },
+      {
+        "action": "lift",
+        "rationale": "The object has a defined top surface, which could be used to lift it."
+      },
+      {
+        "action": "open",
+        "rationale": "The side view suggests the object might have a lid or a hinged top, which could be opened."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows a clear front face, which could be used to display the contents of the box."
+      },
+      {
+        "action": "push",
+        "rationale": "The object has a defined front face, which could be used to push it into a container or onto a surface."
+      },
+      {
+        "action": "pull",
+        "rationale": "The object has a defined front face, which could be used to pull it out of a container or off a surface."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.1,
+  "time": "2026-11-26 08:56:24"
+}

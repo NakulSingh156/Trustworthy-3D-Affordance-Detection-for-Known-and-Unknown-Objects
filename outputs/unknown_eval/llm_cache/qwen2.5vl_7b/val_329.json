@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"hanger\",\n  \"summary\": \"The object has a curved shape with a hook at the end, typical of a hanger used for clothing.\",\n  \"affordances\": [\n    {\n      \"action\": \"hang\",\n      \"rationale\": \"The curved shape and hook are designed to hang clothing.\"\n    },\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The hook can be used to grasp and hang items.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The curved shape can support the weight of hanging clothes.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The hanger can be used to display clothes in a closet or store.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The hanger can be moved to different locations within a closet or store.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The hanger can be pulled out of a closet or store.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "hanger",
+    "summary": "The object has a curved shape with a hook at the end, typical of a hanger used for clothing.",
+    "affordances": [
+      {
+        "action": "hang",
+        "rationale": "The curved shape and hook are designed to hang clothing."
+      },
+      {
+        "action": "grasp",
+        "rationale": "The hook can be used to grasp and hang items."
+      },
+      {
+        "action": "support",
+        "rationale": "The curved shape can support the weight of hanging clothes."
+      },
+      {
+        "action": "display",
+        "rationale": "The hanger can be used to display clothes in a closet or store."
+      },
+      {
+        "action": "move",
+        "rationale": "The hanger can be moved to different locations within a closet or store."
+      },
+      {
+        "action": "pull",
+        "rationale": "The hanger can be pulled out of a closet or store."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.2,
+  "time": "2026-11-26 08:15:37"
+}

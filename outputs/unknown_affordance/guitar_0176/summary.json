@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/demo/guitar_0176.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "guitar",
+  "llm_summary": "The rendering shows a guitar from multiple angles, including a 3/4 view, confirming it is a guitar.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle the body of the guitar",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Raise the guitar",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "Press the strings",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Support the neck",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Lay the guitar on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Contain the guitar in a case",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "press",
+    "support",
+    "lay on",
+    "contain"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_base",
+    "baseline_base"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

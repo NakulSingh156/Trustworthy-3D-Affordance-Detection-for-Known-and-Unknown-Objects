@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"ring\",\n  \"summary\": \"The object is circular with a hollow center, typical of a ring. The varying density suggests it is a solid object.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The circular shape and hollow center are common features of rings, which are often worn on fingers.\"\n    },\n    {\n      \"action\": \"wear\",\n      \"rationale\": \"Rings are typically worn on fingers, and the object's shape and size suggest it could be a piece of jewelry.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"A robot could display the ring in a jewelry store or at an exhibition.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The object's circular shape and hollow center could be used to push or apply pressure to other objects.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The object's circular shape and hollow center could be used to pull or extract objects from a container.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The object's circular shape and hollow center could be used to cut or slice through other materials.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "ring",
+    "summary": "The object is circular with a hollow center, typical of a ring. The varying density suggests it is a solid object.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The circular shape and hollow center are common features of rings, which are often worn on fingers."
+      },
+      {
+        "action": "wear",
+        "rationale": "Rings are typically worn on fingers, and the object's shape and size suggest it could be a piece of jewelry."
+      },
+      {
+        "action": "display",
+        "rationale": "A robot could display the ring in a jewelry store or at an exhibition."
+      },
+      {
+        "action": "push",
+        "rationale": "The object's circular shape and hollow center could be used to push or apply pressure to other objects."
+      },
+      {
+        "action": "pull",
+        "rationale": "The object's circular shape and hollow center could be used to pull or extract objects from a container."
+      },
+      {
+        "action": "cut",
+        "rationale": "The object's circular shape and hollow center could be used to cut or slice through other materials."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.1,
+  "time": "2026-11-19 18:38:39"
+}

@@ -1,0 +1,42 @@
+{
+  "llm_object": "mug",
+  "supported": [
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 37.63,
+      "verdict": "Conditionally Trusted",
+      "n_points": 170
+    },
+    {
+      "label": "\u201cpour\u201d",
+      "source": "open vocabulary",
+      "llm_word": "pour",
+      "trust": 37.63,
+      "verdict": "Conditionally Trusted",
+      "n_points": 170
+    },
+    {
+      "label": "contain",
+      "source": "mapped",
+      "llm_word": "contain",
+      "trust": 43.49,
+      "verdict": "Conditionally Trusted",
+      "n_points": 47
+    },
+    {
+      "label": "\u201ccontain\u201d",
+      "source": "open vocabulary",
+      "llm_word": "contain",
+      "trust": 38.66,
+      "verdict": "Conditionally Trusted",
+      "n_points": 47
+    }
+  ],
+  "scan_supported_without_llm": [
+    "contain",
+    "pourable"
+  ]
+}
+[saved] outputs/live_demo/20261119_190556/cup_0091/ (views.png, affordance_map.png, explanations.txt, summary.json)

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"mug\",\n  \"summary\": \"The point-cloud rendering shows a cylindrical shape with a handle, typical of a mug.\",\n  \"affordances\": [\n    {\n      \"action\": \"drink\",\n      \"rationale\": \"The top view shows an opening, which is where liquid would be poured into the mug.\"\n    },\n    {\n      \"action\": \"hold\",\n      \"rationale\": \"The handle on the side view suggests it is designed to be held.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The three-quarter view shows the mug from a slightly angled perspective, indicating it can be rotated.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The top view shows the opening, which can be tilted to pour the contents.\"\n    },\n    {\n      \"action\": \"clean\",\n      \"rationale\": \"The cylindrical shape and smooth surface suggest it can be cleaned with a cloth.\"\n    },\n    {\n      \"action\": \"carry\",\n      \"rationale\": \"The handle and the shape suggest it can be carried easily.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The point-cloud rendering shows a cylindrical shape with a handle, typical of a mug.",
+    "affordances": [
+      {
+        "action": "drink",
+        "rationale": "The top view shows an opening, which is where liquid would be poured into the mug."
+      },
+      {
+        "action": "hold",
+        "rationale": "The handle on the side view suggests it is designed to be held."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The three-quarter view shows the mug from a slightly angled perspective, indicating it can be rotated."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The top view shows the opening, which can be tilted to pour the contents."
+      },
+      {
+        "action": "clean",
+        "rationale": "The cylindrical shape and smooth surface suggest it can be cleaned with a cloth."
+      },
+      {
+        "action": "carry",
+        "rationale": "The handle and the shape suggest it can be carried easily."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.6,
+  "time": "2026-11-19 18:25:29"
+}

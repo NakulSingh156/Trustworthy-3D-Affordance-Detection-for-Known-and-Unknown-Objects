@@ -1,0 +1,29 @@
+{
+  "llm_object": "vase",
+  "supported": [
+    {
+      "label": "contain",
+      "source": "mapped",
+      "llm_word": "contain",
+      "trust": 44.96,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 68
+    },
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 46.18,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 245
+    }
+  ],
+  "scan_supported_without_llm": [
+    "contain",
+    "wrap_grasp",
+    "pourable"
+  ]
+}
+[saved] outputs/unknown_affordance_base/bowl_0074/ (views.png, affordance_map.png, explanations.txt, summary.json)

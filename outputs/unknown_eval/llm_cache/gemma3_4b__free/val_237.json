@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"pen\",\"summary\":\"The rendering shows a typical pen with a cylindrical barrel and a pointed tip, consistent with a writing instrument.\",\"affordances\":[{\"action\":\"pick up\",\"rationale\":\"The barrel and tip are suitable for grasping and holding.\",\"weight\":\"barrel\"}, {\"action\":\"extend\",\"rationale\":\"The barrel can be extended to write.\",\"weight\":\"barrel\"}, {\"action\":\"point\",\"rationale\":\"The tip is designed for pointing and directing.\",\"weight\":\"tip\"}, {\"action\":\"press\",\"rationale\":\"The tip can be pressed against a surface to apply ink.\",\"weight\":\"tip\"}, {\"action\":\"rotate\",\"rationale\":\"The barrel can be rotated to control ink flow.\",\"weight\":\"barrel\"}, {\"action\":\"place\",\"rationale\":\"The pen can be placed on a surface.\",\"weight\":\"barrel\"}]}",
+  "response": {
+    "object_type": "pen",
+    "summary": "The rendering shows a typical pen with a cylindrical barrel and a pointed tip, consistent with a writing instrument.",
+    "affordances": [
+      {
+        "action": "pick up",
+        "rationale": "The barrel and tip are suitable for grasping and holding.",
+        "weight": "barrel"
+      },
+      {
+        "action": "extend",
+        "rationale": "The barrel can be extended to write.",
+        "weight": "barrel"
+      },
+      {
+        "action": "point",
+        "rationale": "The tip is designed for pointing and directing.",
+        "weight": "tip"
+      },
+      {
+        "action": "press",
+        "rationale": "The tip can be pressed against a surface to apply ink.",
+        "weight": "tip"
+      },
+      {
+        "action": "rotate",
+        "rationale": "The barrel can be rotated to control ink flow.",
+        "weight": "barrel"
+      },
+      {
+        "action": "place",
+        "rationale": "The pen can be placed on a surface.",
+        "weight": "barrel"
+      }
+    ]
+  },
+  "seconds": 9.6,
+  "time": "2026-11-19 16:52:21"
+}

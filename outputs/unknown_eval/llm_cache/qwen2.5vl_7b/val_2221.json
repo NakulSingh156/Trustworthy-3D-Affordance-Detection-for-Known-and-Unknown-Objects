@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"laptop\",\n  \"summary\": \"The point-cloud rendering shows a rectangular shape with a screen and keyboard, typical of a laptop.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface that could be held by a robot's hand.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The front view shows a screen and keyboard, which can be opened.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows the screen, which can be used to display content.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The side view shows the laptop standing upright, which can be supported.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The side view shows the laptop can be lifted off a surface.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The 3/4 view shows the laptop can be moved from one location to another.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "laptop",
+    "summary": "The point-cloud rendering shows a rectangular shape with a screen and keyboard, typical of a laptop.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface that could be held by a robot's hand."
+      },
+      {
+        "action": "open",
+        "rationale": "The front view shows a screen and keyboard, which can be opened."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows the screen, which can be used to display content."
+      },
+      {
+        "action": "support",
+        "rationale": "The side view shows the laptop standing upright, which can be supported."
+      },
+      {
+        "action": "lift",
+        "rationale": "The side view shows the laptop can be lifted off a surface."
+      },
+      {
+        "action": "move",
+        "rationale": "The 3/4 view shows the laptop can be moved from one location to another."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.7,
+  "time": "2026-11-26 09:00:35"
+}

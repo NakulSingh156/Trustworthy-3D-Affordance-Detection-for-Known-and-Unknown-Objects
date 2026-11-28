@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bowl\",\n  \"summary\": \"The point-cloud rendering shows a bowl shape with a shallow depth and a wide opening, typical of a bowl.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a circular opening, which is a common feature for a bowl to be held or grasped.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The bowl shape suggests it can hold objects, such as food or other items.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The bowl shape allows it to be lifted or moved from one place to another.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bowl shape is suitable for displaying items, such as flowers or decorative objects.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The shallow depth and wide opening can support small objects or items placed inside.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The bowl shape is commonly used for pouring liquids or powders.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bowl",
+    "summary": "The point-cloud rendering shows a bowl shape with a shallow depth and a wide opening, typical of a bowl.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a circular opening, which is a common feature for a bowl to be held or grasped."
+      },
+      {
+        "action": "contain",
+        "rationale": "The bowl shape suggests it can hold objects, such as food or other items."
+      },
+      {
+        "action": "lift",
+        "rationale": "The bowl shape allows it to be lifted or moved from one place to another."
+      },
+      {
+        "action": "display",
+        "rationale": "The bowl shape is suitable for displaying items, such as flowers or decorative objects."
+      },
+      {
+        "action": "support",
+        "rationale": "The shallow depth and wide opening can support small objects or items placed inside."
+      },
+      {
+        "action": "pour",
+        "rationale": "The bowl shape is commonly used for pouring liquids or powders."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.0,
+  "time": "2026-11-19 17:27:40"
+}

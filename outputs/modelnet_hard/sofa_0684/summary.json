@@ -1,0 +1,54 @@
+{
+  "input": "data/raw/modelnet40/hard/sofa_0684.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Bench",
+  "llm_summary": "The rendering shows a bench with a backrest and a seat, consistent with a typical outdoor or indoor seating fixture.",
+  "llm_actions": [
+    {
+      "llm_action": "sit on",
+      "rationale": "The seat and backrest are designed for sitting.",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The backrest provides a surface to lean against.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The robot could grasp the edge of the bench to stabilize it.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The robot could lift the bench to move it.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The seat is designed for lying down.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "sit on",
+    "support",
+    "grasp",
+    "lift",
+    "lay on"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

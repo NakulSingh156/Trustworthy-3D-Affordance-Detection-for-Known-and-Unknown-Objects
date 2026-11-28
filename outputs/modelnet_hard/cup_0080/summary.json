@@ -1,0 +1,81 @@
+{
+  "input": "data/raw/modelnet40/hard/cup_0080.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "mug",
+  "llm_summary": "The rendering shows a cylindrical object with a handle, consistent with a mug. The views confirm the basic shape and features.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle - for gripping and lifting",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Body - for raising the mug",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "pour",
+      "rationale": "Top - for dispensing liquid",
+      "mapped_to": "pourable",
+      "resolved_to": "pourable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Body - for holding liquid",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Top - for placing the mug on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Handle - for providing stability",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    }
+  ],
+  "supported": [
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 46.65,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 175
+    },
+    {
+      "label": "contain",
+      "source": "mapped",
+      "llm_word": "contain",
+      "trust": 44.28,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 57
+    }
+  ],
+  "deferred": [
+    "grasp",
+    "lift",
+    "lay on",
+    "support"
+  ],
+  "scan_supported_without_llm": [
+    "contain",
+    "pourable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

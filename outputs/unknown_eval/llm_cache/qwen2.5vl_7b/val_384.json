@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"box\",\n  \"summary\": \"The object has a rectangular shape with a flat top and bottom, and a consistent depth, suggesting it is a box.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface that could be used to hold or grasp the object.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The object appears to have a uniform depth, making it suitable for lifting and moving.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The top view shows a flat surface that could be opened or closed, suggesting it might be a container.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The object's shape and depth suggest it could be used to contain smaller items.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The object's flat top and bottom could be used to support other objects.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object's uniform shape and flat surfaces make it suitable for display purposes.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "box",
+    "summary": "The object has a rectangular shape with a flat top and bottom, and a consistent depth, suggesting it is a box.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface that could be used to hold or grasp the object."
+      },
+      {
+        "action": "lift",
+        "rationale": "The object appears to have a uniform depth, making it suitable for lifting and moving."
+      },
+      {
+        "action": "open",
+        "rationale": "The top view shows a flat surface that could be opened or closed, suggesting it might be a container."
+      },
+      {
+        "action": "contain",
+        "rationale": "The object's shape and depth suggest it could be used to contain smaller items."
+      },
+      {
+        "action": "support",
+        "rationale": "The object's flat top and bottom could be used to support other objects."
+      },
+      {
+        "action": "display",
+        "rationale": "The object's uniform shape and flat surfaces make it suitable for display purposes."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.5,
+  "time": "2026-11-26 08:34:09"
+}

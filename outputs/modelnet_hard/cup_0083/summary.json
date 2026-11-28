@@ -1,0 +1,90 @@
+{
+  "input": "data/raw/modelnet40/hard/cup_0083.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Cup",
+  "llm_summary": "The rendering shows a cup with a prominent circular base and a rounded body, consistent with a drinking vessel.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Hand - to pick up the cup",
+      "mapped_to": "grasp",
+      "resolved_to": "wrap_grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Arm - to raise the cup",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "pour",
+      "rationale": "Spout - to dispense liquid",
+      "mapped_to": "pourable",
+      "resolved_to": "pourable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Body - to hold liquid",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Base - to rest on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Handle - to provide stability",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    }
+  ],
+  "supported": [
+    {
+      "label": "wrap grasp",
+      "source": "mapped",
+      "llm_word": "grasp",
+      "trust": 42.49,
+      "verdict": "Conditionally Trusted",
+      "note": "LLM said 'grasp' \u2192 wrap grasp (grasp family)",
+      "n_points": 845
+    },
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 46.0,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 258
+    },
+    {
+      "label": "contain",
+      "source": "mapped",
+      "llm_word": "contain",
+      "trust": 51.41,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 185
+    }
+  ],
+  "deferred": [
+    "lift",
+    "lay on",
+    "support"
+  ],
+  "scan_supported_without_llm": [
+    "contain",
+    "wrap_grasp",
+    "pourable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

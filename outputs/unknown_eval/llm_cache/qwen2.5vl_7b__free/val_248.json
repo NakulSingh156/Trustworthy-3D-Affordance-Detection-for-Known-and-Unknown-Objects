@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"sphere\",\n  \"summary\": \"The object appears to be a sphere due to its uniform shape and the way light is distributed, which is typical for spherical objects.\",\n  \"affordances\": [\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The three-quarter view shows the object's spherical shape, indicating it could be rotated in any direction.\"\n    },\n    {\n      \"action\": \"translate\",\n      \"rationale\": \"The object's spherical shape suggests it could be moved in any direction without obstruction.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The object's spherical shape allows it to be tilted in any direction, which is a common action for spherical objects.\"\n    },\n    {\n      \"action\": \"scale\",\n      \"rationale\": \"The object's uniform shape suggests it could be scaled up or down, maintaining its spherical form.\"\n    },\n    {\n      \"action\": \"reflect\",\n      \"rationale\": \"The object's reflective surface (indicated by the light distribution) suggests it could be used as a mirror.\"\n    },\n    {\n      \"action\": \"paint\",\n      \"rationale\": \"The object's surface is uniform, making it suitable for painting or coating with a consistent color.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "sphere",
+    "summary": "The object appears to be a sphere due to its uniform shape and the way light is distributed, which is typical for spherical objects.",
+    "affordances": [
+      {
+        "action": "rotate",
+        "rationale": "The three-quarter view shows the object's spherical shape, indicating it could be rotated in any direction."
+      },
+      {
+        "action": "translate",
+        "rationale": "The object's spherical shape suggests it could be moved in any direction without obstruction."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The object's spherical shape allows it to be tilted in any direction, which is a common action for spherical objects."
+      },
+      {
+        "action": "scale",
+        "rationale": "The object's uniform shape suggests it could be scaled up or down, maintaining its spherical form."
+      },
+      {
+        "action": "reflect",
+        "rationale": "The object's reflective surface (indicated by the light distribution) suggests it could be used as a mirror."
+      },
+      {
+        "action": "paint",
+        "rationale": "The object's surface is uniform, making it suitable for painting or coating with a consistent color."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.0,
+  "time": "2026-11-19 18:00:00"
+}

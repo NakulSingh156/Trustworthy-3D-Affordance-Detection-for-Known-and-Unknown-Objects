@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"hook\",\n  \"summary\": \"The object has a curved shape with a loop at the end, typical of a hook used for hanging items.\",\n  \"affordances\": [\n    {\n      \"action\": \"hang\",\n      \"rationale\": \"The loop at the end is designed to hook onto something, allowing the object to be hung.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The curved shape can support the weight of small objects or items, making it suitable for hanging lightweight items.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The hook can be used to display items, such as jewelry or small tools, by hanging them from the loop.\"\n    },\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The loop can be used to grasp or hold small objects, making it useful for picking up items.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The curved shape can be used to pull or lift objects, especially if the object is attached to a rope or string.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The hook can be used to push or guide objects into a specific position, such as hanging a coat or bag.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "hook",
+    "summary": "The object has a curved shape with a loop at the end, typical of a hook used for hanging items.",
+    "affordances": [
+      {
+        "action": "hang",
+        "rationale": "The loop at the end is designed to hook onto something, allowing the object to be hung."
+      },
+      {
+        "action": "support",
+        "rationale": "The curved shape can support the weight of small objects or items, making it suitable for hanging lightweight items."
+      },
+      {
+        "action": "display",
+        "rationale": "The hook can be used to display items, such as jewelry or small tools, by hanging them from the loop."
+      },
+      {
+        "action": "grasp",
+        "rationale": "The loop can be used to grasp or hold small objects, making it useful for picking up items."
+      },
+      {
+        "action": "pull",
+        "rationale": "The curved shape can be used to pull or lift objects, especially if the object is attached to a rope or string."
+      },
+      {
+        "action": "push",
+        "rationale": "The hook can be used to push or guide objects into a specific position, such as hanging a coat or bag."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.2,
+  "time": "2026-11-26 08:12:11"
+}

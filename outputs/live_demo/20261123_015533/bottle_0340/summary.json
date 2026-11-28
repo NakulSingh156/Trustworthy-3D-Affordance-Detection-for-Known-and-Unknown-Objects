@@ -1,0 +1,81 @@
+{
+  "input": "data/raw/modelnet40/demo_extra/bottle_0340.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local) \u2014 saved answer",
+  "llm_object": "bottle",
+  "llm_summary": "The rendering shows a typical bottle shape with a cylindrical body and a cap.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "The overall shape is suitable for grasping with a gripper.",
+      "mapped_to": "grasp",
+      "resolved_to": "wrap_grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The bottle's shape is conducive to lifting.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "open",
+      "rationale": "The cap is a feature that could be opened.",
+      "mapped_to": "openable",
+      "resolved_to": "openable"
+    },
+    {
+      "llm_action": "pour",
+      "rationale": "The bottle's shape is suitable for pouring liquid.",
+      "mapped_to": "pourable",
+      "resolved_to": "pourable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The bottle is designed to contain liquid.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The bottle can be placed on a surface.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    }
+  ],
+  "supported": [
+    {
+      "label": "wrap grasp",
+      "source": "mapped",
+      "llm_word": "grasp",
+      "trust": 34.65,
+      "verdict": "Conditionally Trusted",
+      "note": "LLM said 'grasp' \u2192 wrap grasp (grasp family)",
+      "n_points": 274
+    },
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 38.13,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 56
+    }
+  ],
+  "deferred": [
+    "lift",
+    "open",
+    "contain",
+    "lay on"
+  ],
+  "scan_supported_without_llm": [
+    "wrap_grasp",
+    "pourable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_base",
+    "baseline_base"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

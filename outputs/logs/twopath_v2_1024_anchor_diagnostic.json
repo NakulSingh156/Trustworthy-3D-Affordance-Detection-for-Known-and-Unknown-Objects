@@ -1,0 +1,98 @@
+{
+  "epoch": 16,
+  "anchor_drift": 0.3314122259616852,
+  "structure_correlation": 0.028746492616448655,
+  "neighbours_kept": 3,
+  "neighbours": [
+    {
+      "affordance": "grasp",
+      "original": "wrap_grasp",
+      "adapted": "wear"
+    },
+    {
+      "affordance": "contain",
+      "original": "displaY",
+      "adapted": "wrap_grasp"
+    },
+    {
+      "affordance": "lift",
+      "original": "layable",
+      "adapted": "stab"
+    },
+    {
+      "affordance": "openable",
+      "original": "displaY",
+      "adapted": "pull"
+    },
+    {
+      "affordance": "layable",
+      "original": "sittable",
+      "adapted": "cut"
+    },
+    {
+      "affordance": "sittable",
+      "original": "layable",
+      "adapted": "lift"
+    },
+    {
+      "affordance": "support",
+      "original": "displaY",
+      "adapted": "sittable"
+    },
+    {
+      "affordance": "wrap_grasp",
+      "original": "grasp",
+      "adapted": "pourable"
+    },
+    {
+      "affordance": "pourable",
+      "original": "pushable",
+      "adapted": "wrap_grasp"
+    },
+    {
+      "affordance": "move",
+      "original": "contain",
+      "adapted": "support"
+    },
+    {
+      "affordance": "displaY",
+      "original": "support",
+      "adapted": "pull"
+    },
+    {
+      "affordance": "pushable",
+      "original": "pull",
+      "adapted": "pull"
+    },
+    {
+      "affordance": "pull",
+      "original": "pushable",
+      "adapted": "pushable"
+    },
+    {
+      "affordance": "listen",
+      "original": "layable",
+      "adapted": "lift"
+    },
+    {
+      "affordance": "wear",
+      "original": "listen",
+      "adapted": "grasp"
+    },
+    {
+      "affordance": "press",
+      "original": "listen",
+      "adapted": "stab"
+    },
+    {
+      "affordance": "cut",
+      "original": "stab",
+      "adapted": "stab"
+    },
+    {
+      "affordance": "stab",
+      "original": "sittable",
+      "adapted": "cut"
+    }
+  ]
+}

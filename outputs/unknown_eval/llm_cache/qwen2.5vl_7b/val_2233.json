@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"L-shaped bracket\",\n  \"summary\": \"The object has a distinct L-shape with a flat top and a vertical leg, typical of brackets used in construction or as supports.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The flat top can be held and manipulated, allowing for gripping.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The vertical leg can be used to support a surface or another object.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The object can be lifted and moved to different locations.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object can be shown to others, possibly for demonstration or inspection.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The object can be pushed into place or against another object.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The object can be pulled out of a position or removed from a surface.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "L-shaped bracket",
+    "summary": "The object has a distinct L-shape with a flat top and a vertical leg, typical of brackets used in construction or as supports.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The flat top can be held and manipulated, allowing for gripping."
+      },
+      {
+        "action": "support",
+        "rationale": "The vertical leg can be used to support a surface or another object."
+      },
+      {
+        "action": "lift",
+        "rationale": "The object can be lifted and moved to different locations."
+      },
+      {
+        "action": "display",
+        "rationale": "The object can be shown to others, possibly for demonstration or inspection."
+      },
+      {
+        "action": "push",
+        "rationale": "The object can be pushed into place or against another object."
+      },
+      {
+        "action": "pull",
+        "rationale": "The object can be pulled out of a position or removed from a surface."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.8,
+  "time": "2026-11-26 09:04:42"
+}

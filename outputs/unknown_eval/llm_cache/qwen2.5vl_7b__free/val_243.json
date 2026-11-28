@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"knife\",\n  \"summary\": \"The object has a long, narrow shape with a handle, typical of a knife. The side view shows a blade and handle, and the front view shows the blade's edge.\",\n  \"affordances\": [\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The long, sharp edge is characteristic of a knife, which is used for cutting.\"\n    },\n    {\n      \"action\": \"slice\",\n      \"rationale\": \"The knife's blade is designed to slice through materials, making it suitable for this action.\"\n    },\n    {\n      \"action\": \"chop\",\n      \"rationale\": \"The knife's shape allows it to effectively chop through various materials.\"\n    },\n    {\n      \"action\": \"shred\",\n      \"rationale\": \"The knife can be used to shred or tear materials with its sharp edge.\"\n    },\n    {\n      \"action\": \"pry\",\n      \"rationale\": \"The knife's handle and blade can be used to pry open objects or surfaces.\"\n    },\n    {\n      \"action\": \"stab\",\n      \"rationale\": \"The knife's pointed tip can be used to stab or pierce materials.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "knife",
+    "summary": "The object has a long, narrow shape with a handle, typical of a knife. The side view shows a blade and handle, and the front view shows the blade's edge.",
+    "affordances": [
+      {
+        "action": "cut",
+        "rationale": "The long, sharp edge is characteristic of a knife, which is used for cutting."
+      },
+      {
+        "action": "slice",
+        "rationale": "The knife's blade is designed to slice through materials, making it suitable for this action."
+      },
+      {
+        "action": "chop",
+        "rationale": "The knife's shape allows it to effectively chop through various materials."
+      },
+      {
+        "action": "shred",
+        "rationale": "The knife can be used to shred or tear materials with its sharp edge."
+      },
+      {
+        "action": "pry",
+        "rationale": "The knife's handle and blade can be used to pry open objects or surfaces."
+      },
+      {
+        "action": "stab",
+        "rationale": "The knife's pointed tip can be used to stab or pierce materials."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.3,
+  "time": "2026-11-19 17:58:20"
+}

@@ -1,0 +1,47 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"mug\",\"summary\":\"The image shows a mug rendered as a point cloud, with distinct views illustrating its shape and handle.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - the robot can grasp the handle to lift or move the mug.\",\"support\":\"Handle\"}, {\"action\":\"lift\",\"rationale\":\"Body - the robot can lift the mug to a higher position.\",\"support\":\"Body\"}, {\"action\":\"pour\",\"rationale\":\"Mouth - the robot can pour liquid from the mug.\",\"support\":\"Mouth\"}, {\"action\":\"contain\",\"rationale\":\"Body - the robot can contain the mug to prevent it from falling.\",\"support\":\"Body\"}, {\"action\":\"lay on\",\"rationale\":\"Body - the robot can lay the mug on a surface.\",\"support\":\"Body\"}, {\"action\":\"support\",\"rationale\":\"Handle - the robot can support the mug by gripping the handle.\",\"support\":\"Handle\"}]}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The image shows a mug rendered as a point cloud, with distinct views illustrating its shape and handle.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - the robot can grasp the handle to lift or move the mug.",
+        "support": "Handle"
+      },
+      {
+        "action": "lift",
+        "rationale": "Body - the robot can lift the mug to a higher position.",
+        "support": "Body"
+      },
+      {
+        "action": "pour",
+        "rationale": "Mouth - the robot can pour liquid from the mug.",
+        "support": "Mouth"
+      },
+      {
+        "action": "contain",
+        "rationale": "Body - the robot can contain the mug to prevent it from falling.",
+        "support": "Body"
+      },
+      {
+        "action": "lay on",
+        "rationale": "Body - the robot can lay the mug on a surface.",
+        "support": "Body"
+      },
+      {
+        "action": "support",
+        "rationale": "Handle - the robot can support the mug by gripping the handle.",
+        "support": "Handle"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 10.0,
+  "time": "2026-11-19 19:27:30"
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"battery\",\n  \"summary\": \"The object has a rectangular shape with a flat top and a protruding tab, typical of a battery design.\",\n  \"affordances\": [\n    {\n      \"action\": \"charge\",\n      \"rationale\": \"The tab on top is a common feature for connecting batteries to charging ports.\"\n    },\n    {\n      \"action\": \"replace\",\n      \"rationale\": \"The flat top can be used to place the battery into a device or charger.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The three-quarter view shows the object can be rotated, which is necessary for proper placement in a device.\"\n    },\n    {\n      \"action\": \"insert\",\n      \"rationale\": \"The tab can be inserted into a corresponding slot in a device or charger.\"\n    },\n    {\n      \"action\": \"extract\",\n      \"rationale\": \"The tab can be used to remove the battery from a device or charger.\"\n    },\n    {\n      \"action\": \"test\",\n      \"rationale\": \"The flat top can be used to place the battery in a testing device to check its charge level.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "battery",
+    "summary": "The object has a rectangular shape with a flat top and a protruding tab, typical of a battery design.",
+    "affordances": [
+      {
+        "action": "charge",
+        "rationale": "The tab on top is a common feature for connecting batteries to charging ports."
+      },
+      {
+        "action": "replace",
+        "rationale": "The flat top can be used to place the battery into a device or charger."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The three-quarter view shows the object can be rotated, which is necessary for proper placement in a device."
+      },
+      {
+        "action": "insert",
+        "rationale": "The tab can be inserted into a corresponding slot in a device or charger."
+      },
+      {
+        "action": "extract",
+        "rationale": "The tab can be used to remove the battery from a device or charger."
+      },
+      {
+        "action": "test",
+        "rationale": "The flat top can be used to place the battery in a testing device to check its charge level."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.9,
+  "time": "2026-11-19 18:09:45"
+}

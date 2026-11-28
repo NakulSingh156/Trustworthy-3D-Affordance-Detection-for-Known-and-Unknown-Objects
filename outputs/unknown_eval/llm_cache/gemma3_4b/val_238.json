@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"pen\",\"summary\":\"The renderings show a slender, cylindrical object with a pointed tip, consistent with a pen.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The robot could grasp the pen by its barrel.\",\"weight\":0.8}, {\"action\":\"lift\",\"rationale\":\"The robot could lift the pen to a higher position.\",\"weight\":0.7}, {\"action\":\"press\",\"rationale\":\"The robot could press the pen's tip against a surface to write.\",\"weight\":0.6}, {\"action\":\"contain\",\"rationale\":\"The robot could contain the pen within a holder or case.\",\"weight\":0.5}, {\"action\":\"lay on\",\"rationale\":\"The robot could lay the pen on a surface.\",\"weight\":0.4}, {\"action\":\"support\",\"rationale\":\"The robot could support the pen to prevent it from rolling.\",\"weight\":0.3}]}",
+  "response": {
+    "object_type": "pen",
+    "summary": "The renderings show a slender, cylindrical object with a pointed tip, consistent with a pen.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The robot could grasp the pen by its barrel.",
+        "weight": 0.8
+      },
+      {
+        "action": "lift",
+        "rationale": "The robot could lift the pen to a higher position.",
+        "weight": 0.7
+      },
+      {
+        "action": "press",
+        "rationale": "The robot could press the pen's tip against a surface to write.",
+        "weight": 0.6
+      },
+      {
+        "action": "contain",
+        "rationale": "The robot could contain the pen within a holder or case.",
+        "weight": 0.5
+      },
+      {
+        "action": "lay on",
+        "rationale": "The robot could lay the pen on a surface.",
+        "weight": 0.4
+      },
+      {
+        "action": "support",
+        "rationale": "The robot could support the pen to prevent it from rolling.",
+        "weight": 0.3
+      }
+    ]
+  },
+  "seconds": 9.5,
+  "time": "2026-11-19 16:38:37"
+}

@@ -1,0 +1,621 @@
+{
+  "llm": "qwen2.5vl:7b (Ollama, local)",
+  "objects": 20,
+  "temperature": 0.2,
+  "seed": "as cached (0)",
+  "identical_text": 1.0,
+  "same_object_type": 1.0,
+  "same_actions": 1.0,
+  "same_mapped_actions": 1.0,
+  "mean_jaccard_mapped": 1.0,
+  "rows": [
+    {
+      "object": "val_216",
+      "seconds": 24.8,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "knife",
+        "mapped": [
+          "cut",
+          "displaY",
+          "grasp",
+          "press",
+          "pushable",
+          "stab"
+        ]
+      },
+      "new": {
+        "object_type": "knife",
+        "mapped": [
+          "cut",
+          "displaY",
+          "grasp",
+          "press",
+          "pushable",
+          "stab"
+        ]
+      }
+    },
+    {
+      "object": "val_232",
+      "seconds": 19.4,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "knife",
+        "mapped": [
+          "cut",
+          "displaY",
+          "grasp",
+          "pull",
+          "pushable",
+          "stab"
+        ]
+      },
+      "new": {
+        "object_type": "knife",
+        "mapped": [
+          "cut",
+          "displaY",
+          "grasp",
+          "pull",
+          "pushable",
+          "stab"
+        ]
+      }
+    },
+    {
+      "object": "val_248",
+      "seconds": 17.7,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "bowl",
+        "mapped": [
+          "contain",
+          "displaY",
+          "grasp",
+          "lift",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "bowl",
+        "mapped": [
+          "contain",
+          "displaY",
+          "grasp",
+          "lift",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_264",
+      "seconds": 17.7,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "bowl",
+        "mapped": [
+          "contain",
+          "displaY",
+          "grasp",
+          "lift",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "bowl",
+        "mapped": [
+          "contain",
+          "displaY",
+          "grasp",
+          "lift",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_292",
+      "seconds": 19.2,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "faucet",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "openable",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "faucet",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "openable",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_308",
+      "seconds": 20.1,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "faucet",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "openable",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "faucet",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "openable",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_324",
+      "seconds": 19.9,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "faucet",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "openable",
+          "pourable",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "faucet",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "openable",
+          "pourable",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_340",
+      "seconds": 18.4,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "scissors",
+        "mapped": [
+          "cut",
+          "displaY",
+          "grasp",
+          "openable",
+          "pushable"
+        ]
+      },
+      "new": {
+        "object_type": "scissors",
+        "mapped": [
+          "cut",
+          "displaY",
+          "grasp",
+          "openable",
+          "pushable"
+        ]
+      }
+    },
+    {
+      "object": "val_356",
+      "seconds": 20.8,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "box",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "box",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_372",
+      "seconds": 19.1,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "monitor",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "move",
+          "press",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "monitor",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "move",
+          "press",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_388",
+      "seconds": 19.5,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "monitor",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "move",
+          "press",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "monitor",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "move",
+          "press",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_404",
+      "seconds": 19.7,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "monitor",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "move",
+          "press",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "monitor",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "move",
+          "press",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_420",
+      "seconds": 20.1,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "stick",
+        "mapped": [
+          "cut",
+          "displaY",
+          "grasp",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "stick",
+        "mapped": [
+          "cut",
+          "displaY",
+          "grasp",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_1047",
+      "seconds": 20.2,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "bottle",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "openable",
+          "pourable",
+          "support",
+          "wrap_grasp"
+        ]
+      },
+      "new": {
+        "object_type": "bottle",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "openable",
+          "pourable",
+          "support",
+          "wrap_grasp"
+        ]
+      }
+    },
+    {
+      "object": "val_1063",
+      "seconds": 18.5,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "bottle",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "openable",
+          "pourable",
+          "support",
+          "wrap_grasp"
+        ]
+      },
+      "new": {
+        "object_type": "bottle",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "openable",
+          "pourable",
+          "support",
+          "wrap_grasp"
+        ]
+      }
+    },
+    {
+      "object": "val_1079",
+      "seconds": 18.5,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "bottle",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "openable",
+          "pourable"
+        ]
+      },
+      "new": {
+        "object_type": "bottle",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "openable",
+          "pourable"
+        ]
+      }
+    },
+    {
+      "object": "val_1095",
+      "seconds": 18.5,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "cube",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "cube",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_1347",
+      "seconds": 17.4,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "mug",
+        "mapped": [
+          "contain",
+          "displaY",
+          "grasp",
+          "lift",
+          "pourable"
+        ]
+      },
+      "new": {
+        "object_type": "mug",
+        "mapped": [
+          "contain",
+          "displaY",
+          "grasp",
+          "lift",
+          "pourable"
+        ]
+      }
+    },
+    {
+      "object": "val_2217",
+      "seconds": 20.1,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "laptop",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "openable",
+          "press",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "laptop",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "openable",
+          "press",
+          "support"
+        ]
+      }
+    },
+    {
+      "object": "val_2233",
+      "seconds": 19.2,
+      "identical_text": true,
+      "same_object_type": true,
+      "same_actions": true,
+      "same_mapped_actions": true,
+      "jaccard_mapped": 1.0,
+      "old": {
+        "object_type": "L-shaped bracket",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      },
+      "new": {
+        "object_type": "L-shaped bracket",
+        "mapped": [
+          "displaY",
+          "grasp",
+          "lift",
+          "pull",
+          "pushable",
+          "support"
+        ]
+      }
+    }
+  ]
+}

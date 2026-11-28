@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"door handle\",\n  \"summary\": \"The object has a cylindrical shape with a protruding circular element, typical of door handles.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The circular protrusion is designed for hand grip, allowing a user to open a door.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The handle is positioned to be pulled to open a door.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The handle is used to open a door, which is a common function of a door handle.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The handle is a prominent feature that can be displayed as part of a door.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The handle can support the weight of a door, especially in the case of a heavy door.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The handle can be pressed to activate a lock or other mechanisms if the door has a locking system.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "door handle",
+    "summary": "The object has a cylindrical shape with a protruding circular element, typical of door handles.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The circular protrusion is designed for hand grip, allowing a user to open a door."
+      },
+      {
+        "action": "pull",
+        "rationale": "The handle is positioned to be pulled to open a door."
+      },
+      {
+        "action": "open",
+        "rationale": "The handle is used to open a door, which is a common function of a door handle."
+      },
+      {
+        "action": "display",
+        "rationale": "The handle is a prominent feature that can be displayed as part of a door."
+      },
+      {
+        "action": "support",
+        "rationale": "The handle can support the weight of a door, especially in the case of a heavy door."
+      },
+      {
+        "action": "press",
+        "rationale": "The handle can be pressed to activate a lock or other mechanisms if the door has a locking system."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.1,
+  "time": "2026-11-26 08:14:36"
+}

@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"mug\",\"summary\":\"The image shows a mug rendered as a point cloud, with distinct views highlighting its cylindrical shape, handle, and base.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - the handle is a distinct feature of a mug and would be a natural point of contact for grasping.\"},{\"action\":\"lift\",\"rationale\":\"Body - the overall shape suggests lifting the mug.\"},{\"action\":\"pour\",\"rationale\":\"Mouth - the opening of the mug suggests pouring liquid.\"},{\"action\":\"rotate\",\"rationale\":\"Body - the cylindrical shape allows for rotation.\"},{\"action\":\"stabilize\",\"rationale\":\"Base - the base provides a stable point of contact.\"}, {\"action\":\"detect\",\"rationale\":\"Top view - the circular shape of the top view suggests a detection task.\"}]}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The image shows a mug rendered as a point cloud, with distinct views highlighting its cylindrical shape, handle, and base.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - the handle is a distinct feature of a mug and would be a natural point of contact for grasping."
+      },
+      {
+        "action": "lift",
+        "rationale": "Body - the overall shape suggests lifting the mug."
+      },
+      {
+        "action": "pour",
+        "rationale": "Mouth - the opening of the mug suggests pouring liquid."
+      },
+      {
+        "action": "rotate",
+        "rationale": "Body - the cylindrical shape allows for rotation."
+      },
+      {
+        "action": "stabilize",
+        "rationale": "Base - the base provides a stable point of contact."
+      },
+      {
+        "action": "detect",
+        "rationale": "Top view - the circular shape of the top view suggests a detection task."
+      }
+    ]
+  },
+  "seconds": 9.3,
+  "time": "2026-11-19 17:10:28"
+}

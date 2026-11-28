@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"laptop\",\n  \"summary\": \"The object has a rectangular shape with a screen and keyboard, typical of a laptop.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface that could be held.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The side view shows a hinge, which is used to open the laptop.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The front view shows a base that could support the laptop when placed on a surface.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The screen part is visible and could be used to display content.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The keyboard is visible and could be used to press keys.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The laptop can be moved from one place to another.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "laptop",
+    "summary": "The object has a rectangular shape with a screen and keyboard, typical of a laptop.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface that could be held."
+      },
+      {
+        "action": "open",
+        "rationale": "The side view shows a hinge, which is used to open the laptop."
+      },
+      {
+        "action": "support",
+        "rationale": "The front view shows a base that could support the laptop when placed on a surface."
+      },
+      {
+        "action": "display",
+        "rationale": "The screen part is visible and could be used to display content."
+      },
+      {
+        "action": "press",
+        "rationale": "The keyboard is visible and could be used to press keys."
+      },
+      {
+        "action": "move",
+        "rationale": "The laptop can be moved from one place to another."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.1,
+  "time": "2026-11-26 08:58:52"
+}

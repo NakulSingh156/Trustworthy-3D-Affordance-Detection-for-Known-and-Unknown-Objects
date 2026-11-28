@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"cup\",\n  \"summary\": \"The object has a conical shape with a wider opening at the top and a narrower base, typical of a cup.\",\n  \"affordances\": [\n    {\n      \"action\": \"drink\",\n      \"rationale\": \"The wide opening at the top is designed to hold and pour liquid, making it suitable for drinking.\"\n    },\n    {\n      \"action\": \"hold\",\n      \"rationale\": \"The wider base provides a stable surface for holding the cup.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The conical shape allows the cup to be tilted to pour liquid without spilling.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The cup can be rotated to clean the inside or to pour liquid in different directions.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The conical shape allows multiple cups to be stacked on top of each other.\"\n    },\n    {\n      \"action\": \"place\",\n      \"rationale\": \"The base provides a stable surface for placing the cup on a table or other flat surface.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "cup",
+    "summary": "The object has a conical shape with a wider opening at the top and a narrower base, typical of a cup.",
+    "affordances": [
+      {
+        "action": "drink",
+        "rationale": "The wide opening at the top is designed to hold and pour liquid, making it suitable for drinking."
+      },
+      {
+        "action": "hold",
+        "rationale": "The wider base provides a stable surface for holding the cup."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The conical shape allows the cup to be tilted to pour liquid without spilling."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The cup can be rotated to clean the inside or to pour liquid in different directions."
+      },
+      {
+        "action": "stack",
+        "rationale": "The conical shape allows multiple cups to be stacked on top of each other."
+      },
+      {
+        "action": "place",
+        "rationale": "The base provides a stable surface for placing the cup on a table or other flat surface."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.9,
+  "time": "2026-11-19 18:01:41"
+}

@@ -1,0 +1,58 @@
+{
+  "input": "data/raw/modelnet40/hard/desk_0202.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "table",
+  "llm_summary": "The rendering shows a rectangular table with four legs, consistent with a standard table design.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The table top and legs are suitable for lifting with a robotic arm.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The legs are designed to support weight, allowing the robot to provide support.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The table top can be used as a surface to lay objects on.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The table legs can be pushed to move the table.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    }
+  ],
+  "supported": [
+    {
+      "label": "support",
+      "source": "mapped",
+      "llm_word": "support",
+      "trust": 44.36,
+      "verdict": "Conditionally Trusted",
+      "note": "",
+      "n_points": 350
+    }
+  ],
+  "deferred": [
+    "lift",
+    "lay on",
+    "push"
+  ],
+  "scan_supported_without_llm": [
+    "support"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

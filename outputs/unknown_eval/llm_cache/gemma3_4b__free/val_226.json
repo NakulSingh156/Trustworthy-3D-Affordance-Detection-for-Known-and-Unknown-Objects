@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"knife\",\"summary\":\"The rendering shows a knife with a blade and handle, consistent with the views provided.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - for gripping and holding\"}, {\"action\":\"cut\",\"rationale\":\"Blade - for slicing\"}, {\"action\":\"rotate\",\"rationale\":\"Blade - for changing orientation\"}, {\"action\":\"push\",\"rationale\":\"Blade - for applying force\"}, {\"action\":\"lift\",\"rationale\":\"Handle - for raising\"}, {\"action\":\"slide\",\"rationale\":\"Blade - for moving along a surface\"}]}",
+  "response": {
+    "object_type": "knife",
+    "summary": "The rendering shows a knife with a blade and handle, consistent with the views provided.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - for gripping and holding"
+      },
+      {
+        "action": "cut",
+        "rationale": "Blade - for slicing"
+      },
+      {
+        "action": "rotate",
+        "rationale": "Blade - for changing orientation"
+      },
+      {
+        "action": "push",
+        "rationale": "Blade - for applying force"
+      },
+      {
+        "action": "lift",
+        "rationale": "Handle - for raising"
+      },
+      {
+        "action": "slide",
+        "rationale": "Blade - for moving along a surface"
+      }
+    ]
+  },
+  "seconds": 8.1,
+  "time": "2026-11-19 16:50:31"
+}

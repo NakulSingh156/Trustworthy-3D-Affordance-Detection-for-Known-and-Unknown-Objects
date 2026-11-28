@@ -1,0 +1,81 @@
+{
+  "input": "data/raw/modelnet40/demo_extra/vase_0480.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "cylinder",
+  "llm_summary": "The image shows a cylinder rendered from multiple viewpoints, with a textured surface.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "The cylinder's shape is well-suited for grasping with a gripper.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The cylinder can be lifted due to its cylindrical shape.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "pour",
+      "rationale": "The cylinder's shape suggests it could be used to pour liquid.",
+      "mapped_to": "pourable",
+      "resolved_to": "pourable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The cylinder can be used as a support object.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The cylinder can be laid on a surface.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The cylinder can contain smaller objects.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    }
+  ],
+  "supported": [
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 38.07,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 94
+    },
+    {
+      "label": "contain",
+      "source": "mapped",
+      "llm_word": "contain",
+      "trust": 50.39,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 44
+    }
+  ],
+  "deferred": [
+    "grasp",
+    "lift",
+    "support",
+    "lay on"
+  ],
+  "scan_supported_without_llm": [
+    "contain",
+    "pourable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_base",
+    "baseline_base"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

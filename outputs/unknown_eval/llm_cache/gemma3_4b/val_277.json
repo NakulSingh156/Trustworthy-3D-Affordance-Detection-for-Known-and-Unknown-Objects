@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Duck\",\"summary\":\"The rendering shows a duck's typical body shape with a rounded head, a short neck, and a slightly webbed foot.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Foot - to pick up the duck\"}, {\"action\":\"lift\",\"rationale\":\"Body - to raise the duck\"}, {\"action\":\"contain\",\"rationale\":\"Body - to hold the duck\"}, {\"action\":\"lay on\",\"rationale\":\"Body - to place the duck on a surface\"}, {\"action\":\"support\",\"rationale\":\"Foot - to provide stability\"}, {\"action\":\"push\",\"rationale\":\"Body - to gently nudge the duck\"}]}",
+  "response": {
+    "object_type": "Duck",
+    "summary": "The rendering shows a duck's typical body shape with a rounded head, a short neck, and a slightly webbed foot.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Foot - to pick up the duck"
+      },
+      {
+        "action": "lift",
+        "rationale": "Body - to raise the duck"
+      },
+      {
+        "action": "contain",
+        "rationale": "Body - to hold the duck"
+      },
+      {
+        "action": "lay on",
+        "rationale": "Body - to place the duck on a surface"
+      },
+      {
+        "action": "support",
+        "rationale": "Foot - to provide stability"
+      },
+      {
+        "action": "push",
+        "rationale": "Body - to gently nudge the duck"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 11.4,
+  "time": "2026-11-26 07:13:02"
+}

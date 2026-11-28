@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"shelf\",\n  \"summary\": \"The object has a flat top and sides with a central vertical structure, resembling a shelf with a support column.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top surface appears flat and could be used to hold objects.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The central vertical structure provides support for the top surface.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The top surface could be used to display items.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The object could be moved as a whole.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The side view suggests the object could be pushed along its length.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The side view suggests the object could be pulled along its length.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "shelf",
+    "summary": "The object has a flat top and sides with a central vertical structure, resembling a shelf with a support column.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top surface appears flat and could be used to hold objects."
+      },
+      {
+        "action": "support",
+        "rationale": "The central vertical structure provides support for the top surface."
+      },
+      {
+        "action": "display",
+        "rationale": "The top surface could be used to display items."
+      },
+      {
+        "action": "move",
+        "rationale": "The object could be moved as a whole."
+      },
+      {
+        "action": "push",
+        "rationale": "The side view suggests the object could be pushed along its length."
+      },
+      {
+        "action": "pull",
+        "rationale": "The side view suggests the object could be pulled along its length."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.8,
+  "time": "2026-11-26 08:03:19"
+}

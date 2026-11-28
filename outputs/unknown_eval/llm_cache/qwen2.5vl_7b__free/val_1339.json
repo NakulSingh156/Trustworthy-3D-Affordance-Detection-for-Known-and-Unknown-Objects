@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"mug\",\n  \"summary\": \"The object has a cylindrical shape with a handle, typical of a mug.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is designed for holding, allowing a person to grip and lift the mug.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The cylindrical shape allows the mug to be tilted to pour its contents.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The cylindrical shape can be rotated to pour from different angles.\"\n    },\n    {\n      \"action\": \"drink from\",\n      \"rationale\": \"The open top suggests it is designed to be used for drinking.\"\n    },\n    {\n      \"action\": \"place\",\n      \"rationale\": \"The flat bottom allows the mug to be placed on a surface.\"\n    },\n    {\n      \"action\": \"carry\",\n      \"rationale\": \"The handle allows the mug to be carried from one place to another.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The object has a cylindrical shape with a handle, typical of a mug.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is designed for holding, allowing a person to grip and lift the mug."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The cylindrical shape allows the mug to be tilted to pour its contents."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The cylindrical shape can be rotated to pour from different angles."
+      },
+      {
+        "action": "drink from",
+        "rationale": "The open top suggests it is designed to be used for drinking."
+      },
+      {
+        "action": "place",
+        "rationale": "The flat bottom allows the mug to be placed on a surface."
+      },
+      {
+        "action": "carry",
+        "rationale": "The handle allows the mug to be carried from one place to another."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.0,
+  "time": "2026-11-19 18:19:21"
+}

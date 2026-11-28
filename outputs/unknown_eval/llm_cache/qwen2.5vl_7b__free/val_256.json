@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"ball\",\n  \"summary\": \"The object appears spherical with a uniform distribution of points, suggesting a ball-like shape.\",\n  \"affordances\": [\n    {\n      \"action\": \"roll\",\n      \"rationale\": \"The spherical shape allows for rolling, which is a common action for balls.\"\n    },\n    {\n      \"action\": \"bounce\",\n      \"rationale\": \"The spherical shape and lack of any sharp edges suggest it could bounce, a typical action for balls.\"\n    },\n    {\n      \"action\": \"throw\",\n      \"rationale\": \"The spherical shape and lack of any handles or protrusions suggest it could be thrown, a common action for balls.\"\n    },\n    {\n      \"action\": \"catch\",\n      \"rationale\": \"The spherical shape and lack of any sharp edges suggest it could be caught, a common action for balls.\"\n    },\n    {\n      \"action\": \"kick\",\n      \"rationale\": \"The spherical shape and lack of any handles or protrusions suggest it could be kicked, a common action for balls.\"\n    },\n    {\n      \"action\": \"pass\",\n      \"rationale\": \"The spherical shape and lack of any handles or protrusions suggest it could be passed, a common action for balls.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "ball",
+    "summary": "The object appears spherical with a uniform distribution of points, suggesting a ball-like shape.",
+    "affordances": [
+      {
+        "action": "roll",
+        "rationale": "The spherical shape allows for rolling, which is a common action for balls."
+      },
+      {
+        "action": "bounce",
+        "rationale": "The spherical shape and lack of any sharp edges suggest it could bounce, a typical action for balls."
+      },
+      {
+        "action": "throw",
+        "rationale": "The spherical shape and lack of any handles or protrusions suggest it could be thrown, a common action for balls."
+      },
+      {
+        "action": "catch",
+        "rationale": "The spherical shape and lack of any sharp edges suggest it could be caught, a common action for balls."
+      },
+      {
+        "action": "kick",
+        "rationale": "The spherical shape and lack of any handles or protrusions suggest it could be kicked, a common action for balls."
+      },
+      {
+        "action": "pass",
+        "rationale": "The spherical shape and lack of any handles or protrusions suggest it could be passed, a common action for balls."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.6,
+  "time": "2026-11-19 18:02:43"
+}

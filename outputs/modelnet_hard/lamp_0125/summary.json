@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/lamp_0125.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Lamp",
+  "llm_summary": "The rendering shows a lamp with a curved arm and a bulb. The views confirm the typical shape and components of a table lamp.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The arm and bulb can be lifted.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The base can support the lamp.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "move",
+      "rationale": "The arm can be moved to adjust the lamp's position.",
+      "mapped_to": "move",
+      "resolved_to": "move"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "The switch can be pressed to turn the lamp on/off.",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The bulb can be contained within the lamp's fixture.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "The lamp can be displayed on a surface.",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "support",
+    "move",
+    "press",
+    "contain",
+    "display"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

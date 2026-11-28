@@ -1,0 +1,37 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a narrow neck and a wider base, typical of beverage bottles.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle has a handle-like structure at the top, which could be used to hold or carry the bottle.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The bottle has a narrow neck, which is characteristic of beverage bottles that need to be opened.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The bottle has a narrow neck and a wider base, which is typical for beverage bottles used to pour liquid.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bottle could be displayed on a shelf or stand to showcase its design.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The bottle has a handle-like structure at the top, which could be used to support the bottle when it is being displayed or used.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a narrow neck and a wider base, typical of beverage bottles.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle has a handle-like structure at the top, which could be used to hold or carry the bottle."
+      },
+      {
+        "action": "open",
+        "rationale": "The bottle has a narrow neck, which is characteristic of beverage bottles that need to be opened."
+      },
+      {
+        "action": "pour",
+        "rationale": "The bottle has a narrow neck and a wider base, which is typical for beverage bottles used to pour liquid."
+      },
+      {
+        "action": "display",
+        "rationale": "The bottle could be displayed on a shelf or stand to showcase its design."
+      },
+      {
+        "action": "support",
+        "rationale": "The bottle has a handle-like structure at the top, which could be used to support the bottle when it is being displayed or used."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.4,
+  "time": "2026-11-19 17:37:36"
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"tablet\",\n  \"summary\": \"The object has a rectangular shape with a thin profile, typical of a tablet computer.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The tablet's edges are thin and flat, allowing for a firm grip.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The tablet's back is flat and wide, suitable for resting on a surface.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows a screen, which is used for displaying content.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The thin profile allows for easy lifting and carrying.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The tablet can be opened and closed, as suggested by the side view.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The front view shows a screen, which can be pressed to interact with the device.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "tablet",
+    "summary": "The object has a rectangular shape with a thin profile, typical of a tablet computer.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The tablet's edges are thin and flat, allowing for a firm grip."
+      },
+      {
+        "action": "support",
+        "rationale": "The tablet's back is flat and wide, suitable for resting on a surface."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows a screen, which is used for displaying content."
+      },
+      {
+        "action": "lift",
+        "rationale": "The thin profile allows for easy lifting and carrying."
+      },
+      {
+        "action": "open",
+        "rationale": "The tablet can be opened and closed, as suggested by the side view."
+      },
+      {
+        "action": "press",
+        "rationale": "The front view shows a screen, which can be pressed to interact with the device."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.3,
+  "time": "2026-11-26 08:37:53"
+}

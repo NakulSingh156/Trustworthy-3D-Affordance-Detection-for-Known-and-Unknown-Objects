@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The shape and silhouette are consistent with a bottle, with a narrow neck and wider body.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle's shape allows for a firm grip around the middle section.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The bottle's shape suggests it could be used to pour liquid.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The bottle's shape allows for a stable grip to lift it.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The bottle's shape suggests it has a cap that can be opened.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bottle's shape is suitable for display purposes.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The bottle's shape can be used to support a small object.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The shape and silhouette are consistent with a bottle, with a narrow neck and wider body.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle's shape allows for a firm grip around the middle section."
+      },
+      {
+        "action": "pour",
+        "rationale": "The bottle's shape suggests it could be used to pour liquid."
+      },
+      {
+        "action": "lift",
+        "rationale": "The bottle's shape allows for a stable grip to lift it."
+      },
+      {
+        "action": "open",
+        "rationale": "The bottle's shape suggests it has a cap that can be opened."
+      },
+      {
+        "action": "display",
+        "rationale": "The bottle's shape is suitable for display purposes."
+      },
+      {
+        "action": "support",
+        "rationale": "The bottle's shape can be used to support a small object."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.2,
+  "time": "2026-11-19 18:55:46"
+}

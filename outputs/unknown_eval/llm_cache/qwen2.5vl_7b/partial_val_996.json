@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"plate\",\n  \"summary\": \"The object is circular with a flat top and a slightly raised edge, typical of a plate.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The flat top and raised edge are suitable for holding and lifting.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The circular shape and flat top suggest it can hold items.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The raised edge provides a grip for lifting.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The flat top is ideal for displaying items.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The raised edge can support items placed on it.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The flat top allows for easy movement across surfaces.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "plate",
+    "summary": "The object is circular with a flat top and a slightly raised edge, typical of a plate.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The flat top and raised edge are suitable for holding and lifting."
+      },
+      {
+        "action": "contain",
+        "rationale": "The circular shape and flat top suggest it can hold items."
+      },
+      {
+        "action": "lift",
+        "rationale": "The raised edge provides a grip for lifting."
+      },
+      {
+        "action": "display",
+        "rationale": "The flat top is ideal for displaying items."
+      },
+      {
+        "action": "support",
+        "rationale": "The raised edge can support items placed on it."
+      },
+      {
+        "action": "move",
+        "rationale": "The flat top allows for easy movement across surfaces."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.6,
+  "time": "2026-11-19 18:36:57"
+}

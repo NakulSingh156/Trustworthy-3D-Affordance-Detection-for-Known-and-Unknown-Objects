@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"sword\",\"summary\":\"The rendering clearly depicts a sword with a blade and a hilt, shown from multiple perspectives.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The hilt is a prominent, graspable feature.\",\"object\":\"hilt\"}, {\"action\":\"lift\",\"rationale\":\"The blade is a long, slender object suitable for lifting.\",\"object\":\"blade\"}, {\"action\":\"rotate\",\"rationale\":\"The blade and hilt can be rotated to change orientation.\",\"object\":\"blade, hilt\"}, {\"action\":\"push\",\"rationale\":\"The blade could be used to push an object.\",\"object\":\"blade\"}, {\"action\":\"strike\",\"rationale\":\"The blade is a weapon designed for striking.\",\"object\":\"blade\"}, {\"action\":\"hold\",\"rationale\":\"The hilt is designed to be held.\",\"object\":\"hilt\"}]}",
+  "response": {
+    "object_type": "sword",
+    "summary": "The rendering clearly depicts a sword with a blade and a hilt, shown from multiple perspectives.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The hilt is a prominent, graspable feature.",
+        "object": "hilt"
+      },
+      {
+        "action": "lift",
+        "rationale": "The blade is a long, slender object suitable for lifting.",
+        "object": "blade"
+      },
+      {
+        "action": "rotate",
+        "rationale": "The blade and hilt can be rotated to change orientation.",
+        "object": "blade, hilt"
+      },
+      {
+        "action": "push",
+        "rationale": "The blade could be used to push an object.",
+        "object": "blade"
+      },
+      {
+        "action": "strike",
+        "rationale": "The blade is a weapon designed for striking.",
+        "object": "blade"
+      },
+      {
+        "action": "hold",
+        "rationale": "The hilt is designed to be held.",
+        "object": "hilt"
+      }
+    ]
+  },
+  "seconds": 9.3,
+  "time": "2026-11-19 16:50:51"
+}

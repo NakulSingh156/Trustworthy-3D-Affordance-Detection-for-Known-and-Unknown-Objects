@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"speaker\",\n  \"summary\": \"The object has a rectangular shape with a grid-like pattern, suggesting it is a speaker grille, and the side view shows a thin profile typical of speakers.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface that could be used to hold or grip the object.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The side view shows a thin profile that could be used to support the object vertically.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows the grille pattern, which is typically used for audio speakers to project sound.\"\n    },\n    {\n      \"action\": \"listen\",\n      \"rationale\": \"Speakers are designed to produce sound, and the grille pattern is indicative of a speaker's function.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The side view shows a small protrusion that could be a button or control for adjusting the speaker's settings.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The side view shows a grid pattern that could be used to cut or trim the speaker if it were part of a larger assembly.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "speaker",
+    "summary": "The object has a rectangular shape with a grid-like pattern, suggesting it is a speaker grille, and the side view shows a thin profile typical of speakers.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface that could be used to hold or grip the object."
+      },
+      {
+        "action": "support",
+        "rationale": "The side view shows a thin profile that could be used to support the object vertically."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows the grille pattern, which is typically used for audio speakers to project sound."
+      },
+      {
+        "action": "listen",
+        "rationale": "Speakers are designed to produce sound, and the grille pattern is indicative of a speaker's function."
+      },
+      {
+        "action": "press",
+        "rationale": "The side view shows a small protrusion that could be a button or control for adjusting the speaker's settings."
+      },
+      {
+        "action": "cut",
+        "rationale": "The side view shows a grid pattern that could be used to cut or trim the speaker if it were part of a larger assembly."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.8,
+  "time": "2026-11-26 08:49:05"
+}

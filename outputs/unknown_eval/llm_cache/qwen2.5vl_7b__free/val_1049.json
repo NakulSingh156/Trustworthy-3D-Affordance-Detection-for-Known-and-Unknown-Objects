@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a narrow neck, typical of a bottle.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle has a handle-like structure at the top, which could be used for gripping.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The bottle has a wide base, which could be used to stabilize it when being tilted.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The bottle has a narrow neck, which is typical for pouring liquids.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The bottle has a cylindrical shape, which allows for easy rotation.\"\n    },\n    {\n      \"action\": \"shake\",\n      \"rationale\": \"The bottle has a narrow neck, which is suitable for shaking contents inside.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The bottle has a narrow neck, which is typical for bottles that need to be opened.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a narrow neck, typical of a bottle.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle has a handle-like structure at the top, which could be used for gripping."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The bottle has a wide base, which could be used to stabilize it when being tilted."
+      },
+      {
+        "action": "pour",
+        "rationale": "The bottle has a narrow neck, which is typical for pouring liquids."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The bottle has a cylindrical shape, which allows for easy rotation."
+      },
+      {
+        "action": "shake",
+        "rationale": "The bottle has a narrow neck, which is suitable for shaking contents inside."
+      },
+      {
+        "action": "open",
+        "rationale": "The bottle has a narrow neck, which is typical for bottles that need to be opened."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.6,
+  "time": "2026-11-19 18:07:25"
+}

@@ -1,0 +1,17 @@
+{
+  "model": "gemini-3-flash-preview",
+  "object": "val_247",
+  "category": "Bowl",
+  "secs": 6.356950998306274,
+  "object_type": "trophy",
+  "actions": [
+    "contain",
+    "grasp",
+    "lift",
+    "display",
+    "support",
+    "move"
+  ],
+  "error": null,
+  "identified": false
+}

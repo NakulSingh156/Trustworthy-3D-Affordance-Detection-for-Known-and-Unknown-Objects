@@ -1,0 +1,37 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"mirror\",\"summary\":\"The image shows a rectangular mirror with a handle, consistent with a handheld mirror.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle for holding the mirror\"}, {\"action\":\"lift\",\"rationale\":\"To raise the mirror to the eye\"}, {\"action\":\"open\",\"rationale\":\"To reveal the reflective surface\"}, {\"action\":\"display\",\"rationale\":\"To see one's reflection\"}, {\"action\":\"press\",\"rationale\":\"To activate a mechanism (if present, though not apparent)\"}]}",
+  "response": {
+    "object_type": "mirror",
+    "summary": "The image shows a rectangular mirror with a handle, consistent with a handheld mirror.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle for holding the mirror"
+      },
+      {
+        "action": "lift",
+        "rationale": "To raise the mirror to the eye"
+      },
+      {
+        "action": "open",
+        "rationale": "To reveal the reflective surface"
+      },
+      {
+        "action": "display",
+        "rationale": "To see one's reflection"
+      },
+      {
+        "action": "press",
+        "rationale": "To activate a mechanism (if present, though not apparent)"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.2,
+  "time": "2026-11-19 19:27:40"
+}

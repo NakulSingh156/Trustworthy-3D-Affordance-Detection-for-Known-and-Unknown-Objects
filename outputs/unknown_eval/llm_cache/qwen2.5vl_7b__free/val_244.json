@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"pen\",\n  \"summary\": \"The object has a cylindrical shape with a narrower tip, typical of a pen. The gradient suggests a grip area and a tip, which are common in pen design.\",\n  \"affordances\": [\n    {\n      \"action\": \"write\",\n      \"rationale\": \"The tip is designed for applying ink, which is the primary function of a pen.\"\n    },\n    {\n      \"action\": \"hold\",\n      \"rationale\": \"The grip area is where a user would hold the pen for writing.\"\n    },\n    {\n      \"action\": \"click\",\n      \"rationale\": \"The button-like feature near the tip could be used to click a pen, which is a common feature in some pen types.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The cylindrical shape allows for rotation, which is a natural movement when holding a pen.\"\n    },\n    {\n      \"action\": \"draw\",\n      \"rationale\": \"The tip is designed to draw lines, which is another function of a pen.\"\n    },\n    {\n      \"action\": \"click\",\n      \"rationale\": \"The button-like feature near the tip could be used to click a pen, which is a common feature in some pen types.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "pen",
+    "summary": "The object has a cylindrical shape with a narrower tip, typical of a pen. The gradient suggests a grip area and a tip, which are common in pen design.",
+    "affordances": [
+      {
+        "action": "write",
+        "rationale": "The tip is designed for applying ink, which is the primary function of a pen."
+      },
+      {
+        "action": "hold",
+        "rationale": "The grip area is where a user would hold the pen for writing."
+      },
+      {
+        "action": "click",
+        "rationale": "The button-like feature near the tip could be used to click a pen, which is a common feature in some pen types."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The cylindrical shape allows for rotation, which is a natural movement when holding a pen."
+      },
+      {
+        "action": "draw",
+        "rationale": "The tip is designed to draw lines, which is another function of a pen."
+      },
+      {
+        "action": "click",
+        "rationale": "The button-like feature near the tip could be used to click a pen, which is a common feature in some pen types."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.8,
+  "time": "2026-11-19 17:58:41"
+}

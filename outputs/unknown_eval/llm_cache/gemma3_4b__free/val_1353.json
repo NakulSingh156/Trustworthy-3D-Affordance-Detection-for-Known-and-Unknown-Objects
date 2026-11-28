@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Coffee Cup\",\"summary\":\"The image shows a 3D rendering of a coffee cup with a handle, consistent with the shape and features visible in all views.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"Handle - the handle is a natural grasping point for holding the cup.\",\"support\":\"Handle\"},{\"action\":\"Lift\",\"rationale\":\"Body - the cup's body is designed for lifting and carrying.\",\"support\":\"Body\"},{\"action\":\"Pour\",\"rationale\":\"Top - the top of the cup is suitable for pouring liquid.\",\"support\":\"Top\"},{\"action\":\"Rotate\",\"rationale\":\"Body - the cup's body can be rotated to change the angle of the liquid.\",\"support\":\"Body\"},{\"action\":\"Stabilize\",\"rationale\":\"Base - the base of the cup provides a stable surface.\",\"support\":\"Base\"},{\"action\":\"Inspect\",\"rationale\":\"Body - the cup's body can be inspected for damage or cleanliness.\",\"support\":\"Body\"}]}",
+  "response": {
+    "object_type": "Coffee Cup",
+    "summary": "The image shows a 3D rendering of a coffee cup with a handle, consistent with the shape and features visible in all views.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "Handle - the handle is a natural grasping point for holding the cup.",
+        "support": "Handle"
+      },
+      {
+        "action": "Lift",
+        "rationale": "Body - the cup's body is designed for lifting and carrying.",
+        "support": "Body"
+      },
+      {
+        "action": "Pour",
+        "rationale": "Top - the top of the cup is suitable for pouring liquid.",
+        "support": "Top"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "Body - the cup's body can be rotated to change the angle of the liquid.",
+        "support": "Body"
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "Base - the base of the cup provides a stable surface.",
+        "support": "Base"
+      },
+      {
+        "action": "Inspect",
+        "rationale": "Body - the cup's body can be inspected for damage or cleanliness.",
+        "support": "Body"
+      }
+    ]
+  },
+  "seconds": 10.2,
+  "time": "2026-11-19 17:12:07"
+}

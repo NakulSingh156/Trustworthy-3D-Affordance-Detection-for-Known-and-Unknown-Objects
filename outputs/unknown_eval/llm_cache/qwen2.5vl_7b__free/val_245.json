@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"knife\",\n  \"summary\": \"The object has a long, narrow shape with a handle and a sharp edge, typical of a knife.\",\n  \"affordances\": [\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The sharp edge is designed for slicing or chopping.\"\n    },\n    {\n      \"action\": \"stab\",\n      \"rationale\": \"The pointed tip can be used for stabbing.\"\n    },\n    {\n      \"action\": \"slice\",\n      \"rationale\": \"The long, narrow shape is suitable for slicing through materials.\"\n    },\n    {\n      \"action\": \"chop\",\n      \"rationale\": \"The knife's design allows for chopping through various materials.\"\n    },\n    {\n      \"action\": \"pry\",\n      \"rationale\": \"The knife can be used to pry open objects or surfaces.\"\n    },\n    {\n      \"action\": \"scratch\",\n      \"rationale\": \"The sharp edge can be used to scratch or scrape surfaces.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "knife",
+    "summary": "The object has a long, narrow shape with a handle and a sharp edge, typical of a knife.",
+    "affordances": [
+      {
+        "action": "cut",
+        "rationale": "The sharp edge is designed for slicing or chopping."
+      },
+      {
+        "action": "stab",
+        "rationale": "The pointed tip can be used for stabbing."
+      },
+      {
+        "action": "slice",
+        "rationale": "The long, narrow shape is suitable for slicing through materials."
+      },
+      {
+        "action": "chop",
+        "rationale": "The knife's design allows for chopping through various materials."
+      },
+      {
+        "action": "pry",
+        "rationale": "The knife can be used to pry open objects or surfaces."
+      },
+      {
+        "action": "scratch",
+        "rationale": "The sharp edge can be used to scratch or scrape surfaces."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.6,
+  "time": "2026-11-19 17:59:00"
+}

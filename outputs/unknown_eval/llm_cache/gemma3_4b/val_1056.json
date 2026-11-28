@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Phone Case\",\"summary\":\"The rendering shows a detailed, textured case with a prominent lanyard attachment point, suggesting a protective case for a mobile phone.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - to pick up the case\"}, {\"action\":\"contain\",\"rationale\":\"Case - to hold the case\"}, {\"action\":\"lift\",\"rationale\":\"Lanyard attachment - to hang the case\"}, {\"action\":\"lay on\",\"rationale\":\"Surface - to place the case on a surface\"}, {\"action\":\"wrap\",\"rationale\":\"Case - to protect a phone\"}, {\"action\":\"support\",\"rationale\":\"Case - to hold a phone\"}]}",
+  "response": {
+    "object_type": "Phone Case",
+    "summary": "The rendering shows a detailed, textured case with a prominent lanyard attachment point, suggesting a protective case for a mobile phone.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - to pick up the case"
+      },
+      {
+        "action": "contain",
+        "rationale": "Case - to hold the case"
+      },
+      {
+        "action": "lift",
+        "rationale": "Lanyard attachment - to hang the case"
+      },
+      {
+        "action": "lay on",
+        "rationale": "Surface - to place the case on a surface"
+      },
+      {
+        "action": "wrap",
+        "rationale": "Case - to protect a phone"
+      },
+      {
+        "action": "support",
+        "rationale": "Case - to hold a phone"
+      }
+    ],
+    "_seed": 3
+  },
+  "seconds": 122.7,
+  "time": "2026-11-19 19:16:23"
+}

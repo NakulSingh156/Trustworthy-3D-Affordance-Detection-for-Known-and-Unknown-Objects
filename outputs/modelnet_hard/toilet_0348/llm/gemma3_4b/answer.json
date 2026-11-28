@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 8192,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"toilet\",\"summary\":\"The rendering shows a classic toilet bowl shape with a seat and lid, consistent with a standard WC.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - to pick up the toilet bowl\"}, {\"action\":\"lift\",\"rationale\":\"Bowl - to move it\"}, {\"action\":\"open\",\"rationale\":\"Seat - to open the seat\"}, {\"action\":\"sit on\",\"rationale\":\"Bowl - to sit on it\"}, {\"action\":\"press\",\"rationale\":\"Flushing mechanism (implied) - to activate the flush\"}, {\"action\":\"contain\",\"rationale\":\"Bowl - to contain waste\"}]}",
+  "response": {
+    "object_type": "toilet",
+    "summary": "The rendering shows a classic toilet bowl shape with a seat and lid, consistent with a standard WC.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - to pick up the toilet bowl"
+      },
+      {
+        "action": "lift",
+        "rationale": "Bowl - to move it"
+      },
+      {
+        "action": "open",
+        "rationale": "Seat - to open the seat"
+      },
+      {
+        "action": "sit on",
+        "rationale": "Bowl - to sit on it"
+      },
+      {
+        "action": "press",
+        "rationale": "Flushing mechanism (implied) - to activate the flush"
+      },
+      {
+        "action": "contain",
+        "rationale": "Bowl - to contain waste"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.2,
+  "time": "2026-11-26 09:18:25"
+}

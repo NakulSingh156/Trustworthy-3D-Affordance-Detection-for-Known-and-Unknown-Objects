@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bowl\",\n  \"summary\": \"The object has a circular shape with a raised rim and a shallow depth, typical of a bowl.\",\n  \"affordances\": [\n    {\n      \"action\": \"pick up\",\n      \"rationale\": \"The rim and shallow depth suggest it can be held and lifted.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The open top and shallow depth indicate it could be used to pour liquid or dry substances.\"\n    },\n    {\n      \"action\": \"serve\",\n      \"rationale\": \"The shape is suitable for serving food or drinks.\"\n    },\n    {\n      \"action\": \"store\",\n      \"rationale\": \"The shallow depth and open top suggest it could be used to store small items.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The rim and shallow depth allow for stacking multiple bowls.\"\n    },\n    {\n      \"action\": \"wash\",\n      \"rationale\": \"The open top and shallow depth make it easy to clean with water.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bowl",
+    "summary": "The object has a circular shape with a raised rim and a shallow depth, typical of a bowl.",
+    "affordances": [
+      {
+        "action": "pick up",
+        "rationale": "The rim and shallow depth suggest it can be held and lifted."
+      },
+      {
+        "action": "pour",
+        "rationale": "The open top and shallow depth indicate it could be used to pour liquid or dry substances."
+      },
+      {
+        "action": "serve",
+        "rationale": "The shape is suitable for serving food or drinks."
+      },
+      {
+        "action": "store",
+        "rationale": "The shallow depth and open top suggest it could be used to store small items."
+      },
+      {
+        "action": "stack",
+        "rationale": "The rim and shallow depth allow for stacking multiple bowls."
+      },
+      {
+        "action": "wash",
+        "rationale": "The open top and shallow depth make it easy to clean with water."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.1,
+  "time": "2026-11-19 18:04:43"
+}

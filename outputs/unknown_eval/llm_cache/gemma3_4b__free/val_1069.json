@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bottle\",\"summary\":\"The object has a rounded, tapered shape with a distinct neck and a wide base, consistent with a bottle.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The rounded body and neck suggest grasping with a gripper or hand.\",\"weight\":\"high\"},{\"action\":\"Lift\",\"rationale\":\"The base suggests lifting the object.\",\"weight\":\"medium\"},{\"action\":\"Rotate\",\"rationale\":\"The shape allows for rotation, likely for inspection or pouring.\",\"weight\":\"low\"},{\"action\":\"Pour\",\"rationale\":\"The neck and bottle shape are suitable for pouring liquids.\",\"weight\":\"low\"},{\"action\":\"Stabilize\",\"rationale\":\"The wide base provides a stable platform.\",\"weight\":\"low\"},{\"action\":\"Detect\",\"rationale\":\"The shape allows for scanning and identification.\",\"weight\":\"low\"}]}",
+  "response": {
+    "object_type": "Bottle",
+    "summary": "The object has a rounded, tapered shape with a distinct neck and a wide base, consistent with a bottle.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The rounded body and neck suggest grasping with a gripper or hand.",
+        "weight": "high"
+      },
+      {
+        "action": "Lift",
+        "rationale": "The base suggests lifting the object.",
+        "weight": "medium"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The shape allows for rotation, likely for inspection or pouring.",
+        "weight": "low"
+      },
+      {
+        "action": "Pour",
+        "rationale": "The neck and bottle shape are suitable for pouring liquids.",
+        "weight": "low"
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The wide base provides a stable platform.",
+        "weight": "low"
+      },
+      {
+        "action": "Detect",
+        "rationale": "The shape allows for scanning and identification.",
+        "weight": "low"
+      }
+    ]
+  },
+  "seconds": 9.1,
+  "time": "2026-11-19 17:06:50"
+}

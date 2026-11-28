@@ -1,0 +1,109 @@
+fit 1143 shapes | test 1142 shapes + 4568 single-camera views
+
+=== Shape-only  (baseline_fix, epoch 18)
+  full_3d: mIoU@best 0.1846  AUC 0.9755
+    as_trained     ECE 0.0811  per-action 0.0811  NLL 0.1657  Brier 0.0580  promise-gap 0.667  over-promise@0.5 +0.688  (acts on 9.64%)
+    temperature    ECE 0.0875  per-action 0.0875  NLL 0.1405  Brier 0.0486  promise-gap 0.530  over-promise@0.5 +0.587  (acts on 9.64%)
+    platt          ECE 0.0004  per-action 0.0012  NLL 0.0262  Brier 0.0071  promise-gap 0.017  over-promise@0.5 -0.013  (acts on 0.17%)
+    offset_fix     ECE 0.0074  per-action 0.0080  NLL 0.0297  Brier 0.0080  promise-gap 0.165  over-promise@0.5 +0.033  (acts on 0.22%)
+    offset_em_set  ECE 0.0451  per-action 0.0452  NLL 0.0851  Brier 0.0301  promise-gap 0.567  over-promise@0.5 +0.580  (acts on 5.56%)
+    offset_em_cloud ECE 0.1117  per-action 0.1119  NLL 1.3011  Brier 0.1070  promise-gap 0.884  over-promise@0.5 +0.889  (acts on 12.22%)
+    platt_em_cloud ECE 0.0721  per-action 0.0722  NLL 0.7208  Brier 0.0666  promise-gap 0.817  over-promise@0.5 +0.825  (acts on 8.03%)
+  single_view_2p5d: mIoU@best 0.1212  AUC 0.9381
+    as_trained     ECE 0.0845  per-action 0.0845  NLL 0.1626  Brier 0.0547  promise-gap 0.646  over-promise@0.5 +0.671  (acts on 8.83%)
+    temperature    ECE 0.1071  per-action 0.1071  NLL 0.1610  Brier 0.0507  promise-gap 0.522  over-promise@0.5 +0.577  (acts on 8.83%)
+    platt          ECE 0.0027  per-action 0.0036  NLL 0.0353  Brier 0.0079  promise-gap 0.075  over-promise@0.5 +0.103  (acts on 0.12%)
+    offset_fix     ECE 0.0053  per-action 0.0067  NLL 0.0348  Brier 0.0084  promise-gap 0.237  over-promise@0.5 +0.094  (acts on 0.11%)
+    offset_em_set  ECE 0.0544  per-action 0.0574  NLL 0.1378  Brier 0.0386  promise-gap 0.660  over-promise@0.5 +0.635  (acts on 5.92%)
+    offset_em_cloud ECE 0.1382  per-action 0.1385  NLL 1.4690  Brier 0.1305  promise-gap 0.893  over-promise@0.5 +0.900  (acts on 14.63%)
+    platt_em_cloud ECE 0.0963  per-action 0.0965  NLL 0.9323  Brier 0.0892  promise-gap 0.865  over-promise@0.5 +0.871  (acts on 10.10%)
+
+=== Shape-only  (baseline_view, epoch 20)
+  full_3d: mIoU@best 0.1694  AUC 0.9724
+    as_trained     ECE 0.0900  per-action 0.0900  NLL 0.1819  Brier 0.0626  promise-gap 0.671  over-promise@0.5 +0.695  (acts on 10.15%)
+    temperature    ECE 0.0996  per-action 0.0996  NLL 0.1593  Brier 0.0543  promise-gap 0.558  over-promise@0.5 +0.603  (acts on 10.15%)
+    platt          ECE 0.0008  per-action 0.0013  NLL 0.0271  Brier 0.0073  promise-gap 0.039  over-promise@0.5 -0.035  (acts on 0.14%)
+    offset_fix     ECE 0.0088  per-action 0.0093  NLL 0.0316  Brier 0.0085  promise-gap 0.339  over-promise@0.5 +0.134  (acts on 0.20%)
+    offset_em_set  ECE 0.0547  per-action 0.0549  NLL 0.1071  Brier 0.0373  promise-gap 0.617  over-promise@0.5 +0.635  (acts on 6.24%)
+    offset_em_cloud ECE 0.1250  per-action 0.1251  NLL 1.4790  Brier 0.1194  promise-gap 0.889  over-promise@0.5 +0.894  (acts on 13.55%)
+    platt_em_cloud ECE 0.0801  per-action 0.0802  NLL 0.8195  Brier 0.0742  promise-gap 0.830  over-promise@0.5 +0.837  (acts on 8.85%)
+  single_view_2p5d: mIoU@best 0.1432  AUC 0.9571
+    as_trained     ECE 0.0911  per-action 0.0911  NLL 0.1759  Brier 0.0602  promise-gap 0.655  over-promise@0.5 +0.686  (acts on 9.62%)
+    temperature    ECE 0.1066  per-action 0.1066  NLL 0.1646  Brier 0.0542  promise-gap 0.562  over-promise@0.5 +0.595  (acts on 9.62%)
+    platt          ECE 0.0015  per-action 0.0019  NLL 0.0304  Brier 0.0076  promise-gap 0.035  over-promise@0.5 -0.027  (acts on 0.05%)
+    offset_fix     ECE 0.0070  per-action 0.0075  NLL 0.0327  Brier 0.0084  promise-gap 0.303  over-promise@0.5 +0.328  (acts on 0.07%)
+    offset_em_set  ECE 0.0560  per-action 0.0584  NLL 0.1238  Brier 0.0414  promise-gap 0.659  over-promise@0.5 +0.667  (acts on 6.58%)
+    offset_em_cloud ECE 0.1331  per-action 0.1333  NLL 1.5486  Brier 0.1271  promise-gap 0.896  over-promise@0.5 +0.902  (acts on 14.24%)
+    platt_em_cloud ECE 0.0846  per-action 0.0846  NLL 0.8548  Brier 0.0790  promise-gap 0.852  over-promise@0.5 +0.857  (acts on 9.15%)
+
+=== Language  (language_fix, epoch 14)
+  full_3d: mIoU@best 0.1880  AUC 0.9734
+    as_trained     ECE 0.0877  per-action 0.0877  NLL 0.1744  Brier 0.0602  promise-gap 0.671  over-promise@0.5 +0.694  (acts on 9.86%)
+    temperature    ECE 0.0971  per-action 0.0971  NLL 0.1635  Brier 0.0549  promise-gap 0.588  over-promise@0.5 +0.641  (acts on 9.86%)
+    platt          ECE 0.0009  per-action 0.0015  NLL 0.0267  Brier 0.0072  promise-gap 0.038  over-promise@0.5 -0.022  (acts on 0.17%)
+    offset_fix     ECE 0.0080  per-action 0.0083  NLL 0.0301  Brier 0.0080  promise-gap 0.102  over-promise@0.5 -0.127  (acts on 0.17%)
+    offset_em_set  ECE 0.0543  per-action 0.0545  NLL 0.0997  Brier 0.0338  promise-gap 0.595  over-promise@0.5 +0.598  (acts on 5.97%)
+    offset_em_cloud ECE 0.1303  per-action 0.1304  NLL 1.5439  Brier 0.1247  promise-gap 0.894  over-promise@0.5 +0.900  (acts on 14.05%)
+    platt_em_cloud ECE 0.0740  per-action 0.0741  NLL 0.7334  Brier 0.0682  promise-gap 0.817  over-promise@0.5 +0.823  (acts on 8.28%)
+  single_view_2p5d: mIoU@best 0.1007  AUC 0.9251
+    as_trained     ECE 0.0871  per-action 0.0871  NLL 0.1742  Brier 0.0579  promise-gap 0.672  over-promise@0.5 +0.699  (acts on 8.94%)
+    temperature    ECE 0.0996  per-action 0.0996  NLL 0.1675  Brier 0.0542  promise-gap 0.609  over-promise@0.5 +0.648  (acts on 8.94%)
+    platt          ECE 0.0036  per-action 0.0042  NLL 0.0388  Brier 0.0083  promise-gap 0.373  over-promise@0.5 +0.323  (acts on 0.19%)
+    offset_fix     ECE 0.0074  per-action 0.0085  NLL 0.0373  Brier 0.0089  promise-gap 0.334  over-promise@0.5 +0.218  (acts on 0.17%)
+    offset_em_set  ECE 0.0816  per-action 0.0846  NLL 0.2053  Brier 0.0553  promise-gap 0.693  over-promise@0.5 +0.688  (acts on 7.92%)
+    offset_em_cloud ECE 0.1520  per-action 0.1522  NLL 1.6985  Brier 0.1439  promise-gap 0.903  over-promise@0.5 +0.910  (acts on 15.88%)
+    platt_em_cloud ECE 0.0874  per-action 0.0876  NLL 0.8460  Brier 0.0811  promise-gap 0.858  over-promise@0.5 +0.864  (acts on 9.25%)
+
+=== Language  (language_view, epoch 3)
+  full_3d: mIoU@best 0.1193  AUC 0.9487
+    as_trained     ECE 0.1241  per-action 0.1241  NLL 0.2243  Brier 0.0714  promise-gap 0.660  over-promise@0.5 +0.695  (acts on 10.97%)
+    temperature    ECE 0.1317  per-action 0.1317  NLL 0.2228  Brier 0.0702  promise-gap 0.636  over-promise@0.5 +0.677  (acts on 10.97%)
+    platt          ECE 0.0011  per-action 0.0015  NLL 0.0298  Brier 0.0077  promise-gap 0.038  over-promise@0.5 -0.066  (acts on 0.09%)
+    offset_fix     ECE 0.0095  per-action 0.0096  NLL 0.0340  Brier 0.0087  promise-gap 0.088  over-promise@0.5 -0.001  (acts on 0.14%)
+    offset_em_set  ECE 0.2754  per-action 0.2755  NLL 1.3870  Brier 0.2208  promise-gap 0.826  over-promise@0.5 +0.829  (acts on 28.43%)
+    offset_em_cloud ECE 0.3294  per-action 0.3298  NLL 4.0875  Brier 0.3178  promise-gap 0.940  over-promise@0.5 +0.946  (acts on 33.91%)
+    platt_em_cloud ECE 0.0944  per-action 0.0947  NLL 0.9013  Brier 0.0866  promise-gap 0.842  over-promise@0.5 +0.851  (acts on 10.26%)
+  single_view_2p5d: mIoU@best 0.0851  AUC 0.9304
+    as_trained     ECE 0.1221  per-action 0.1221  NLL 0.2161  Brier 0.0685  promise-gap 0.654  over-promise@0.5 +0.692  (acts on 10.26%)
+    temperature    ECE 0.1300  per-action 0.1300  NLL 0.2160  Brier 0.0676  promise-gap 0.631  over-promise@0.5 +0.674  (acts on 10.26%)
+    platt          ECE 0.0015  per-action 0.0024  NLL 0.0327  Brier 0.0080  promise-gap 0.093  over-promise@0.5 +0.100  (acts on 0.02%)
+    offset_fix     ECE 0.0080  per-action 0.0085  NLL 0.0354  Brier 0.0088  promise-gap 0.171  over-promise@0.5 +0.200  (acts on 0.06%)
+    offset_em_set  ECE 0.2812  per-action 0.2831  NLL 1.3866  Brier 0.2327  promise-gap 0.836  over-promise@0.5 +0.842  (acts on 29.44%)
+    offset_em_cloud ECE 0.3297  per-action 0.3301  NLL 4.0069  Brier 0.3172  promise-gap 0.939  over-promise@0.5 +0.946  (acts on 33.83%)
+    platt_em_cloud ECE 0.0872  per-action 0.0875  NLL 0.8040  Brier 0.0802  promise-gap 0.847  over-promise@0.5 +0.855  (acts on 9.35%)
+
+
+PROMISE GAP (claimed vs delivered; 0 = honest)
+model            condition              as_trained     temperature           platt      offset_fix   offset_em_set offset_em_cloud  platt_em_cloud
+Shape-only       full_3d                    0.6671          0.5296          0.0167          0.1646          0.5666          0.8841          0.8169
+Shape-only       single_view_2p5d           0.6462          0.5225          0.0753          0.2369          0.6603          0.8932          0.8654
+Shape-only       full_3d                    0.6712          0.5583          0.0386          0.3389          0.6166          0.8894          0.8303
+Shape-only       single_view_2p5d           0.6550          0.5624          0.0348          0.3032          0.6586          0.8958          0.8521
+Language         full_3d                    0.6711          0.5883          0.0378          0.1019          0.5949          0.8942          0.8166
+Language         single_view_2p5d           0.6720          0.6094          0.3726          0.3336          0.6926          0.9026          0.8581
+Language         full_3d                    0.6601          0.6360          0.0383          0.0878          0.8258          0.9402          0.8422
+Language         single_view_2p5d           0.6536          0.6310          0.0933          0.1706          0.8361          0.9395          0.8470
+
+ECE
+model            condition              as_trained     temperature           platt      offset_fix   offset_em_set offset_em_cloud  platt_em_cloud
+Shape-only       full_3d                    0.0811          0.0875          0.0004          0.0074          0.0451          0.1117          0.0721
+Shape-only       single_view_2p5d           0.0845          0.1071          0.0027          0.0053          0.0544          0.1382          0.0963
+Shape-only       full_3d                    0.0900          0.0996          0.0008          0.0088          0.0547          0.1250          0.0801
+Shape-only       single_view_2p5d           0.0911          0.1066          0.0015          0.0070          0.0560          0.1331          0.0846
+Language         full_3d                    0.0877          0.0971          0.0009          0.0080          0.0543          0.1303          0.0740
+Language         single_view_2p5d           0.0871          0.0996          0.0036          0.0074          0.0816          0.1520          0.0874
+Language         full_3d                    0.1241          0.1317          0.0011          0.0095          0.2754          0.3294          0.0944
+Language         single_view_2p5d           0.1221          0.1300          0.0015          0.0080          0.2812          0.3297          0.0872
+
+NLL
+model            condition              as_trained     temperature           platt      offset_fix   offset_em_set offset_em_cloud  platt_em_cloud
+Shape-only       full_3d                    0.1657          0.1405          0.0262          0.0297          0.0851          1.3011          0.7208
+Shape-only       single_view_2p5d           0.1626          0.1610          0.0353          0.0348          0.1378          1.4690          0.9323
+Shape-only       full_3d                    0.1819          0.1593          0.0271          0.0316          0.1071          1.4790          0.8195
+Shape-only       single_view_2p5d           0.1759          0.1646          0.0304          0.0327          0.1238          1.5486          0.8548
+Language         full_3d                    0.1744          0.1635          0.0267          0.0301          0.0997          1.5439          0.7334
+Language         single_view_2p5d           0.1742          0.1675          0.0388          0.0373          0.2053          1.6985          0.8460
+Language         full_3d                    0.2243          0.2228          0.0298          0.0340          1.3870          4.0875          0.9013
+Language         single_view_2p5d           0.2161          0.2160          0.0327          0.0354          1.3866          4.0069          0.8040
+
+[saved] outputs/logs/trust_report_view.json  and  outputs/figures/trust_report_view_promise_curves.png

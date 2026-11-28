@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"sword\",\n  \"summary\": \"The object has a long, narrow blade with a hilt, typical of a sword.\",\n  \"affordances\": [\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The blade is long and sharp, suitable for cutting.\"\n    },\n    {\n      \"action\": \"stab\",\n      \"rationale\": \"The hilt and blade design suggest it is meant for thrusting.\"\n    },\n    {\n      \"action\": \"slash\",\n      \"rationale\": \"The blade is long and narrow, ideal for slicing.\"\n    },\n    {\n      \"action\": \"parry\",\n      \"rationale\": \"The hilt provides a grip for deflecting attacks.\"\n    },\n    {\n      \"action\": \"throw\",\n      \"rationale\": \"The hilt and blade design allow for a strong grip and launch.\"\n    },\n    {\n      \"action\": \"hold\",\n      \"rationale\": \"The hilt provides a stable grip for holding the sword.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "sword",
+    "summary": "The object has a long, narrow blade with a hilt, typical of a sword.",
+    "affordances": [
+      {
+        "action": "cut",
+        "rationale": "The blade is long and sharp, suitable for cutting."
+      },
+      {
+        "action": "stab",
+        "rationale": "The hilt and blade design suggest it is meant for thrusting."
+      },
+      {
+        "action": "slash",
+        "rationale": "The blade is long and narrow, ideal for slicing."
+      },
+      {
+        "action": "parry",
+        "rationale": "The hilt provides a grip for deflecting attacks."
+      },
+      {
+        "action": "throw",
+        "rationale": "The hilt and blade design allow for a strong grip and launch."
+      },
+      {
+        "action": "hold",
+        "rationale": "The hilt provides a stable grip for holding the sword."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.8,
+  "time": "2026-11-19 17:53:26"
+}

@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/toilet_0348.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "toilet",
+  "llm_summary": "The rendering shows a classic toilet bowl shape with a seat and lid, consistent with a standard WC.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle - to pick up the toilet bowl",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Bowl - to move it",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "open",
+      "rationale": "Seat - to open the seat",
+      "mapped_to": "openable",
+      "resolved_to": "openable"
+    },
+    {
+      "llm_action": "sit on",
+      "rationale": "Bowl - to sit on it",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "Flushing mechanism (implied) - to activate the flush",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Bowl - to contain waste",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "open",
+    "sit on",
+    "press",
+    "contain"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

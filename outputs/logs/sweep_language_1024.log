@@ -1,0 +1,40 @@
+checkpoint: language_1024 (epoch 8)
+val shapes: 2285 on cpu
+  200/2285
+  400/2285
+  600/2285
+  800/2285
+  1000/2285
+  1200/2285
+  1400/2285
+  1600/2285
+  1800/2285
+  2000/2285
+  2200/2285
+
+  mIoU @0.5        0.0659
+  mIoU @best thr   0.1478   <-- comparable to published
+  AUC              0.9507
+  ECE              0.1028
+
+  threshold tuning alone multiplies mIoU by 2.2x — that gap IS the miscalibration this project targets.
+
+  per-affordance:  IoU@0.5 -> IoU@best (at threshold)
+    grasp        0.0520 -> 0.1115 (t=0.95)
+    contain      0.0638 -> 0.1201 (t=0.90)
+    lift         0.0694 -> 0.1084 (t=0.75)
+    open         0.0598 -> 0.0756 (t=0.80)
+    lay on       0.0825 -> 0.1635 (t=0.90)
+    sit on       0.2022 -> 0.4047 (t=0.90)
+    support      0.1035 -> 0.1994 (t=0.90)
+    wrap grasp   0.0455 -> 0.0772 (t=0.90)
+    pour         0.0477 -> 0.1372 (t=0.90)
+    move         0.0764 -> 0.1543 (t=0.85)
+    display      0.1178 -> 0.3696 (t=0.95)
+    push         0.0217 -> 0.0521 (t=0.80)
+    pull         0.0054 -> 0.0068 (t=0.55)
+    listen       0.0785 -> 0.1651 (t=0.95)
+    wear         0.0342 -> 0.0669 (t=0.85)
+    press        0.0668 -> 0.1630 (t=0.90)
+    cut          0.0283 -> 0.0940 (t=0.90)
+    stab         0.0308 -> 0.1917 (t=0.90)

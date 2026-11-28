@@ -1,0 +1,207 @@
+109 unknown objects ['Knife', 'Mug', 'Bowl', 'Bottle']; models language_base/baseline_base; LLM answers: gemma3_4b 109, qwen2_5vl_7b 109
+probabilities done
+  thr 0.20  min   5  gemma: precision 0.78 recall 0.35 maps 68  region-correct 0.16
+  thr 0.20  min  10  gemma: precision 0.78 recall 0.35 maps 68  region-correct 0.15
+  thr 0.20  min  20  gemma: precision 0.78 recall 0.34 maps 68  region-correct 0.14
+  thr 0.20  min  40  gemma: precision 0.78 recall 0.33 maps 67  region-correct 0.13
+  thr 0.20  min  80  gemma: precision 0.78 recall 0.30 maps 62  region-correct 0.10
+  thr 0.25  min   5  gemma: precision 0.80 recall 0.31 maps 67  region-correct 0.20
+  thr 0.25  min  10  gemma: precision 0.81 recall 0.31 maps 66  region-correct 0.19
+  thr 0.25  min  20  gemma: precision 0.80 recall 0.29 maps 66  region-correct 0.18
+  thr 0.25  min  40  gemma: precision 0.79 recall 0.27 maps 63  region-correct 0.17
+  thr 0.25  min  80  gemma: precision 0.80 recall 0.22 maps 56  region-correct 0.06
+  thr 0.30  min   5  gemma: precision 0.83 recall 0.26 maps 63  region-correct 0.24
+  thr 0.30  min  10  gemma: precision 0.83 recall 0.25 maps 62  region-correct 0.25
+  thr 0.30  min  20  gemma: precision 0.85 recall 0.24 maps 59  region-correct 0.24
+  thr 0.30  min  40  gemma: precision 0.84 recall 0.21 maps 55  region-correct 0.20
+  thr 0.30  min  80  gemma: precision 0.88 recall 0.16 maps 50  region-correct 0.06
+  thr 0.35  min   5  gemma: precision 0.85 recall 0.19 maps 55  region-correct 0.28
+  thr 0.35  min  10  gemma: precision 0.85 recall 0.17 maps 53  region-correct 0.27
+  thr 0.35  min  20  gemma: precision 0.85 recall 0.15 maps 50  region-correct 0.23
+  thr 0.35  min  40  gemma: precision 0.88 recall 0.12 maps 43  region-correct 0.16
+  thr 0.35  min  80  gemma: precision 0.92 recall 0.07 maps 26  region-correct 0.11
+  thr 0.40  min   5  gemma: precision 0.83 recall 0.10 maps 42  region-correct 0.38
+  thr 0.40  min  10  gemma: precision 0.80 recall 0.08 maps 38  region-correct 0.35
+  thr 0.40  min  20  gemma: precision 0.89 recall 0.08 maps 31  region-correct 0.33
+  thr 0.40  min  40  gemma: precision 0.85 recall 0.04 maps 13  region-correct 0.29
+  thr 0.40  min  80  gemma: precision 0.00 recall 0.01 maps 0  region-correct 0.00
+sanity: scan at 0.3/20 matches the evaluation on 109/109 objects
+known: 210 objects
+  known thr 0.20 min   5: precision 0.87 recall 0.65 region-correct 0.22
+  known thr 0.20 min  10: precision 0.88 recall 0.63 region-correct 0.21
+  known thr 0.20 min  20: precision 0.88 recall 0.61 region-correct 0.19
+  known thr 0.20 min  40: precision 0.88 recall 0.57 region-correct 0.18
+  known thr 0.20 min  80: precision 0.88 recall 0.49 region-correct 0.13
+  known thr 0.25 min   5: precision 0.89 recall 0.53 region-correct 0.31
+  known thr 0.25 min  10: precision 0.89 recall 0.51 region-correct 0.30
+  known thr 0.25 min  20: precision 0.89 recall 0.49 region-correct 0.29
+  known thr 0.25 min  40: precision 0.90 recall 0.43 region-correct 0.26
+  known thr 0.25 min  80: precision 0.94 recall 0.34 region-correct 0.22
+  known thr 0.30 min   5: precision 0.91 recall 0.41 region-correct 0.39
+  known thr 0.30 min  10: precision 0.92 recall 0.39 region-correct 0.38
+  known thr 0.30 min  20: precision 0.92 recall 0.35 region-correct 0.36
+  known thr 0.30 min  40: precision 0.92 recall 0.30 region-correct 0.35
+  known thr 0.30 min  80: precision 0.95 recall 0.20 region-correct 0.32
+  known thr 0.35 min   5: precision 0.95 recall 0.28 region-correct 0.47
+  known thr 0.35 min  10: precision 0.94 recall 0.27 region-correct 0.48
+  known thr 0.35 min  20: precision 0.95 recall 0.23 region-correct 0.46
+  known thr 0.35 min  40: precision 0.96 recall 0.19 region-correct 0.44
+  known thr 0.35 min  80: precision 0.98 recall 0.13 region-correct 0.45
+  known thr 0.40 min   5: precision 0.95 recall 0.20 region-correct 0.58
+  known thr 0.40 min  10: precision 0.95 recall 0.18 region-correct 0.60
+  known thr 0.40 min  20: precision 0.95 recall 0.16 region-correct 0.61
+  known thr 0.40 min  40: precision 0.98 recall 0.12 region-correct 0.63
+  known thr 0.40 min  80: precision 0.96 recall 0.08 region-correct 0.67
+known, found by true part size: {"0-19": {"true_actions": 92, "found": 0.08695652173913043}, "20-49": {"true_actions": 146, "found": 0.3219178082191781}, "50-99": {"true_actions": 124, "found": 0.3951612903225806}, "100-199": {"true_actions": 85, "found": 0.5176470588235295}, "200+": {"true_actions": 15, "found": 0.6}}
+{
+ "miss_reasons": {
+  "gemma3_4b": {
+   "3D: no point above threshold": 133,
+   "LLM did not propose it": 109,
+   "found": 113,
+   "3D: largest connected part < 20 points": 13
+  },
+  "qwen2_5vl_7b": {
+   "3D: no point above threshold": 186,
+   "LLM did not propose it": 42,
+   "found": 130,
+   "3D: largest connected part < 20 points": 10
+  }
+ },
+ "too_few_points": {
+  "Bowl:contain": {
+   "cases": 2,
+   "median_largest_part": 8.0,
+   "median_true_points": 44.0
+  },
+  "Bowl:wrap_grasp": {
+   "cases": 1,
+   "median_largest_part": 17.0,
+   "median_true_points": 271.0
+  },
+  "Bowl:pourable": {
+   "cases": 1,
+   "median_largest_part": 3.0,
+   "median_true_points": 10.0
+  },
+  "Bottle:contain": {
+   "cases": 7,
+   "median_largest_part": 9.0,
+   "median_true_points": 56.0
+  },
+  "Bottle:wrap_grasp": {
+   "cases": 1,
+   "median_largest_part": 8.0,
+   "median_true_points": 44.0
+  },
+  "Bottle:pourable": {
+   "cases": 2,
+   "median_largest_part": 7.0,
+   "median_true_points": 29.0
+  },
+  "Bottle:openable": {
+   "cases": 1,
+   "median_largest_part": 1.0,
+   "median_true_points": 97.0
+  },
+  "Mug:pourable": {
+   "cases": 1,
+   "median_largest_part": 9.0,
+   "median_true_points": 33.0
+  },
+  "Mug:contain": {
+   "cases": 1,
+   "median_largest_part": 15.0,
+   "median_true_points": 21.0
+  }
+ },
+ "symmetry": {
+  "Knife": {
+   "n": 31,
+   "asymmetry": 0.017252370715141296,
+   "gemma3_4b": {
+    "identified": 0.9032258064516129,
+    "recall": 0.0,
+    "precision": 0.0,
+    "objects_with_map": 2
+   },
+   "qwen2_5vl_7b": {
+    "identified": 0.8387096774193549,
+    "recall": 0.0,
+    "precision": 0.0,
+    "objects_with_map": 2
+   }
+  },
+  "Mug": {
+   "n": 19,
+   "asymmetry": 0.03434351831674576,
+   "gemma3_4b": {
+    "identified": 0.7368421052631579,
+    "recall": 0.35087719298245607,
+    "precision": 0.7745098039215685,
+    "objects_with_map": 17
+   },
+   "qwen2_5vl_7b": {
+    "identified": 1.0,
+    "recall": 0.37719298245614025,
+    "precision": 0.7745098039215685,
+    "objects_with_map": 17
+   }
+  },
+  "Bowl": {
+   "n": 18,
+   "asymmetry": 0.02059832587838173,
+   "gemma3_4b": {
+    "identified": 0.7222222222222222,
+    "recall": 0.574074074074074,
+    "precision": 0.8928571428571429,
+    "objects_with_map": 14
+   },
+   "qwen2_5vl_7b": {
+    "identified": 0.8888888888888888,
+    "recall": 0.7222222222222222,
+    "precision": 0.90625,
+    "objects_with_map": 16
+   }
+  },
+  "Bottle": {
+   "n": 41,
+   "asymmetry": 0.01798432320356369,
+   "gemma3_4b": {
+    "identified": 0.8048780487804879,
+    "recall": 0.2207317073170732,
+    "precision": 0.9423076923076923,
+    "objects_with_map": 26
+   },
+   "qwen2_5vl_7b": {
+    "identified": 0.8780487804878049,
+    "recall": 0.25243902439024396,
+    "precision": 0.9375,
+    "objects_with_map": 32
+   }
+  }
+ },
+ "found_by_true_part_size": {
+  "20-49": {
+   "true_actions": 120,
+   "found": 0.30833333333333335
+  },
+  "0-19": {
+   "true_actions": 74,
+   "found": 0.22972972972972974
+  },
+  "50-99": {
+   "true_actions": 104,
+   "found": 0.38461538461538464
+  },
+  "100-199": {
+   "true_actions": 62,
+   "found": 0.3387096774193548
+  },
+  "200+": {
+   "true_actions": 8,
+   "found": 0.5
+  }
+ }
+}
+[saved] outputs/logs/agreement_threshold_base.json

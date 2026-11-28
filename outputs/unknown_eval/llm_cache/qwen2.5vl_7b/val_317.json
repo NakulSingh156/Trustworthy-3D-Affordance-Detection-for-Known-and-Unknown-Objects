@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"earphone\",\n  \"summary\": \"The object has a curved shape with a small circular component, typical of earphones.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The small circular component could be the earbud, which is typically held in the hand.\"\n    },\n    {\n      \"action\": \"insert\",\n      \"rationale\": \"The curved shape suggests it is designed to fit into an ear, which is a common action with earphones.\"\n    },\n    {\n      \"action\": \"listen\",\n      \"rationale\": \"Earphones are used to listen to audio, which is their primary function.\"\n    },\n    {\n      \"action\": \"wear\",\n      \"rationale\": \"Earphones are often worn in the ear, which is a common action with this object.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object could be displayed for sale or demonstration purposes.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object could be displayed for sale or demonstration purposes.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "earphone",
+    "summary": "The object has a curved shape with a small circular component, typical of earphones.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The small circular component could be the earbud, which is typically held in the hand."
+      },
+      {
+        "action": "insert",
+        "rationale": "The curved shape suggests it is designed to fit into an ear, which is a common action with earphones."
+      },
+      {
+        "action": "listen",
+        "rationale": "Earphones are used to listen to audio, which is their primary function."
+      },
+      {
+        "action": "wear",
+        "rationale": "Earphones are often worn in the ear, which is a common action with this object."
+      },
+      {
+        "action": "display",
+        "rationale": "The object could be displayed for sale or demonstration purposes."
+      },
+      {
+        "action": "display",
+        "rationale": "The object could be displayed for sale or demonstration purposes."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.0,
+  "time": "2026-11-26 08:11:29"
+}

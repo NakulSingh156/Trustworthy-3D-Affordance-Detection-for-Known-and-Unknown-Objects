@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"knife\",\"summary\":\"The image shows a knife with a blade and handle, represented in a 3D rendering with varying shading to indicate depth.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - for gripping and holding the knife.\",\"support\":\"Handle\"}, {\"action\":\"cut\",\"rationale\":\"Blade - for slicing and separating materials.\",\"support\":\"Blade\"}, {\"action\":\"rotate\",\"rationale\":\"Blade - for changing the angle of attack during cutting.\",\"support\":\"Blade\"}, {\"action\":\"push\",\"rationale\":\"Blade - for applying pressure to cut through an object.\",\"support\":\"Blade\"}, {\"action\":\"lift\",\"rationale\":\"Handle - for raising the knife.\",\"support\":\"Handle\"}, {\"action\":\"place\",\"rationale\":\"Handle - for setting the knife down.\",\"support\":\"Handle\"}]}",
+  "response": {
+    "object_type": "knife",
+    "summary": "The image shows a knife with a blade and handle, represented in a 3D rendering with varying shading to indicate depth.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - for gripping and holding the knife.",
+        "support": "Handle"
+      },
+      {
+        "action": "cut",
+        "rationale": "Blade - for slicing and separating materials.",
+        "support": "Blade"
+      },
+      {
+        "action": "rotate",
+        "rationale": "Blade - for changing the angle of attack during cutting.",
+        "support": "Blade"
+      },
+      {
+        "action": "push",
+        "rationale": "Blade - for applying pressure to cut through an object.",
+        "support": "Blade"
+      },
+      {
+        "action": "lift",
+        "rationale": "Handle - for raising the knife.",
+        "support": "Handle"
+      },
+      {
+        "action": "place",
+        "rationale": "Handle - for setting the knife down.",
+        "support": "Handle"
+      }
+    ]
+  },
+  "seconds": 9.5,
+  "time": "2026-11-19 16:48:53"
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"battery\",\n  \"summary\": \"The object has a cylindrical shape with a flat top and bottom, typical of batteries. The uniform dot pattern suggests a uniform material, which is common in battery construction.\",\n  \"affordances\": [\n    {\n      \"action\": \"charge\",\n      \"rationale\": \"The object's cylindrical shape and flat top and bottom are consistent with a battery design, which is used to store and release electrical energy.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The object's cylindrical shape allows it to be rotated, which is a common action for batteries to ensure even wear and tear.\"\n    },\n    {\n      \"action\": \"insert\",\n      \"rationale\": \"The flat top and bottom suggest that the object can be inserted into a battery holder or charger.\"\n    },\n    {\n      \"action\": \"extract\",\n      \"rationale\": \"The flat top and bottom also suggest that the object can be removed from a battery holder or charger.\"\n    },\n    {\n      \"action\": \"test\",\n      \"rationale\": \"The object's cylindrical shape and flat top and bottom allow for easy insertion into a testing device to check its electrical properties.\"\n    },\n    {\n      \"action\": \"replace\",\n      \"rationale\": \"The object's cylindrical shape and flat top and bottom allow for easy replacement in a battery holder or charger.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "battery",
+    "summary": "The object has a cylindrical shape with a flat top and bottom, typical of batteries. The uniform dot pattern suggests a uniform material, which is common in battery construction.",
+    "affordances": [
+      {
+        "action": "charge",
+        "rationale": "The object's cylindrical shape and flat top and bottom are consistent with a battery design, which is used to store and release electrical energy."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The object's cylindrical shape allows it to be rotated, which is a common action for batteries to ensure even wear and tear."
+      },
+      {
+        "action": "insert",
+        "rationale": "The flat top and bottom suggest that the object can be inserted into a battery holder or charger."
+      },
+      {
+        "action": "extract",
+        "rationale": "The flat top and bottom also suggest that the object can be removed from a battery holder or charger."
+      },
+      {
+        "action": "test",
+        "rationale": "The object's cylindrical shape and flat top and bottom allow for easy insertion into a testing device to check its electrical properties."
+      },
+      {
+        "action": "replace",
+        "rationale": "The object's cylindrical shape and flat top and bottom allow for easy replacement in a battery holder or charger."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.8,
+  "time": "2026-11-19 18:05:46"
+}

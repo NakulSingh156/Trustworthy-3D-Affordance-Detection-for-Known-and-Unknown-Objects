@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"book\",\n  \"summary\": \"The object has a rectangular shape with a thickness, consistent with a book. The side view shows a spine, which is typical for books.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The front view shows a rectangular shape with a thickness, which is suitable for a book. The user could grasp the book to hold it.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The side view shows a spine, which is where the pages are bound. The user could open the book to read or browse through the pages.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows the cover of the book, which is where the title and author's name are typically displayed. The user could display the book to show the cover.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The side view shows the spine, which is where the pages are bound. The user could push the pages to turn them.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The side view shows the spine, which is where the pages are bound. The user could pull the pages to turn them.\"\n    },\n    {\n      \"action\": \"listen\",\n      \"rationale\": \"The front view shows the cover of the book, which is where the title and author's name are typically displayed. The user could listen to the title or author's name.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "book",
+    "summary": "The object has a rectangular shape with a thickness, consistent with a book. The side view shows a spine, which is typical for books.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The front view shows a rectangular shape with a thickness, which is suitable for a book. The user could grasp the book to hold it."
+      },
+      {
+        "action": "open",
+        "rationale": "The side view shows a spine, which is where the pages are bound. The user could open the book to read or browse through the pages."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows the cover of the book, which is where the title and author's name are typically displayed. The user could display the book to show the cover."
+      },
+      {
+        "action": "push",
+        "rationale": "The side view shows the spine, which is where the pages are bound. The user could push the pages to turn them."
+      },
+      {
+        "action": "pull",
+        "rationale": "The side view shows the spine, which is where the pages are bound. The user could pull the pages to turn them."
+      },
+      {
+        "action": "listen",
+        "rationale": "The front view shows the cover of the book, which is where the title and author's name are typically displayed. The user could listen to the title or author's name."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 23.1,
+  "time": "2026-11-26 08:21:37"
+}

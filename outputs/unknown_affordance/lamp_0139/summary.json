@@ -1,0 +1,28 @@
+{
+  "input": "data/raw/modelnet40/demo/lamp_0139.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Lamp",
+  "llm_summary": "The rendering shows a floor lamp with a shade and a central stem, consistent with a common household lighting fixture.",
+  "llm_actions": [
+    {
+      "llm_action": "lay on",
+      "rationale": "The lamp's shade is designed to be laid on.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lay on"
+  ],
+  "scan_supported_without_llm": [
+    "wrap_grasp"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_base",
+    "baseline_base"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

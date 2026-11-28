@@ -1,0 +1,82 @@
+{
+  "input": "data/raw/modelnet40/demo/stool_0099.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "chair",
+  "llm_summary": "The image shows a chair with a backrest, legs, and a seat, depicted from multiple viewpoints.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The chair's overall shape and the presence of legs suggest it can be lifted.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "sit on",
+      "rationale": "The chair's design is intended for sitting.",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The legs provide a stable base for support.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The robot could grasp the chair's backrest or legs.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The chair's shape is suitable for laying on.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The robot could push the chair to move it.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    }
+  ],
+  "supported": [
+    {
+      "label": "sit on",
+      "source": "mapped",
+      "llm_word": "sit on",
+      "trust": 44.45,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 0.44",
+      "n_points": 191
+    },
+    {
+      "label": "support",
+      "source": "mapped",
+      "llm_word": "support",
+      "trust": 39.06,
+      "verdict": "Conditionally Trusted",
+      "note": "",
+      "n_points": 79
+    }
+  ],
+  "deferred": [
+    "lift",
+    "grasp",
+    "lay on",
+    "push"
+  ],
+  "scan_supported_without_llm": [
+    "sittable",
+    "support",
+    "move"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_base",
+    "baseline_base"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

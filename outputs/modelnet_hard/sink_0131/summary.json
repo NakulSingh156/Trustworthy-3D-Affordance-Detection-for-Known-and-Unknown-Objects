@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/sink_0131.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Box",
+  "llm_summary": "The point cloud rendering shows a rectangular prism with a lid, consistent with a box or container.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The overall shape and the lid suggest lifting the box.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "open",
+      "rationale": "The lid is a prominent feature, suggesting opening it.",
+      "mapped_to": "openable",
+      "resolved_to": "openable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The box shape is designed to contain objects.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The box can be placed on a surface.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The box can be pushed along a surface.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "The box can be used to display items.",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "open",
+    "contain",
+    "lay on",
+    "push",
+    "display"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

@@ -1,0 +1,74 @@
+  [1/30] val_216: text =  type =  mapped actions =
+  [2/30] val_226: text =  type =  mapped actions =
+  [3/30] val_236: text =  type =  mapped actions =
+  [4/30] val_246: text =  type =  mapped actions =
+  [5/30] val_256: text =  type =  mapped actions =
+  [6] val_278: cached answer came from seed 2; skipped
+  [7/30] val_288: text =  type =  mapped actions =
+  [8/30] val_298: text =  type =  mapped actions =
+  [9/30] val_308: text =  type =  mapped actions =
+  [10/30] val_318: text =  type =  mapped actions =
+  [11/30] val_328: text =  type =  mapped actions =
+  [12/30] val_338: text =  type =  mapped actions =
+  [13/30] val_348: text =  type =  mapped actions =
+  [14/30] val_358: text =  type =  mapped actions =
+  [15/30] val_368: text =  type =  mapped actions =
+  [16/30] val_378: text =  type =  mapped actions =
+  [17/30] val_388: text =  type =  mapped actions =
+  [18/30] val_398: text =  type =  mapped actions =
+  [19/30] val_408: text =  type =  mapped actions =
+  [20/30] val_418: text =  type =  mapped actions =
+  [21/30] val_428: text =  type =  mapped actions =
+  [22/30] val_1049: text =  type =  mapped actions =
+  [23/30] val_1059: text =  type =  mapped actions =
+  [24/30] val_1069: text =  type =  mapped actions =
+  [25/30] val_1079: text =  type =  mapped actions =
+  [26/30] val_1089: text =  type =  mapped actions =
+  [27/30] val_1099: text =  type =  mapped actions =
+  [28/30] val_1345: text =  type =  mapped actions =
+  [29/30] val_1355: text =  type =  mapped actions =
+  [30/30] val_2219: text =  type =  mapped actions =
+{
+ "llm": "gemma3:4b (Ollama, local)",
+ "objects": 29,
+ "temperature": 0.2,
+ "seed": "as cached (0)",
+ "identical_text": 1.0,
+ "same_object_type": 1.0,
+ "same_actions": 1.0,
+ "same_mapped_actions": 1.0,
+ "mean_jaccard_mapped": 1.0
+}
+[saved] outputs/logs/llm_repeatability_gemma3_4b.json
+  [1/20] val_216: text =  type =  mapped actions =
+  [2/20] val_232: text =  type =  mapped actions =
+  [3/20] val_248: text =  type =  mapped actions =
+  [4/20] val_264: text =  type =  mapped actions =
+  [5/20] val_292: text =  type =  mapped actions =
+  [6/20] val_308: text =  type =  mapped actions =
+  [7/20] val_324: text =  type =  mapped actions =
+  [8/20] val_340: text =  type =  mapped actions =
+  [9/20] val_356: text =  type =  mapped actions =
+  [10/20] val_372: text =  type =  mapped actions =
+  [11/20] val_388: text =  type =  mapped actions =
+  [12/20] val_404: text =  type =  mapped actions =
+  [13/20] val_420: text =  type =  mapped actions =
+  [14/20] val_1047: text =  type =  mapped actions =
+  [15/20] val_1063: text =  type =  mapped actions =
+  [16/20] val_1079: text =  type =  mapped actions =
+  [17/20] val_1095: text =  type =  mapped actions =
+  [18/20] val_1347: text =  type =  mapped actions =
+  [19/20] val_2217: text =  type =  mapped actions =
+  [20/20] val_2233: text =  type =  mapped actions =
+{
+ "llm": "qwen2.5vl:7b (Ollama, local)",
+ "objects": 20,
+ "temperature": 0.2,
+ "seed": "as cached (0)",
+ "identical_text": 1.0,
+ "same_object_type": 1.0,
+ "same_actions": 1.0,
+ "same_mapped_actions": 1.0,
+ "mean_jaccard_mapped": 1.0
+}
+[saved] outputs/logs/llm_repeatability_qwen2.5vl_7b.json

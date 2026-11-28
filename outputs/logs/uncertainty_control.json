@@ -1,0 +1,35 @@
+{
+  "baseline_fix": {
+    "n_actions": 1879029,
+    "precision": 0.07714888913369622,
+    "auroc": {
+      "low-prob   (1-p)": 0.8451712509413932,
+      "entropy": 0.8244414049014626,
+      "margin     -(p-t)": 0.7040662771404218
+    },
+    "epoch": 18,
+    "kind": "baseline"
+  },
+  "language_fix": {
+    "n_actions": 2089452,
+    "precision": 0.06935742003166379,
+    "auroc": {
+      "low-prob   (1-p)": 0.8606648604950108,
+      "entropy": 0.8066244781695535,
+      "margin     -(p-t)": 0.7105366212847862
+    },
+    "epoch": 14,
+    "kind": "language"
+  },
+  "vl_fix": {
+    "n_actions": 2167329,
+    "precision": 0.06653212318019097,
+    "auroc": {
+      "low-prob   (1-p)": 0.8537967428929762,
+      "entropy": 0.7928793091088607,
+      "margin     -(p-t)": 0.7037798565537396
+    },
+    "epoch": 12,
+    "kind": "vl"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gemini-flash-latest",
+  "object": "val_1340",
+  "category": "Mug",
+  "secs": 46.85008192062378,
+  "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+  "identified": false
+}

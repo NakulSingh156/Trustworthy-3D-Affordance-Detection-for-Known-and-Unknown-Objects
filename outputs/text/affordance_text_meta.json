@@ -1,0 +1,31 @@
+{
+  "model": "ViT-B-32/laion2b_s34b_b79k",
+  "dim": 512,
+  "affordances": [
+    "grasp",
+    "contain",
+    "lift",
+    "openable",
+    "layable",
+    "sittable",
+    "support",
+    "wrap_grasp",
+    "pourable",
+    "move",
+    "displaY",
+    "pushable",
+    "pull",
+    "listen",
+    "wear",
+    "press",
+    "cut",
+    "stab"
+  ],
+  "templates": [
+    "a region of an object where you can {}",
+    "the part of the object you {}",
+    "a {} region",
+    "the {}able part of a 3D object",
+    "point cloud region affording {}"
+  ]
+}

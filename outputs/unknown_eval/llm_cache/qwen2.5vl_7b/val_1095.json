@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"cube\",\n  \"summary\": \"The object appears to be a cube based on the uniform distribution of points and the symmetrical views.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface, which is suitable for grasping.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The cube's uniform distribution suggests it is solid and can be lifted.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The bottom view shows a flat surface, which can support the cube.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The cube's symmetrical appearance makes it suitable for display.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The cube's solid structure allows for pushing.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The cube's solid structure allows for pulling.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "cube",
+    "summary": "The object appears to be a cube based on the uniform distribution of points and the symmetrical views.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface, which is suitable for grasping."
+      },
+      {
+        "action": "lift",
+        "rationale": "The cube's uniform distribution suggests it is solid and can be lifted."
+      },
+      {
+        "action": "support",
+        "rationale": "The bottom view shows a flat surface, which can support the cube."
+      },
+      {
+        "action": "display",
+        "rationale": "The cube's symmetrical appearance makes it suitable for display."
+      },
+      {
+        "action": "push",
+        "rationale": "The cube's solid structure allows for pushing."
+      },
+      {
+        "action": "pull",
+        "rationale": "The cube's solid structure allows for pulling."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.1,
+  "time": "2026-11-26 08:54:20"
+}

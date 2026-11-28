@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a narrow neck, typical of beverage bottles.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle has a wide, flat surface that a robot could use to securely hold it.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The bottle's shape allows for tilting to pour its contents.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The bottle's cylindrical shape allows for rotation to ensure it is properly positioned.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The bottle has a narrow neck, which could be opened to access its contents.\"\n    },\n    {\n      \"action\": \"carry\",\n      \"rationale\": \"The bottle's shape and size allow for it to be carried without spilling.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The bottle's shape allows for stacking with other bottles for storage or display.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a narrow neck, typical of beverage bottles.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle has a wide, flat surface that a robot could use to securely hold it."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The bottle's shape allows for tilting to pour its contents."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The bottle's cylindrical shape allows for rotation to ensure it is properly positioned."
+      },
+      {
+        "action": "open",
+        "rationale": "The bottle has a narrow neck, which could be opened to access its contents."
+      },
+      {
+        "action": "carry",
+        "rationale": "The bottle's shape and size allow for it to be carried without spilling."
+      },
+      {
+        "action": "stack",
+        "rationale": "The bottle's shape allows for stacking with other bottles for storage or display."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.4,
+  "time": "2026-11-19 18:16:43"
+}

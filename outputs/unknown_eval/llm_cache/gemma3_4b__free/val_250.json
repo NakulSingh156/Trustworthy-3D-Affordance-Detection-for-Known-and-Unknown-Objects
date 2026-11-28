@@ -1,0 +1,52 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bowl\",\"summary\":\"The rendering shows a bowl-shaped object with a rounded bottom and a slightly curved rim, consistent with a serving or decorative bowl.\",\"affordances\":[{\"action\":\"Lift\",\"rationale\":\"The bowl's shape suggests it can be lifted and carried.\",\"support\":\"Body\",\"confidence\":\"high\"}, {\"action\":\"Rotate\",\"rationale\":\"The bowl's shape allows for rotation to view from different angles.\",\"support\":\"Body\",\"confidence\":\"high\"}, {\"action\":\"Pour\",\"rationale\":\"The bowl's shape is suitable for pouring liquids or solids.\",\"support\":\"Body\",\"confidence\":\"medium\"}, {\"action\":\"Place\",\"rationale\":\"The bowl's shape is suitable for placing items on its surface.\",\"support\":\"Body\",\"confidence\":\"high\"}, {\"action\":\"Grasp\",\"rationale\":\"The bowl's shape allows for grasping with a gripper.\",\"support\":\"Body\",\"confidence\":\"high\"}, {\"action\":\"Inspect\",\"rationale\":\"The bowl's shape allows for visual inspection.\",\"support\":\"Body\",\"confidence\":\"high\"}]}",
+  "response": {
+    "object_type": "Bowl",
+    "summary": "The rendering shows a bowl-shaped object with a rounded bottom and a slightly curved rim, consistent with a serving or decorative bowl.",
+    "affordances": [
+      {
+        "action": "Lift",
+        "rationale": "The bowl's shape suggests it can be lifted and carried.",
+        "support": "Body",
+        "confidence": "high"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The bowl's shape allows for rotation to view from different angles.",
+        "support": "Body",
+        "confidence": "high"
+      },
+      {
+        "action": "Pour",
+        "rationale": "The bowl's shape is suitable for pouring liquids or solids.",
+        "support": "Body",
+        "confidence": "medium"
+      },
+      {
+        "action": "Place",
+        "rationale": "The bowl's shape is suitable for placing items on its surface.",
+        "support": "Body",
+        "confidence": "high"
+      },
+      {
+        "action": "Grasp",
+        "rationale": "The bowl's shape allows for grasping with a gripper.",
+        "support": "Body",
+        "confidence": "high"
+      },
+      {
+        "action": "Inspect",
+        "rationale": "The bowl's shape allows for visual inspection.",
+        "support": "Body",
+        "confidence": "high"
+      }
+    ]
+  },
+  "seconds": 10.5,
+  "time": "2026-11-19 16:59:13"
+}

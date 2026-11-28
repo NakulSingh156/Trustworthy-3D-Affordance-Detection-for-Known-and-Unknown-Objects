@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"filing cabinet\",\n  \"summary\": \"The object has a rectangular shape with a divided interior, typical of a filing cabinet, and is shown with drawers that can be pulled out.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The front view shows a handle on the top drawer, which is a common feature for opening drawers.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The side view shows a drawer partially open, indicating that it can be pulled out.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The side view shows a drawer partially open, indicating that it can be fully opened.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The top view shows the top of the cabinet, which is where items are typically displayed.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The side view shows a drawer partially open, indicating that it can be pushed back in.\"\n    },\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The front view shows a handle on the top drawer, which is a common feature for opening drawers.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "filing cabinet",
+    "summary": "The object has a rectangular shape with a divided interior, typical of a filing cabinet, and is shown with drawers that can be pulled out.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The front view shows a handle on the top drawer, which is a common feature for opening drawers."
+      },
+      {
+        "action": "pull",
+        "rationale": "The side view shows a drawer partially open, indicating that it can be pulled out."
+      },
+      {
+        "action": "open",
+        "rationale": "The side view shows a drawer partially open, indicating that it can be fully opened."
+      },
+      {
+        "action": "display",
+        "rationale": "The top view shows the top of the cabinet, which is where items are typically displayed."
+      },
+      {
+        "action": "push",
+        "rationale": "The side view shows a drawer partially open, indicating that it can be pushed back in."
+      },
+      {
+        "action": "grasp",
+        "rationale": "The front view shows a handle on the top drawer, which is a common feature for opening drawers."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.1,
+  "time": "2026-11-26 08:53:14"
+}

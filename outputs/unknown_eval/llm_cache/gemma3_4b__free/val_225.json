@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"sword\",\"summary\":\"The rendering clearly shows a sword with a blade and a hilt, represented in multiple views.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Hilt - the most prominent part for grasping and holding.\",\"support\":\"hilt\"}, {\"action\":\"lift\",\"rationale\":\"Blade - the primary action for wielding a sword.\",\"support\":\"blade\"}, {\"action\":\"rotate\",\"rationale\":\"Blade - to change the angle of attack.\",\"support\":\"blade\"}, {\"action\":\"push\",\"rationale\":\"Blade - to deliver a cutting motion.\",\"support\":\"blade\"}, {\"action\":\"stabilize\",\"rationale\":\"Hilt - to provide a secure grip and balance.\",\"support\":\"hilt\"}, {\"action\":\"drag\",\"rationale\":\"Blade - to move the sword along a surface.\",\"support\":\"blade\"}]}",
+  "response": {
+    "object_type": "sword",
+    "summary": "The rendering clearly shows a sword with a blade and a hilt, represented in multiple views.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Hilt - the most prominent part for grasping and holding.",
+        "support": "hilt"
+      },
+      {
+        "action": "lift",
+        "rationale": "Blade - the primary action for wielding a sword.",
+        "support": "blade"
+      },
+      {
+        "action": "rotate",
+        "rationale": "Blade - to change the angle of attack.",
+        "support": "blade"
+      },
+      {
+        "action": "push",
+        "rationale": "Blade - to deliver a cutting motion.",
+        "support": "blade"
+      },
+      {
+        "action": "stabilize",
+        "rationale": "Hilt - to provide a secure grip and balance.",
+        "support": "hilt"
+      },
+      {
+        "action": "drag",
+        "rationale": "Blade - to move the sword along a surface.",
+        "support": "blade"
+      }
+    ]
+  },
+  "seconds": 9.4,
+  "time": "2026-11-19 16:50:21"
+}

@@ -1,0 +1,34 @@
+language_e25 (epoch 17) — collecting logits ...
+fit 1143 shapes | test 1142 shapes (alternating, all categories)
+
+variant             ECE  mIoU@0.5  mIoU@best      AUC
+uncalibrated     0.0944    0.0658     0.1709   0.9688
+temp-global      0.1044    0.0658     0.1733   0.9688
+temp-channel     0.0974    0.0658     0.1647   0.9688
+prior-shift      0.0080    0.0357     0.1725   0.9688
+platt            0.0008    0.0461     0.1653   0.9688
+
+  0.5-vs-best gap: uncalibrated 2.60x  ->  prior-shift 4.84x
+  AUC is unchanged by construction — monotone maps cannot reorder points.
+
+  affordance    log w (predicted)  platt shift (fitted)  platt scale  best thr after shift
+  grasp                      3.91                 -4.87         1.06                  0.20
+  contain                    3.91                 -5.06         1.33                  0.15
+  lift                       3.91                 -5.46         0.93                  0.10
+  open                       3.91                 -4.45         1.03                  0.15
+  lay on                     3.91                 -4.49         1.17                  0.25
+  sit on                     3.50                 -5.36         1.64                  0.35
+  support                    3.06                 -5.07         1.58                  0.30
+  wrap grasp                 3.91                 -5.01         0.92                  0.20
+  pour                       3.91                 -4.55         0.99                  0.20
+  move                       2.95                 -4.40         1.39                  0.25
+  display                    3.91                 -4.51         1.44                  0.25
+  push                       3.91                 -5.40         1.75                  0.05
+  pull                       3.91                 -5.64         1.08                  0.05
+  listen                     3.91                 -4.48         1.02                  0.15
+  wear                       3.91                 -4.84         0.81                  0.15
+  press                      3.91                 -5.16         1.75                  0.10
+  cut                        3.91                 -5.95         1.40                  0.15
+  stab                       3.91                 -5.48         1.58                  0.15
+
+[saved] outputs/logs/language_e25_calibration.json

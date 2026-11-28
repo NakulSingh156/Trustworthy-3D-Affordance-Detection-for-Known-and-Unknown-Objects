@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a narrow neck, typical of a bottle design.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle's shape allows for a firm grip around the middle section.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The narrow neck suggests it could be used to pour liquid.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bottle could be displayed on a shelf or stand.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The bottle's shape could support a small object placed inside.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The bottle is light enough to be lifted by a human or a robot hand.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The bottle's shape implies it has a cap that can be opened.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a narrow neck, typical of a bottle design.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle's shape allows for a firm grip around the middle section."
+      },
+      {
+        "action": "pour",
+        "rationale": "The narrow neck suggests it could be used to pour liquid."
+      },
+      {
+        "action": "display",
+        "rationale": "The bottle could be displayed on a shelf or stand."
+      },
+      {
+        "action": "support",
+        "rationale": "The bottle's shape could support a small object placed inside."
+      },
+      {
+        "action": "lift",
+        "rationale": "The bottle is light enough to be lifted by a human or a robot hand."
+      },
+      {
+        "action": "open",
+        "rationale": "The bottle's shape implies it has a cap that can be opened."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.2,
+  "time": "2026-11-19 18:53:45"
+}

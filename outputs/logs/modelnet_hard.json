@@ -1,0 +1,2183 @@
+{
+  "objects": 72,
+  "identified": 0.4583333333333333,
+  "identified_novel_types": 0.4666666666666667,
+  "objects_with_map": 27,
+  "actions_proposed": 359,
+  "actions_kept": 36,
+  "verdicts": {
+    "Conditionally Trusted": 36
+  },
+  "kept_action_counts": {
+    "support": 9,
+    "wrap grasp": 7,
+    "contain": 7,
+    "pour": 5,
+    "sit on": 5,
+    "lay on": 2,
+    "move": 1
+  },
+  "per_class": {
+    "airplane": {
+      "n": 4,
+      "identified": 3,
+      "with_map": 0,
+      "names": [
+        [
+          "Airplane",
+          2
+        ],
+        [
+          "airplane",
+          1
+        ],
+        [
+          "Boeing B-52 Stratofortress",
+          1
+        ]
+      ]
+    },
+    "car": {
+      "n": 4,
+      "identified": 4,
+      "with_map": 1,
+      "names": [
+        [
+          "car",
+          4
+        ]
+      ]
+    },
+    "guitar": {
+      "n": 4,
+      "identified": 4,
+      "with_map": 0,
+      "names": [
+        [
+          "guitar",
+          4
+        ]
+      ]
+    },
+    "piano": {
+      "n": 4,
+      "identified": 2,
+      "with_map": 2,
+      "names": [
+        [
+          "chair",
+          2
+        ],
+        [
+          "piano",
+          1
+        ],
+        [
+          "Piano",
+          1
+        ]
+      ]
+    },
+    "toilet": {
+      "n": 4,
+      "identified": 3,
+      "with_map": 1,
+      "names": [
+        [
+          "toilet",
+          3
+        ],
+        [
+          "chair",
+          1
+        ]
+      ]
+    },
+    "sink": {
+      "n": 4,
+      "identified": 1,
+      "with_map": 1,
+      "names": [
+        [
+          "Box",
+          3
+        ],
+        [
+          "sink",
+          1
+        ]
+      ]
+    },
+    "bathtub": {
+      "n": 4,
+      "identified": 0,
+      "with_map": 2,
+      "names": [
+        [
+          "sink",
+          1
+        ],
+        [
+          "Brick",
+          1
+        ],
+        [
+          "Tablet",
+          1
+        ]
+      ]
+    },
+    "lamp": {
+      "n": 4,
+      "identified": 4,
+      "with_map": 2,
+      "names": [
+        [
+          "Lamp",
+          4
+        ]
+      ]
+    },
+    "radio": {
+      "n": 4,
+      "identified": 0,
+      "with_map": 2,
+      "names": [
+        [
+          "Box",
+          1
+        ],
+        [
+          "Remote Control",
+          1
+        ],
+        [
+          "remote",
+          1
+        ]
+      ]
+    },
+    "range_hood": {
+      "n": 4,
+      "identified": 0,
+      "with_map": 0,
+      "names": [
+        [
+          "Box",
+          2
+        ],
+        [
+          "chair",
+          1
+        ],
+        [
+          "Fruit Bowl",
+          1
+        ]
+      ]
+    },
+    "person": {
+      "n": 4,
+      "identified": 2,
+      "with_map": 0,
+      "names": [
+        [
+          "Person",
+          1
+        ],
+        [
+          "Santa",
+          1
+        ],
+        [
+          "statue",
+          1
+        ]
+      ]
+    },
+    "stairs": {
+      "n": 4,
+      "identified": 0,
+      "with_map": 2,
+      "names": [
+        [
+          "box",
+          1
+        ],
+        [
+          "Skull",
+          1
+        ],
+        [
+          "chair",
+          1
+        ]
+      ]
+    },
+    "sofa": {
+      "n": 4,
+      "identified": 0,
+      "with_map": 3,
+      "names": [
+        [
+          "chair",
+          2
+        ],
+        [
+          "armchair",
+          1
+        ],
+        [
+          "Bench",
+          1
+        ]
+      ]
+    },
+    "bench": {
+      "n": 4,
+      "identified": 2,
+      "with_map": 3,
+      "names": [
+        [
+          "bench",
+          2
+        ],
+        [
+          "table",
+          1
+        ],
+        [
+          "Box",
+          1
+        ]
+      ]
+    },
+    "desk": {
+      "n": 4,
+      "identified": 3,
+      "with_map": 2,
+      "names": [
+        [
+          "desk",
+          2
+        ],
+        [
+          "table",
+          1
+        ],
+        [
+          "chair",
+          1
+        ]
+      ]
+    },
+    "cup": {
+      "n": 4,
+      "identified": 3,
+      "with_map": 4,
+      "names": [
+        [
+          "mug",
+          2
+        ],
+        [
+          "glass",
+          1
+        ],
+        [
+          "Cup",
+          1
+        ]
+      ]
+    },
+    "laptop": {
+      "n": 4,
+      "identified": 0,
+      "with_map": 2,
+      "names": [
+        [
+          "box",
+          3
+        ],
+        [
+          "Box",
+          1
+        ]
+      ]
+    },
+    "monitor": {
+      "n": 4,
+      "identified": 2,
+      "with_map": 0,
+      "names": [
+        [
+          "monitor",
+          2
+        ],
+        [
+          "IBeam",
+          1
+        ],
+        [
+          "Speaker",
+          1
+        ]
+      ]
+    }
+  },
+  "rows": [
+    {
+      "object": "airplane_0627",
+      "class": "airplane",
+      "llm_object": "Airplane",
+      "identified": true,
+      "proposed": [
+        "lift",
+        "grasp",
+        "move",
+        "contain",
+        "support",
+        "display"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "grasp",
+        "move",
+        "contain",
+        "support",
+        "display"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "airplane_0628",
+      "class": "airplane",
+      "llm_object": "airplane",
+      "identified": true,
+      "proposed": [
+        "contain"
+      ],
+      "kept": [],
+      "deferred": [
+        "contain"
+      ],
+      "scan_without_llm": [
+        "layable"
+      ]
+    },
+    {
+      "object": "airplane_0629",
+      "class": "airplane",
+      "llm_object": "Boeing B-52 Stratofortress",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "support",
+        "grasp",
+        "move",
+        "display",
+        "press"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "support",
+        "grasp",
+        "move",
+        "display",
+        "press"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "airplane_0630",
+      "class": "airplane",
+      "llm_object": "Airplane",
+      "identified": true,
+      "proposed": [
+        "lift",
+        "grasp",
+        "move",
+        "support",
+        "display",
+        "contain"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "grasp",
+        "move",
+        "support",
+        "display",
+        "contain"
+      ],
+      "scan_without_llm": [
+        "layable"
+      ]
+    },
+    {
+      "object": "bathtub_0107",
+      "class": "bathtub",
+      "llm_object": "sink",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "pour",
+        "support",
+        "open",
+        "contain"
+      ],
+      "kept": [
+        [
+          "wrap grasp",
+          34.8,
+          "Conditionally Trusted"
+        ],
+        [
+          "pour",
+          37.4,
+          "Conditionally Trusted"
+        ],
+        [
+          "contain",
+          47.6,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "support",
+        "open"
+      ],
+      "scan_without_llm": [
+        "contain",
+        "wrap_grasp",
+        "pourable"
+      ]
+    },
+    {
+      "object": "bathtub_0108",
+      "class": "bathtub",
+      "llm_object": "Brick",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "grasp",
+        "lay on",
+        "push",
+        "display",
+        "support"
+      ],
+      "kept": [
+        [
+          "wrap grasp",
+          41.1,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "lay on",
+        "push",
+        "display",
+        "support"
+      ],
+      "scan_without_llm": [
+        "contain",
+        "wrap_grasp",
+        "pourable"
+      ]
+    },
+    {
+      "object": "bathtub_0109",
+      "class": "bathtub",
+      "llm_object": "Tablet",
+      "identified": false,
+      "proposed": [
+        "lay on"
+      ],
+      "kept": [],
+      "deferred": [
+        "lay on"
+      ],
+      "scan_without_llm": [
+        "contain",
+        "wrap_grasp",
+        "pourable"
+      ]
+    },
+    {
+      "object": "bathtub_0110",
+      "class": "bathtub",
+      "llm_object": "Box",
+      "identified": false,
+      "proposed": [
+        "open",
+        "lift",
+        "contain",
+        "lay on",
+        "support"
+      ],
+      "kept": [],
+      "deferred": [
+        "open",
+        "lift",
+        "contain",
+        "lay on",
+        "support"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "bench_0174",
+      "class": "bench",
+      "llm_object": "table",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "move",
+        "support",
+        "lay on",
+        "push",
+        "display"
+      ],
+      "kept": [
+        [
+          "support",
+          43.8,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "move",
+        "lay on",
+        "push",
+        "display"
+      ],
+      "scan_without_llm": [
+        "support"
+      ]
+    },
+    {
+      "object": "bench_0175",
+      "class": "bench",
+      "llm_object": "Box",
+      "identified": false,
+      "proposed": [
+        "lift"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift"
+      ],
+      "scan_without_llm": [
+        "support"
+      ]
+    },
+    {
+      "object": "bench_0176",
+      "class": "bench",
+      "llm_object": "bench",
+      "identified": true,
+      "proposed": [
+        "sit on",
+        "support",
+        "lay on",
+        "grasp"
+      ],
+      "kept": [
+        [
+          "support",
+          38.9,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "sit on",
+        "lay on",
+        "grasp"
+      ],
+      "scan_without_llm": [
+        "support"
+      ]
+    },
+    {
+      "object": "bench_0177",
+      "class": "bench",
+      "llm_object": "bench",
+      "identified": true,
+      "proposed": [
+        "sit on",
+        "support",
+        "lay on",
+        "grasp"
+      ],
+      "kept": [
+        [
+          "support",
+          39.1,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "sit on",
+        "lay on",
+        "grasp"
+      ],
+      "scan_without_llm": [
+        "support",
+        "move"
+      ]
+    },
+    {
+      "object": "car_0198",
+      "class": "car",
+      "llm_object": "car",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "open",
+        "move",
+        "support",
+        "contain"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "open",
+        "move",
+        "support",
+        "contain"
+      ],
+      "scan_without_llm": [
+        "layable"
+      ]
+    },
+    {
+      "object": "car_0199",
+      "class": "car",
+      "llm_object": "car",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "contain",
+        "move",
+        "display",
+        "press"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "contain",
+        "move",
+        "display",
+        "press"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "car_0200",
+      "class": "car",
+      "llm_object": "car",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "contain",
+        "move",
+        "push",
+        "support"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "contain",
+        "move",
+        "push",
+        "support"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "car_0201",
+      "class": "car",
+      "llm_object": "car",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "move",
+        "contain",
+        "support",
+        "push"
+      ],
+      "kept": [
+        [
+          "support",
+          41.7,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "grasp",
+        "lift",
+        "move",
+        "contain",
+        "push"
+      ],
+      "scan_without_llm": [
+        "support"
+      ]
+    },
+    {
+      "object": "cup_0080",
+      "class": "cup",
+      "llm_object": "mug",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "pour",
+        "contain",
+        "lay on",
+        "support"
+      ],
+      "kept": [
+        [
+          "pour",
+          46.6,
+          "Conditionally Trusted"
+        ],
+        [
+          "contain",
+          44.3,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "grasp",
+        "lift",
+        "lay on",
+        "support"
+      ],
+      "scan_without_llm": [
+        "contain",
+        "pourable"
+      ]
+    },
+    {
+      "object": "cup_0081",
+      "class": "cup",
+      "llm_object": "glass",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "pour",
+        "contain",
+        "support",
+        "lay on"
+      ],
+      "kept": [
+        [
+          "pour",
+          42.9,
+          "Conditionally Trusted"
+        ],
+        [
+          "contain",
+          37.2,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "grasp",
+        "lift",
+        "support",
+        "lay on"
+      ],
+      "scan_without_llm": [
+        "contain",
+        "pourable"
+      ]
+    },
+    {
+      "object": "cup_0082",
+      "class": "cup",
+      "llm_object": "mug",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "pour",
+        "contain",
+        "lay on",
+        "support"
+      ],
+      "kept": [
+        [
+          "wrap grasp",
+          33.6,
+          "Conditionally Trusted"
+        ],
+        [
+          "pour",
+          38.2,
+          "Conditionally Trusted"
+        ],
+        [
+          "contain",
+          46.5,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "lay on",
+        "support"
+      ],
+      "scan_without_llm": [
+        "contain",
+        "wrap_grasp",
+        "pourable"
+      ]
+    },
+    {
+      "object": "cup_0083",
+      "class": "cup",
+      "llm_object": "Cup",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "pour",
+        "contain",
+        "lay on",
+        "support"
+      ],
+      "kept": [
+        [
+          "wrap grasp",
+          42.5,
+          "Conditionally Trusted"
+        ],
+        [
+          "pour",
+          46.0,
+          "Conditionally Trusted"
+        ],
+        [
+          "contain",
+          51.4,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "lay on",
+        "support"
+      ],
+      "scan_without_llm": [
+        "contain",
+        "wrap_grasp",
+        "pourable"
+      ]
+    },
+    {
+      "object": "desk_0201",
+      "class": "desk",
+      "llm_object": "desk",
+      "identified": true,
+      "proposed": [
+        "open",
+        "lift",
+        "support",
+        "lay on",
+        "move",
+        "grasp"
+      ],
+      "kept": [],
+      "deferred": [
+        "open",
+        "lift",
+        "support",
+        "lay on",
+        "move",
+        "grasp"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "desk_0202",
+      "class": "desk",
+      "llm_object": "table",
+      "identified": true,
+      "proposed": [
+        "lift",
+        "support",
+        "lay on",
+        "push"
+      ],
+      "kept": [
+        [
+          "support",
+          44.4,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "lay on",
+        "push"
+      ],
+      "scan_without_llm": [
+        "support"
+      ]
+    },
+    {
+      "object": "desk_0203",
+      "class": "desk",
+      "llm_object": "chair",
+      "identified": false,
+      "proposed": [
+        "lay on"
+      ],
+      "kept": [],
+      "deferred": [
+        "lay on"
+      ],
+      "scan_without_llm": [
+        "support"
+      ]
+    },
+    {
+      "object": "desk_0204",
+      "class": "desk",
+      "llm_object": "desk",
+      "identified": true,
+      "proposed": [
+        "lift",
+        "move",
+        "support",
+        "contain",
+        "lay on",
+        "push"
+      ],
+      "kept": [
+        [
+          "support",
+          35.2,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "move",
+        "contain",
+        "lay on",
+        "push"
+      ],
+      "scan_without_llm": [
+        "support"
+      ]
+    },
+    {
+      "object": "guitar_0156",
+      "class": "guitar",
+      "llm_object": "guitar",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "press",
+        "support",
+        "lay on",
+        "contain"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "press",
+        "support",
+        "lay on",
+        "contain"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "guitar_0157",
+      "class": "guitar",
+      "llm_object": "guitar",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "press",
+        "support",
+        "lay on",
+        "open"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "press",
+        "support",
+        "lay on",
+        "open"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "guitar_0158",
+      "class": "guitar",
+      "llm_object": "guitar",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "press",
+        "support",
+        "contain",
+        "lay on"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "press",
+        "support",
+        "contain",
+        "lay on"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "guitar_0159",
+      "class": "guitar",
+      "llm_object": "guitar",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "support",
+        "press",
+        "lay on",
+        "open"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "support",
+        "press",
+        "lay on",
+        "open"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "lamp_0125",
+      "class": "lamp",
+      "llm_object": "Lamp",
+      "identified": true,
+      "proposed": [
+        "lift",
+        "support",
+        "move",
+        "press",
+        "contain",
+        "display"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "support",
+        "move",
+        "press",
+        "contain",
+        "display"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "lamp_0126",
+      "class": "lamp",
+      "llm_object": "Lamp",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "support",
+        "open",
+        "lay on",
+        "display"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "support",
+        "open",
+        "lay on",
+        "display"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "lamp_0127",
+      "class": "lamp",
+      "llm_object": "Lamp",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "support",
+        "lay on",
+        "press"
+      ],
+      "kept": [
+        [
+          "wrap grasp",
+          34.5,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "support",
+        "lay on",
+        "press"
+      ],
+      "scan_without_llm": [
+        "wrap_grasp",
+        "pourable"
+      ]
+    },
+    {
+      "object": "lamp_0128",
+      "class": "lamp",
+      "llm_object": "Lamp",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "contain",
+        "lay on",
+        "support",
+        "press"
+      ],
+      "kept": [
+        [
+          "wrap grasp",
+          34.9,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "contain",
+        "lay on",
+        "support",
+        "press"
+      ],
+      "scan_without_llm": [
+        "wrap_grasp",
+        "pourable"
+      ]
+    },
+    {
+      "object": "laptop_0150",
+      "class": "laptop",
+      "llm_object": "box",
+      "identified": false,
+      "proposed": [
+        "support"
+      ],
+      "kept": [],
+      "deferred": [
+        "support"
+      ],
+      "scan_without_llm": [
+        "sittable"
+      ]
+    },
+    {
+      "object": "laptop_0151",
+      "class": "laptop",
+      "llm_object": "box",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "lay on",
+        "push"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "lay on",
+        "push"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "laptop_0152",
+      "class": "laptop",
+      "llm_object": "box",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "contain",
+        "move"
+      ],
+      "kept": [
+        [
+          "move",
+          37.4,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "grasp",
+        "lift",
+        "contain"
+      ],
+      "scan_without_llm": [
+        "sittable",
+        "move"
+      ]
+    },
+    {
+      "object": "laptop_0153",
+      "class": "laptop",
+      "llm_object": "Box",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "contain",
+        "lay on",
+        "push",
+        "display"
+      ],
+      "kept": [
+        [
+          "lay on",
+          39.4,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "grasp",
+        "lift",
+        "contain",
+        "push",
+        "display"
+      ],
+      "scan_without_llm": [
+        "layable",
+        "sittable",
+        "move"
+      ]
+    },
+    {
+      "object": "monitor_0466",
+      "class": "monitor",
+      "llm_object": "IBeam",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "support",
+        "lay on",
+        "push",
+        "grasp",
+        "press"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "support",
+        "lay on",
+        "push",
+        "grasp",
+        "press"
+      ],
+      "scan_without_llm": [
+        "move"
+      ]
+    },
+    {
+      "object": "monitor_0467",
+      "class": "monitor",
+      "llm_object": "monitor",
+      "identified": true,
+      "proposed": [
+        "lift",
+        "display",
+        "support",
+        "lay on",
+        "push",
+        "grasp"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "display",
+        "support",
+        "lay on",
+        "push",
+        "grasp"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "monitor_0468",
+      "class": "monitor",
+      "llm_object": "Speaker",
+      "identified": false,
+      "proposed": [
+        "press"
+      ],
+      "kept": [],
+      "deferred": [
+        "press"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "monitor_0469",
+      "class": "monitor",
+      "llm_object": "monitor",
+      "identified": true,
+      "proposed": [
+        "lift",
+        "display",
+        "support",
+        "grasp",
+        "lay on",
+        "contain"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "display",
+        "support",
+        "grasp",
+        "lay on",
+        "contain"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "person_0089",
+      "class": "person",
+      "llm_object": "Person",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "support",
+        "sit on",
+        "move",
+        "press"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "support",
+        "sit on",
+        "move",
+        "press"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "person_0090",
+      "class": "person",
+      "llm_object": "Santa",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "sit on",
+        "wrap",
+        "display",
+        "contain",
+        "press"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "sit on",
+        "wrap",
+        "display",
+        "contain",
+        "press"
+      ],
+      "scan_without_llm": [
+        "wrap_grasp",
+        "pourable"
+      ]
+    },
+    {
+      "object": "person_0091",
+      "class": "person",
+      "llm_object": "statue",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "support",
+        "lay on",
+        "display",
+        "wear"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "support",
+        "lay on",
+        "display",
+        "wear"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "person_0092",
+      "class": "person",
+      "llm_object": "bat",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "push",
+        "support",
+        "lay on",
+        "wear"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "push",
+        "support",
+        "lay on",
+        "wear"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "piano_0232",
+      "class": "piano",
+      "llm_object": "piano",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "support",
+        "lay on",
+        "push",
+        "open"
+      ],
+      "kept": [
+        [
+          "support",
+          39.3,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "grasp",
+        "lift",
+        "lay on",
+        "push",
+        "open"
+      ],
+      "scan_without_llm": [
+        "sittable",
+        "support"
+      ]
+    },
+    {
+      "object": "piano_0233",
+      "class": "piano",
+      "llm_object": "chair",
+      "identified": false,
+      "proposed": [
+        "sit on",
+        "lift",
+        "support",
+        "grasp"
+      ],
+      "kept": [
+        [
+          "sit on",
+          36.9,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "support",
+        "grasp"
+      ],
+      "scan_without_llm": [
+        "sittable"
+      ]
+    },
+    {
+      "object": "piano_0234",
+      "class": "piano",
+      "llm_object": "Piano",
+      "identified": true,
+      "proposed": [
+        "grasp"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp"
+      ],
+      "scan_without_llm": [
+        "sittable",
+        "support",
+        "move"
+      ]
+    },
+    {
+      "object": "piano_0235",
+      "class": "piano",
+      "llm_object": "chair",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "sit on",
+        "support",
+        "grasp"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "sit on",
+        "support",
+        "grasp"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "radio_0105",
+      "class": "radio",
+      "llm_object": "Box",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "grasp",
+        "lay on",
+        "move",
+        "open",
+        "contain"
+      ],
+      "kept": [
+        [
+          "contain",
+          40.3,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "grasp",
+        "lay on",
+        "move",
+        "open"
+      ],
+      "scan_without_llm": [
+        "contain"
+      ]
+    },
+    {
+      "object": "radio_0106",
+      "class": "radio",
+      "llm_object": "Remote Control",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "press",
+        "lift",
+        "contain",
+        "lay on",
+        "support"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "press",
+        "lift",
+        "contain",
+        "lay on",
+        "support"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "radio_0107",
+      "class": "radio",
+      "llm_object": "remote",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "press",
+        "lift",
+        "contain",
+        "move"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "press",
+        "lift",
+        "contain",
+        "move"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "radio_0108",
+      "class": "radio",
+      "llm_object": "box",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "lay on",
+        "push",
+        "contain",
+        "support"
+      ],
+      "kept": [
+        [
+          "contain",
+          42.7,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "grasp",
+        "lift",
+        "lay on",
+        "push",
+        "support"
+      ],
+      "scan_without_llm": [
+        "contain"
+      ]
+    },
+    {
+      "object": "range_hood_0116",
+      "class": "range_hood",
+      "llm_object": "chair",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "support",
+        "grasp",
+        "lay on",
+        "push",
+        "sit on"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "support",
+        "grasp",
+        "lay on",
+        "push",
+        "sit on"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "range_hood_0117",
+      "class": "range_hood",
+      "llm_object": "Fruit Bowl",
+      "identified": false,
+      "proposed": [
+        "pour"
+      ],
+      "kept": [],
+      "deferred": [
+        "pour"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "range_hood_0118",
+      "class": "range_hood",
+      "llm_object": "Box",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "place",
+        "push",
+        "contain"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "place",
+        "push",
+        "contain"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "range_hood_0119",
+      "class": "range_hood",
+      "llm_object": "Box",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "open",
+        "contain",
+        "lay on",
+        "push",
+        "support"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "open",
+        "contain",
+        "lay on",
+        "push",
+        "support"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "sink_0129",
+      "class": "sink",
+      "llm_object": "Box",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "open",
+        "contain",
+        "lay on",
+        "push",
+        "display"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "open",
+        "contain",
+        "lay on",
+        "push",
+        "display"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "sink_0130",
+      "class": "sink",
+      "llm_object": "Box",
+      "identified": false,
+      "proposed": [
+        "open",
+        "lift",
+        "contain",
+        "lay on",
+        "grasp",
+        "move"
+      ],
+      "kept": [
+        [
+          "lay on",
+          40.1,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "open",
+        "lift",
+        "contain",
+        "grasp",
+        "move"
+      ],
+      "scan_without_llm": [
+        "layable"
+      ]
+    },
+    {
+      "object": "sink_0131",
+      "class": "sink",
+      "llm_object": "Box",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "open",
+        "contain",
+        "lay on",
+        "push",
+        "display"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "open",
+        "contain",
+        "lay on",
+        "push",
+        "display"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "sink_0132",
+      "class": "sink",
+      "llm_object": "sink",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "contain",
+        "pour",
+        "lift",
+        "lay on",
+        "support"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "contain",
+        "pour",
+        "lift",
+        "lay on",
+        "support"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "sofa_0681",
+      "class": "sofa",
+      "llm_object": "chair",
+      "identified": false,
+      "proposed": [
+        "sit on",
+        "lift",
+        "support",
+        "grasp",
+        "lay on",
+        "push"
+      ],
+      "kept": [
+        [
+          "sit on",
+          49.7,
+          "Conditionally Trusted"
+        ],
+        [
+          "support",
+          43.2,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "grasp",
+        "lay on",
+        "push"
+      ],
+      "scan_without_llm": [
+        "sittable",
+        "support"
+      ]
+    },
+    {
+      "object": "sofa_0682",
+      "class": "sofa",
+      "llm_object": "armchair",
+      "identified": false,
+      "proposed": [
+        "sit on"
+      ],
+      "kept": [
+        [
+          "sit on",
+          50.5,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [],
+      "scan_without_llm": [
+        "sittable",
+        "support",
+        "move"
+      ]
+    },
+    {
+      "object": "sofa_0683",
+      "class": "sofa",
+      "llm_object": "chair",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "sit on",
+        "support",
+        "lay on"
+      ],
+      "kept": [
+        [
+          "sit on",
+          40.6,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "grasp",
+        "lift",
+        "support",
+        "lay on"
+      ],
+      "scan_without_llm": [
+        "sittable"
+      ]
+    },
+    {
+      "object": "sofa_0684",
+      "class": "sofa",
+      "llm_object": "Bench",
+      "identified": false,
+      "proposed": [
+        "sit on",
+        "support",
+        "grasp",
+        "lift",
+        "lay on"
+      ],
+      "kept": [],
+      "deferred": [
+        "sit on",
+        "support",
+        "grasp",
+        "lift",
+        "lay on"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "stairs_0125",
+      "class": "stairs",
+      "llm_object": "box",
+      "identified": false,
+      "proposed": [
+        "open"
+      ],
+      "kept": [],
+      "deferred": [
+        "open"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "stairs_0126",
+      "class": "stairs",
+      "llm_object": "Skull",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "support",
+        "display",
+        "lay on",
+        "press"
+      ],
+      "kept": [
+        [
+          "wrap grasp",
+          36.1,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "support",
+        "display",
+        "lay on",
+        "press"
+      ],
+      "scan_without_llm": [
+        "wrap_grasp"
+      ]
+    },
+    {
+      "object": "stairs_0127",
+      "class": "stairs",
+      "llm_object": "chair",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "support",
+        "grasp",
+        "lay on",
+        "push",
+        "sit on"
+      ],
+      "kept": [
+        [
+          "sit on",
+          46.5,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "lift",
+        "support",
+        "grasp",
+        "lay on",
+        "push"
+      ],
+      "scan_without_llm": [
+        "sittable"
+      ]
+    },
+    {
+      "object": "stairs_0128",
+      "class": "stairs",
+      "llm_object": "Chair",
+      "identified": false,
+      "proposed": [
+        "lift",
+        "support",
+        "grasp",
+        "lay on",
+        "push"
+      ],
+      "kept": [],
+      "deferred": [
+        "lift",
+        "support",
+        "grasp",
+        "lay on",
+        "push"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "toilet_0345",
+      "class": "toilet",
+      "llm_object": "toilet",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "open",
+        "sit on",
+        "press",
+        "contain"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "open",
+        "sit on",
+        "press",
+        "contain"
+      ],
+      "scan_without_llm": []
+    },
+    {
+      "object": "toilet_0346",
+      "class": "toilet",
+      "llm_object": "toilet",
+      "identified": true,
+      "proposed": [
+        "sit on",
+        "lift",
+        "pour",
+        "support",
+        "grasp"
+      ],
+      "kept": [],
+      "deferred": [
+        "sit on",
+        "lift",
+        "pour",
+        "support",
+        "grasp"
+      ],
+      "scan_without_llm": [
+        "move"
+      ]
+    },
+    {
+      "object": "toilet_0347",
+      "class": "toilet",
+      "llm_object": "chair",
+      "identified": false,
+      "proposed": [
+        "grasp",
+        "lift",
+        "support",
+        "sit on",
+        "lay on"
+      ],
+      "kept": [
+        [
+          "support",
+          39.6,
+          "Conditionally Trusted"
+        ]
+      ],
+      "deferred": [
+        "grasp",
+        "lift",
+        "sit on",
+        "lay on"
+      ],
+      "scan_without_llm": [
+        "support"
+      ]
+    },
+    {
+      "object": "toilet_0348",
+      "class": "toilet",
+      "llm_object": "toilet",
+      "identified": true,
+      "proposed": [
+        "grasp",
+        "lift",
+        "open",
+        "sit on",
+        "press",
+        "contain"
+      ],
+      "kept": [],
+      "deferred": [
+        "grasp",
+        "lift",
+        "open",
+        "sit on",
+        "press",
+        "contain"
+      ],
+      "scan_without_llm": []
+    }
+  ]
+}

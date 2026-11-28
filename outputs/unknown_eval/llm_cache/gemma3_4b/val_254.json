@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Ball\",\"summary\":\"The object is a sphere with a textured surface, consistent with a ball (likely a sports ball or a decorative ball).\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The spherical shape is ideal for grasping with a hand or robotic gripper.\"},{\"action\":\"lift\",\"rationale\":\"The object's weight and shape allow it to be lifted.\"},{\"action\":\"roll\",\"rationale\":\"The spherical shape allows for rolling motion.\"},{\"action\":\"push\",\"rationale\":\"The object can be pushed along a surface.\"},{\"action\":\"contain\",\"rationale\":\"The object can be contained within a container.\"},{\"action\":\"display\",\"rationale\":\"The object can be displayed as a decorative item.\"}]}",
+  "response": {
+    "object_type": "Ball",
+    "summary": "The object is a sphere with a textured surface, consistent with a ball (likely a sports ball or a decorative ball).",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The spherical shape is ideal for grasping with a hand or robotic gripper."
+      },
+      {
+        "action": "lift",
+        "rationale": "The object's weight and shape allow it to be lifted."
+      },
+      {
+        "action": "roll",
+        "rationale": "The spherical shape allows for rolling motion."
+      },
+      {
+        "action": "push",
+        "rationale": "The object can be pushed along a surface."
+      },
+      {
+        "action": "contain",
+        "rationale": "The object can be contained within a container."
+      },
+      {
+        "action": "display",
+        "rationale": "The object can be displayed as a decorative item."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.5,
+  "time": "2026-11-19 19:09:00"
+}

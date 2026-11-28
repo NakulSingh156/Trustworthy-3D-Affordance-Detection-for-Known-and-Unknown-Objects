@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/guitar_0157.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "guitar",
+  "llm_summary": "The rendering shows a guitar with a distinct body shape, neck, and headstock, consistent with a standard acoustic or electric guitar.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle the body of the guitar",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Raise the guitar",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "Press down on strings",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Support the neck",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Lay the guitar on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "open",
+      "rationale": "Open the case to reveal the guitar",
+      "mapped_to": "openable",
+      "resolved_to": "openable"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "press",
+    "support",
+    "lay on",
+    "open"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

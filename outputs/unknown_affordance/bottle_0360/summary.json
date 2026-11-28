@@ -1,0 +1,72 @@
+{
+  "input": "data/raw/modelnet40/demo_extra/bottle_0360.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Bottle",
+  "llm_summary": "The rendering shows a bottle with a cylindrical body and a narrow neck, consistent with a bottle for liquids. The point cloud density suggests a relatively smooth surface.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Hand - to pick up the bottle",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Arm - to raise the bottle",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "pour",
+      "rationale": "Nozzle - to dispense liquid from the bottle",
+      "mapped_to": "pourable",
+      "resolved_to": "pourable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Body - to hold liquid",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Body - to place the bottle on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "Body - to present the bottle",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    }
+  ],
+  "supported": [
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 35.73,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 177
+    }
+  ],
+  "deferred": [
+    "grasp",
+    "lift",
+    "contain",
+    "lay on",
+    "display"
+  ],
+  "scan_supported_without_llm": [
+    "pourable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_base",
+    "baseline_base"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

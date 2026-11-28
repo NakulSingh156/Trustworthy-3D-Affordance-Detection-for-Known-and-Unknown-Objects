@@ -1,0 +1,26 @@
+{
+  "input": "data/raw/modelnet40/hard/range_hood_0117.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Fruit Bowl",
+  "llm_summary": "The object appears to be a bowl-shaped container filled with a dense, textured material resembling fruit, likely a collection of fruits.",
+  "llm_actions": [
+    {
+      "llm_action": "pour",
+      "rationale": "The bowl shape is designed to pour contents.",
+      "mapped_to": "pourable",
+      "resolved_to": "pourable"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "pour"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

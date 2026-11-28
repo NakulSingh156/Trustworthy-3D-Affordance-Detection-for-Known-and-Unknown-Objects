@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bottle\",\"summary\":\"The object's cylindrical shape with a rounded top and a distinct neck suggests a bottle, likely for liquid storage.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The rounded top and cylindrical shape are suitable for gripping.\",\"weight\":\"high\"},{\"action\":\"Lift\",\"rationale\":\"The shape is conducive to vertical lifting.\",\"weight\":\"high\"},{\"action\":\"Rotate\",\"rationale\":\"The cylindrical shape allows for rotational movement.\",\"weight\":\"medium\"},{\"action\":\"Pour\",\"rationale\":\"The neck and cylindrical shape are typical for pouring liquids.\",\"weight\":\"low\"},{\"action\":\"Stabilize\",\"rationale\":\"The base can be used for a stable support.\",\"weight\":\"low\"},{\"action\":\"Inspect\",\"rationale\":\"The shape allows for visual inspection of the contents.\",\"weight\":\"low\"}]}",
+  "response": {
+    "object_type": "Bottle",
+    "summary": "The object's cylindrical shape with a rounded top and a distinct neck suggests a bottle, likely for liquid storage.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The rounded top and cylindrical shape are suitable for gripping.",
+        "weight": "high"
+      },
+      {
+        "action": "Lift",
+        "rationale": "The shape is conducive to vertical lifting.",
+        "weight": "high"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The cylindrical shape allows for rotational movement.",
+        "weight": "medium"
+      },
+      {
+        "action": "Pour",
+        "rationale": "The neck and cylindrical shape are typical for pouring liquids.",
+        "weight": "low"
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The base can be used for a stable support.",
+        "weight": "low"
+      },
+      {
+        "action": "Inspect",
+        "rationale": "The shape allows for visual inspection of the contents.",
+        "weight": "low"
+      }
+    ]
+  },
+  "seconds": 9.3,
+  "time": "2026-11-19 17:08:07"
+}

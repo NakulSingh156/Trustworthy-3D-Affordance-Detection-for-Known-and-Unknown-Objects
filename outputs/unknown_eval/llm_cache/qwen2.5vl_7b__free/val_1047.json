@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a shape typical of a beverage bottle, with a narrow neck and wider body, and the top view resembles a circular opening.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle has a circular opening at the top, which is a common feature for gripping.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The bottle's shape allows for tilting, which is useful for pouring contents.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The bottle's cylindrical shape allows for rotation, which is useful for examining or cleaning.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The bottle's shape and size are suitable for lifting and carrying.\"\n    },\n    {\n      \"action\": \"invert\",\n      \"rationale\": \"The bottle's shape allows for inversion, which is useful for emptying contents or cleaning.\"\n    },\n    {\n      \"action\": \"shake\",\n      \"rationale\": \"The bottle's shape and size allow for shaking, which is useful for mixing or aerating contents.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a shape typical of a beverage bottle, with a narrow neck and wider body, and the top view resembles a circular opening.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle has a circular opening at the top, which is a common feature for gripping."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The bottle's shape allows for tilting, which is useful for pouring contents."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The bottle's cylindrical shape allows for rotation, which is useful for examining or cleaning."
+      },
+      {
+        "action": "lift",
+        "rationale": "The bottle's shape and size are suitable for lifting and carrying."
+      },
+      {
+        "action": "invert",
+        "rationale": "The bottle's shape allows for inversion, which is useful for emptying contents or cleaning."
+      },
+      {
+        "action": "shake",
+        "rationale": "The bottle's shape and size allow for shaking, which is useful for mixing or aerating contents."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.3,
+  "time": "2026-11-19 18:06:45"
+}

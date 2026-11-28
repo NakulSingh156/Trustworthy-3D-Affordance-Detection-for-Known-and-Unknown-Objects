@@ -1,0 +1,8 @@
+{
+  "model": "gemini-3.5-flash",
+  "object": "val_247",
+  "category": "Bowl",
+  "secs": 346.31461668014526,
+  "error": "Gemini API HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://a",
+  "identified": false
+}

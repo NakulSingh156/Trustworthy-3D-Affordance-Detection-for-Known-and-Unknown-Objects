@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Phone Case\",\"summary\":\"The rendering shows a rectangular case with a textured, possibly patterned surface. The views confirm a typical phone case shape and design.\",\"affordances\":[{\"action\":\"Grip\",\"rationale\":\"The overall shape and texture suggest a hand-held grip.\",\"weight\":0.6}, {\"action\":\"Attach\",\"rationale\":\"The top view shows a loop for attaching to a lanyard or bag.\",\"weight\":0.7}, {\"action\":\"Slide\",\"rationale\":\"The rectangular shape and the 3/4 view suggest sliding the case onto a phone.\",\"weight\":0.5}, {\"action\":\"Rotate\",\"rationale\":\"The side view shows a shape suitable for rotating to access ports.\",\"weight\":0.3}, {\"action\":\"Push\",\"rationale\":\"The textured surface could be used to push buttons or controls.\",\"weight\":0.2}, {\"action\":\"Lift\",\"rationale\":\"The overall design is suitable for lifting a phone.\",\"weight\":0.4}]}",
+  "response": {
+    "object_type": "Phone Case",
+    "summary": "The rendering shows a rectangular case with a textured, possibly patterned surface. The views confirm a typical phone case shape and design.",
+    "affordances": [
+      {
+        "action": "Grip",
+        "rationale": "The overall shape and texture suggest a hand-held grip.",
+        "weight": 0.6
+      },
+      {
+        "action": "Attach",
+        "rationale": "The top view shows a loop for attaching to a lanyard or bag.",
+        "weight": 0.7
+      },
+      {
+        "action": "Slide",
+        "rationale": "The rectangular shape and the 3/4 view suggest sliding the case onto a phone.",
+        "weight": 0.5
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The side view shows a shape suitable for rotating to access ports.",
+        "weight": 0.3
+      },
+      {
+        "action": "Push",
+        "rationale": "The textured surface could be used to push buttons or controls.",
+        "weight": 0.2
+      },
+      {
+        "action": "Lift",
+        "rationale": "The overall design is suitable for lifting a phone.",
+        "weight": 0.4
+      }
+    ]
+  },
+  "seconds": 10.2,
+  "time": "2026-11-19 17:04:25"
+}

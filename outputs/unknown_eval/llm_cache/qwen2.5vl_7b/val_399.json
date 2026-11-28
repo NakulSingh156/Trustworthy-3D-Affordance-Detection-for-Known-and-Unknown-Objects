@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"vacuum cleaner\",\n  \"summary\": \"The object has a cylindrical shape with a handle and a base, typical of a vacuum cleaner. The point cloud shows a base with a brush or nozzle, and a handle extending upwards.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is designed to be held and manipulated, allowing the user to control the vacuum cleaner.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The vacuum cleaner can be lifted to clean high surfaces or to move it to another location.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The base can be pushed across floors to clean them.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The vacuum cleaner can be pulled to retract the hose or to move it in a specific direction.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The vacuum cleaner can be displayed to show its design and functionality.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The base can support the weight of the vacuum cleaner when it is not in use.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "vacuum cleaner",
+    "summary": "The object has a cylindrical shape with a handle and a base, typical of a vacuum cleaner. The point cloud shows a base with a brush or nozzle, and a handle extending upwards.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is designed to be held and manipulated, allowing the user to control the vacuum cleaner."
+      },
+      {
+        "action": "lift",
+        "rationale": "The vacuum cleaner can be lifted to clean high surfaces or to move it to another location."
+      },
+      {
+        "action": "push",
+        "rationale": "The base can be pushed across floors to clean them."
+      },
+      {
+        "action": "pull",
+        "rationale": "The vacuum cleaner can be pulled to retract the hose or to move it in a specific direction."
+      },
+      {
+        "action": "display",
+        "rationale": "The vacuum cleaner can be displayed to show its design and functionality."
+      },
+      {
+        "action": "support",
+        "rationale": "The base can support the weight of the vacuum cleaner when it is not in use."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.9,
+  "time": "2026-11-26 08:39:16"
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"shower head\",\n  \"summary\": \"The object has a curved shape with a handle and a nozzle, typical of a shower head.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle appears to be designed for a user to hold and adjust the shower head.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The shower head can be lifted to change the water flow direction or to clean the nozzle.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The shower head can be displayed in a bathroom to show its design and functionality.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The handle can be pushed to adjust the water pressure or flow rate.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The handle can be pulled to adjust the water flow direction or to clean the nozzle.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The nozzle can be opened to start the water flow.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "shower head",
+    "summary": "The object has a curved shape with a handle and a nozzle, typical of a shower head.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle appears to be designed for a user to hold and adjust the shower head."
+      },
+      {
+        "action": "lift",
+        "rationale": "The shower head can be lifted to change the water flow direction or to clean the nozzle."
+      },
+      {
+        "action": "display",
+        "rationale": "The shower head can be displayed in a bathroom to show its design and functionality."
+      },
+      {
+        "action": "push",
+        "rationale": "The handle can be pushed to adjust the water pressure or flow rate."
+      },
+      {
+        "action": "pull",
+        "rationale": "The handle can be pulled to adjust the water flow direction or to clean the nozzle."
+      },
+      {
+        "action": "open",
+        "rationale": "The nozzle can be opened to start the water flow."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.9,
+  "time": "2026-11-26 08:02:03"
+}

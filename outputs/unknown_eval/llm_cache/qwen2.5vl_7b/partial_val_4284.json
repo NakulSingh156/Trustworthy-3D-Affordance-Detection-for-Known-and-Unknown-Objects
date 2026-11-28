@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"hat\",\n  \"summary\": \"The object has a cylindrical shape with a wider brim, typical of a hat.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a circular shape with a hole in the center, suggesting a brim and a crown, which are common features of a hat.\"\n    },\n    {\n      \"action\": \"wear\",\n      \"rationale\": \"The shape and structure are consistent with a hat, which is typically worn on the head.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object could be displayed on a stand or shelf, showcasing its design.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The brim could support a small object or be used as a base for a small item.\"\n    },\n    {\n      \"action\": \"lay on\",\n      \"rationale\": \"The object could be laid on a flat surface, such as a table or a shelf.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The object could be pushed aside or moved to a different location.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "hat",
+    "summary": "The object has a cylindrical shape with a wider brim, typical of a hat.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a circular shape with a hole in the center, suggesting a brim and a crown, which are common features of a hat."
+      },
+      {
+        "action": "wear",
+        "rationale": "The shape and structure are consistent with a hat, which is typically worn on the head."
+      },
+      {
+        "action": "display",
+        "rationale": "The object could be displayed on a stand or shelf, showcasing its design."
+      },
+      {
+        "action": "support",
+        "rationale": "The brim could support a small object or be used as a base for a small item."
+      },
+      {
+        "action": "lay on",
+        "rationale": "The object could be laid on a flat surface, such as a table or a shelf."
+      },
+      {
+        "action": "push",
+        "rationale": "The object could be pushed aside or moved to a different location."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.8,
+  "time": "2026-11-19 18:51:23"
+}

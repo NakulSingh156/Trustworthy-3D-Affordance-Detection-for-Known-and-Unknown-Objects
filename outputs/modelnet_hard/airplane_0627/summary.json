@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/airplane_0627.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Airplane",
+  "llm_summary": "The rendering shows a small, propeller-driven aircraft with a distinct fuselage, wings, and tail.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "Wings - the geometry clearly shows the wings are designed for lift.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "Fuselage - the central body of the aircraft is suitable for grasping.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "move",
+      "rationale": "Propeller - the rotating propeller suggests movement or propulsion.",
+      "mapped_to": "move",
+      "resolved_to": "move"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Cockpit - the enclosed cockpit area suggests containment or observation.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Tail - the tail fin provides a stable base for support.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "Overall shape - the aircraft's form is suitable for display purposes.",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "grasp",
+    "move",
+    "contain",
+    "support",
+    "display"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

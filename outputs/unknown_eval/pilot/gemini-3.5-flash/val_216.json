@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3.5-flash",
+  "object": "val_216",
+  "category": "Knife",
+  "secs": 90.12372922897339,
+  "object_type": "knife",
+  "actions": [
+    "grasp",
+    "lift",
+    "cut",
+    "move",
+    "push"
+  ],
+  "error": null,
+  "identified": true
+}

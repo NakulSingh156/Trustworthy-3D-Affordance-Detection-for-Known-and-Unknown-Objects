@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"drawer\",\n  \"summary\": \"The object has a rectangular shape with multiple horizontal divisions, resembling a set of drawers.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a rectangular shape, which is a common shape for drawers. The sides and front views suggest the presence of handles or edges that could be grasped.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The front and side views show multiple horizontal divisions, which are typical for drawers. The top view suggests the ability to open the top drawer.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The side view shows the structure of the drawers, which can be pulled out for access to the contents.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows the front face of the drawers, which can be displayed to show the contents or the design.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The side view shows the structure of the drawers, which can be pushed back into place after use.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The multiple horizontal divisions suggest that the drawers can contain various items, such as documents, books, or other small objects.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "drawer",
+    "summary": "The object has a rectangular shape with multiple horizontal divisions, resembling a set of drawers.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a rectangular shape, which is a common shape for drawers. The sides and front views suggest the presence of handles or edges that could be grasped."
+      },
+      {
+        "action": "open",
+        "rationale": "The front and side views show multiple horizontal divisions, which are typical for drawers. The top view suggests the ability to open the top drawer."
+      },
+      {
+        "action": "pull",
+        "rationale": "The side view shows the structure of the drawers, which can be pulled out for access to the contents."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows the front face of the drawers, which can be displayed to show the contents or the design."
+      },
+      {
+        "action": "push",
+        "rationale": "The side view shows the structure of the drawers, which can be pushed back into place after use."
+      },
+      {
+        "action": "contain",
+        "rationale": "The multiple horizontal divisions suggest that the drawers can contain various items, such as documents, books, or other small objects."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 21.0,
+  "time": "2026-11-26 08:52:52"
+}

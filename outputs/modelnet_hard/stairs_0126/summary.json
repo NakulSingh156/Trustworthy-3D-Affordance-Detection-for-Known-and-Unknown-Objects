@@ -1,0 +1,72 @@
+{
+  "input": "data/raw/modelnet40/hard/stairs_0126.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Skull",
+  "llm_summary": "The rendering shows a detailed, grayscale representation of a human skull, with clear features like the eye sockets, nasal cavity, and cranial structure.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Hand - to pick up the skull",
+      "mapped_to": "grasp",
+      "resolved_to": "wrap_grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Arms - to raise the skull",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Arms - to hold the skull steady",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "display",
+      "rationale": "Arms - to present the skull",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Arms - to place the skull on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "Thumb - to press on the skull's surface",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    }
+  ],
+  "supported": [
+    {
+      "label": "wrap grasp",
+      "source": "mapped",
+      "llm_word": "grasp",
+      "trust": 36.1,
+      "verdict": "Conditionally Trusted",
+      "note": "LLM said 'grasp' \u2192 wrap grasp (grasp family)",
+      "n_points": 73
+    }
+  ],
+  "deferred": [
+    "lift",
+    "support",
+    "display",
+    "lay on",
+    "press"
+  ],
+  "scan_supported_without_llm": [
+    "wrap_grasp"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a narrow neck, typical of a bottle design.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle has a wide base and a narrow neck, making it suitable for a grasp action.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The bottle's shape allows for tilting to pour its contents.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The bottle can be rotated to pour from different angles.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The narrow neck suggests a cap or lid that can be opened.\"\n    },\n    {\n      \"action\": \"carry\",\n      \"rationale\": \"The bottle has a stable base and a handle-like structure at the top, making it easy to carry.\"\n    },\n    {\n      \"action\": \"tilt and pour\",\n      \"rationale\": \"The bottle's design allows for tilting to pour its contents.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a narrow neck, typical of a bottle design.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle has a wide base and a narrow neck, making it suitable for a grasp action."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The bottle's shape allows for tilting to pour its contents."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The bottle can be rotated to pour from different angles."
+      },
+      {
+        "action": "open",
+        "rationale": "The narrow neck suggests a cap or lid that can be opened."
+      },
+      {
+        "action": "carry",
+        "rationale": "The bottle has a stable base and a handle-like structure at the top, making it easy to carry."
+      },
+      {
+        "action": "tilt and pour",
+        "rationale": "The bottle's design allows for tilting to pour its contents."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.5,
+  "time": "2026-11-19 18:11:43"
+}

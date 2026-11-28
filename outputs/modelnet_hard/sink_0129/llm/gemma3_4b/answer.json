@@ -1,0 +1,47 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 8192,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Box\",\"summary\":\"The rendering shows a rectangular box with a lid, consistent with a container or storage box.\",\"affordances\":[{\"action\":\"lift\",\"rationale\":\"The box's shape and size suggest it can be lifted.\",\"weight\":\"high\"}, {\"action\":\"open\",\"rationale\":\"The lid suggests it can be opened.\",\"weight\":\"medium\"}, {\"action\":\"contain\",\"rationale\":\"The box's shape is suitable for containing objects.\",\"weight\":\"high\"}, {\"action\":\"lay on\",\"rationale\":\"The box can be placed on a surface.\",\"weight\":\"low\"}, {\"action\":\"push\",\"rationale\":\"The box can be pushed.\",\"weight\":\"low\"}, {\"action\":\"display\",\"rationale\":\"The box can be displayed.\",\"weight\":\"low\"}]}",
+  "response": {
+    "object_type": "Box",
+    "summary": "The rendering shows a rectangular box with a lid, consistent with a container or storage box.",
+    "affordances": [
+      {
+        "action": "lift",
+        "rationale": "The box's shape and size suggest it can be lifted.",
+        "weight": "high"
+      },
+      {
+        "action": "open",
+        "rationale": "The lid suggests it can be opened.",
+        "weight": "medium"
+      },
+      {
+        "action": "contain",
+        "rationale": "The box's shape is suitable for containing objects.",
+        "weight": "high"
+      },
+      {
+        "action": "lay on",
+        "rationale": "The box can be placed on a surface.",
+        "weight": "low"
+      },
+      {
+        "action": "push",
+        "rationale": "The box can be pushed.",
+        "weight": "low"
+      },
+      {
+        "action": "display",
+        "rationale": "The box can be displayed.",
+        "weight": "low"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.9,
+  "time": "2026-11-26 09:18:44"
+}

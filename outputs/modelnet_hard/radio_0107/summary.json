@@ -1,0 +1,54 @@
+{
+  "input": "data/raw/modelnet40/hard/radio_0107.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "remote",
+  "llm_summary": "The rendering shows a typical remote control device with buttons and a directional pad.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle - to physically interact with the remote",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "Buttons - to activate functions",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Body - to raise and move the remote",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Remote - to hold the device",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "move",
+      "rationale": "Directional pad - to navigate menus or controls",
+      "mapped_to": "move",
+      "resolved_to": "move"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "press",
+    "lift",
+    "contain",
+    "move"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

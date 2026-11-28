@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"mug\",\"summary\":\"The point cloud rendering clearly shows a cylindrical object with a handle, consistent with a mug.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - for gripping and lifting\"}, {\"action\":\"pour\",\"rationale\":\"Spout - for dispensing liquid\"}, {\"action\":\"rotate\",\"rationale\":\"Body - for mixing contents\"}, {\"action\":\"place\",\"rationale\":\"Base - for supporting the mug\"}, {\"action\":\"lift\",\"rationale\":\"Body - for moving the mug\"}, {\"action\":\"stabilize\",\"rationale\":\"Base - for preventing tipping\"}]}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The point cloud rendering clearly shows a cylindrical object with a handle, consistent with a mug.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - for gripping and lifting"
+      },
+      {
+        "action": "pour",
+        "rationale": "Spout - for dispensing liquid"
+      },
+      {
+        "action": "rotate",
+        "rationale": "Body - for mixing contents"
+      },
+      {
+        "action": "place",
+        "rationale": "Base - for supporting the mug"
+      },
+      {
+        "action": "lift",
+        "rationale": "Body - for moving the mug"
+      },
+      {
+        "action": "stabilize",
+        "rationale": "Base - for preventing tipping"
+      }
+    ]
+  },
+  "seconds": 8.2,
+  "time": "2026-11-19 17:12:17"
+}

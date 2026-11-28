@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"knife\",\"summary\":\"The rendering shows a standard knife shape with a blade and handle, clearly visible from all four views.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"Handle - for gripping and holding\"}, {\"action\":\"cut\",\"rationale\":\"Blade - for slicing and separating materials\"}, {\"action\":\"rotate\",\"rationale\":\"Blade - for changing the angle of attack\"}, {\"action\":\"push\",\"rationale\":\"Blade - for applying pressure and moving objects\"}, {\"action\":\"lift\",\"rationale\":\"Handle - for raising and moving the knife\"}, {\"action\":\"place\",\"rationale\":\"Handle - for setting the knife down\"}]}",
+  "response": {
+    "object_type": "knife",
+    "summary": "The rendering shows a standard knife shape with a blade and handle, clearly visible from all four views.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "Handle - for gripping and holding"
+      },
+      {
+        "action": "cut",
+        "rationale": "Blade - for slicing and separating materials"
+      },
+      {
+        "action": "rotate",
+        "rationale": "Blade - for changing the angle of attack"
+      },
+      {
+        "action": "push",
+        "rationale": "Blade - for applying pressure and moving objects"
+      },
+      {
+        "action": "lift",
+        "rationale": "Handle - for raising and moving the knife"
+      },
+      {
+        "action": "place",
+        "rationale": "Handle - for setting the knife down"
+      }
+    ]
+  },
+  "seconds": 8.6,
+  "time": "2026-11-19 16:52:51"
+}

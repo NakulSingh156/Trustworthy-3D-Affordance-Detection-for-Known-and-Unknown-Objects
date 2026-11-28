@@ -1,0 +1,63 @@
+{
+  "input": "data/raw/modelnet40/hard/person_0090.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Santa",
+  "llm_summary": "The silhouette strongly resembles the traditional depiction of Santa Claus, with a large hat and prominent belly.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "Arms and body - to carry gifts",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "sit on",
+      "rationale": "Chair - to rest",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    },
+    {
+      "llm_action": "wrap",
+      "rationale": "Arms - to wrap presents",
+      "mapped_to": null
+    },
+    {
+      "llm_action": "display",
+      "rationale": "Hat - to show off",
+      "mapped_to": "displaY",
+      "resolved_to": "displaY"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "Body - to hold gifts",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "Finger - to press a button on a device",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "sit on",
+    "wrap",
+    "display",
+    "contain",
+    "press"
+  ],
+  "scan_supported_without_llm": [
+    "wrap_grasp",
+    "pourable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

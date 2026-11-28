@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bottle\",\"summary\":\"The rendering shows a bottle with a distinct neck and a bulbous body, consistent with a standard bottle shape.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The bottle's shape is suitable for grasping with a gripper or hand.\",\"probability\":0.8}, {\"action\":\"Lift\",\"rationale\":\"The bottle's weight and shape allow for lifting.\",\"probability\":0.9}, {\"action\":\"Rotate\",\"rationale\":\"The bottle's shape allows for rotation around its axis.\",\"probability\":0.7}, {\"action\":\"Pour\",\"rationale\":\"The bottle's neck and body are designed for pouring liquid.\",\"probability\":0.6}, {\"action\":\"Stabilize\",\"rationale\":\"The bottle's shape provides a stable base for further manipulation.\",\"probability\":0.8}, {\"action\":\"Measure\",\"rationale\":\"The bottle's shape and dimensions allow for measurement of its volume.\",\"probability\":0.5}]}",
+  "response": {
+    "object_type": "Bottle",
+    "summary": "The rendering shows a bottle with a distinct neck and a bulbous body, consistent with a standard bottle shape.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The bottle's shape is suitable for grasping with a gripper or hand.",
+        "probability": 0.8
+      },
+      {
+        "action": "Lift",
+        "rationale": "The bottle's weight and shape allow for lifting.",
+        "probability": 0.9
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The bottle's shape allows for rotation around its axis.",
+        "probability": 0.7
+      },
+      {
+        "action": "Pour",
+        "rationale": "The bottle's neck and body are designed for pouring liquid.",
+        "probability": 0.6
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The bottle's shape provides a stable base for further manipulation.",
+        "probability": 0.8
+      },
+      {
+        "action": "Measure",
+        "rationale": "The bottle's shape and dimensions allow for measurement of its volume.",
+        "probability": 0.5
+      }
+    ]
+  },
+  "seconds": 10.1,
+  "time": "2026-11-19 17:06:08"
+}

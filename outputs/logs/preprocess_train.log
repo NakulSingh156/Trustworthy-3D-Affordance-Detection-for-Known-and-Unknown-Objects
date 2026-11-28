@@ -1,0 +1,12 @@
+[train] loading full_shape_train_data.pkl (2.79 GB) ...
+[train] 16082 shapes
+  2000/16082
+  4000/16082
+  6000/16082
+  8000/16082
+  10000/16082
+  12000/16082
+  14000/16082
+  16000/16082
+[train] wrote data/processed/train (1.58 GB)
+

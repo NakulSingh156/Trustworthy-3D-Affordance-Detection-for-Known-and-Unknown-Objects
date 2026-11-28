@@ -1,0 +1,58 @@
+{
+  "input": "data/raw/modelnet40/hard/piano_0233.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "chair",
+  "llm_summary": "The point cloud shows a typical chair with a backrest and seat, visible from multiple angles.",
+  "llm_actions": [
+    {
+      "llm_action": "sit on",
+      "rationale": "The chair's shape and size suggest it is designed for sitting.",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The chair's structure is designed to be lifted.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The backrest provides support for the back.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The robot could grasp the chair's frame or legs.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    }
+  ],
+  "supported": [
+    {
+      "label": "sit on",
+      "source": "mapped",
+      "llm_word": "sit on",
+      "trust": 36.87,
+      "verdict": "Conditionally Trusted",
+      "note": "",
+      "n_points": 54
+    }
+  ],
+  "deferred": [
+    "lift",
+    "support",
+    "grasp"
+  ],
+  "scan_supported_without_llm": [
+    "sittable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

@@ -1,0 +1,28 @@
+{
+  "llm_object": "cylinder",
+  "supported": [
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 38.07,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 94
+    },
+    {
+      "label": "contain",
+      "source": "mapped",
+      "llm_word": "contain",
+      "trust": 50.39,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 44
+    }
+  ],
+  "scan_supported_without_llm": [
+    "contain",
+    "pourable"
+  ]
+}
+[saved] outputs/unknown_affordance_base/vase_0480/ (views.png, affordance_map.png, explanations.txt, summary.json)

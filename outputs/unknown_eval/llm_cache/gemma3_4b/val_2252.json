@@ -1,0 +1,47 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"chair\",\"summary\":\"The object has a rounded seat and a backrest, consistent with a chair design. The shading suggests a curved form.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The robot could grasp the seat to lift it.\",\"support\":\"seat\"}, {\"action\":\"lift\",\"rationale\":\"The robot could lift the chair off the ground.\",\"support\":\"legs\"}, {\"action\":\"sit on\",\"rationale\":\"The robot could sit on the seat.\",\"support\":\"seat\"}, {\"action\":\"support\",\"rationale\":\"The robot could support the backrest.\",\"support\":\"backrest\"}, {\"action\":\"lay on\",\"rationale\":\"The robot could lay on the seat.\",\"support\":\"seat\"}, {\"action\":\"grasp\",\"rationale\":\"The robot could grasp the legs to move the chair.\",\"support\":\"legs\"}]}",
+  "response": {
+    "object_type": "chair",
+    "summary": "The object has a rounded seat and a backrest, consistent with a chair design. The shading suggests a curved form.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The robot could grasp the seat to lift it.",
+        "support": "seat"
+      },
+      {
+        "action": "lift",
+        "rationale": "The robot could lift the chair off the ground.",
+        "support": "legs"
+      },
+      {
+        "action": "sit on",
+        "rationale": "The robot could sit on the seat.",
+        "support": "seat"
+      },
+      {
+        "action": "support",
+        "rationale": "The robot could support the backrest.",
+        "support": "backrest"
+      },
+      {
+        "action": "lay on",
+        "rationale": "The robot could lay on the seat.",
+        "support": "seat"
+      },
+      {
+        "action": "grasp",
+        "rationale": "The robot could grasp the legs to move the chair.",
+        "support": "legs"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 9.6,
+  "time": "2026-11-26 07:57:07"
+}

@@ -1,0 +1,52 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bowl\",\"summary\":\"The rendering shows a rounded, concave shape with a defined rim, consistent with a bowl or dish. The varying views confirm the three-dimensional form.\",\"affordances\":[{\"action\":\"Lift\",\"rationale\":\"The bowl's shape suggests grasping it with a gripper.\",\"support\":\"Top view and front view\",\"confidence\":\"high\"},{\"action\":\"Rotate\",\"rationale\":\"The bowl's shape allows for rotation around its central axis.\",\"support\":\"All views\",\"confidence\":\"high\"},{\"action\":\"Pour\",\"rationale\":\"The bowl's shape is suitable for holding and dispensing liquids.\",\"support\":\"Front, side, and top views\",\"confidence\":\"medium\"},{\"action\":\"Stabilize\",\"rationale\":\"The bowl's shape and rim provide a stable base.\",\"support\":\"All views\",\"confidence\":\"high\"},{\"action\":\"Measure\",\"rationale\":\"The bowl's dimensions can be measured using a sensor.\",\"support\":\"Top view\",\"confidence\":\"low\"},{\"action\":\"Detect\",\"rationale\":\"The bowl's shape can be detected using a sensor.\",\"support\":\"All views\",\"confidence\":\"low\"}]}",
+  "response": {
+    "object_type": "Bowl",
+    "summary": "The rendering shows a rounded, concave shape with a defined rim, consistent with a bowl or dish. The varying views confirm the three-dimensional form.",
+    "affordances": [
+      {
+        "action": "Lift",
+        "rationale": "The bowl's shape suggests grasping it with a gripper.",
+        "support": "Top view and front view",
+        "confidence": "high"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The bowl's shape allows for rotation around its central axis.",
+        "support": "All views",
+        "confidence": "high"
+      },
+      {
+        "action": "Pour",
+        "rationale": "The bowl's shape is suitable for holding and dispensing liquids.",
+        "support": "Front, side, and top views",
+        "confidence": "medium"
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The bowl's shape and rim provide a stable base.",
+        "support": "All views",
+        "confidence": "high"
+      },
+      {
+        "action": "Measure",
+        "rationale": "The bowl's dimensions can be measured using a sensor.",
+        "support": "Top view",
+        "confidence": "low"
+      },
+      {
+        "action": "Detect",
+        "rationale": "The bowl's shape can be detected using a sensor.",
+        "support": "All views",
+        "confidence": "low"
+      }
+    ]
+  },
+  "seconds": 11.0,
+  "time": "2026-11-19 17:00:54"
+}

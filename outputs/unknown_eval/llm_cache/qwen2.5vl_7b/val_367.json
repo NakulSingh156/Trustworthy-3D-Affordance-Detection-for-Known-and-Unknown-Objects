@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"monitor\",\n  \"summary\": \"The object has a rectangular shape with a screen and base, typical of computer monitors.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top and side views show a flat, rectangular shape with a screen, which is a common shape for computer monitors.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The front view shows a screen, which is used to display content.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The base in the side view suggests it is designed to support the screen.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The base in the side view indicates it can be lifted or moved.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The front view shows a screen, which can be interacted with by pressing.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The side view shows a diagonal line, which could represent a cut or division in the material.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "monitor",
+    "summary": "The object has a rectangular shape with a screen and base, typical of computer monitors.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top and side views show a flat, rectangular shape with a screen, which is a common shape for computer monitors."
+      },
+      {
+        "action": "display",
+        "rationale": "The front view shows a screen, which is used to display content."
+      },
+      {
+        "action": "support",
+        "rationale": "The base in the side view suggests it is designed to support the screen."
+      },
+      {
+        "action": "lift",
+        "rationale": "The base in the side view indicates it can be lifted or moved."
+      },
+      {
+        "action": "press",
+        "rationale": "The front view shows a screen, which can be interacted with by pressing."
+      },
+      {
+        "action": "cut",
+        "rationale": "The side view shows a diagonal line, which could represent a cut or division in the material."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.0,
+  "time": "2026-11-26 08:28:24"
+}

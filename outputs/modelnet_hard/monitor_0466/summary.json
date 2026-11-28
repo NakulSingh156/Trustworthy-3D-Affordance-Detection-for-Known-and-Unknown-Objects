@@ -1,0 +1,63 @@
+{
+  "input": "data/raw/modelnet40/hard/monitor_0466.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "IBeam",
+  "llm_summary": "The rendering shows a typical I-beam structural element with flanges and a web.",
+  "llm_actions": [
+    {
+      "llm_action": "lift",
+      "rationale": "The flanges are suitable for lifting the beam.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The web provides a surface for supporting loads.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The beam can be laid on a surface for various construction or maintenance tasks.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "The beam can be pushed to move it along a surface.",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "grasp",
+      "rationale": "The flanges can be grasped for manipulation.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "The beam can be pressed against a surface.",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "lift",
+    "support",
+    "lay on",
+    "push",
+    "grasp",
+    "press"
+  ],
+  "scan_supported_without_llm": [
+    "move"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

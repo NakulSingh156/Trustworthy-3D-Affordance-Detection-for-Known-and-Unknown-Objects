@@ -1,0 +1,6 @@
+{
+  "llm_object": "Guitar",
+  "supported": [],
+  "scan_supported_without_llm": []
+}
+[saved] outputs/unknown_affordance_base/guitar_0224/ (views.png, affordance_map.png, explanations.txt, summary.json)

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"cup\",\n  \"summary\": \"The object has a circular base and a tapering shape, typical of a cup. The top view shows a circular opening, and the side view shows a cylindrical shape with a narrower top.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The circular base provides a stable surface for holding.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The tapering shape allows the cup to be lifted from the base.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The circular opening at the top can hold liquids or objects.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The cup can be displayed for aesthetic or functional purposes.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The cup can be moved from one location to another.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The cup can support a small object placed inside it.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "cup",
+    "summary": "The object has a circular base and a tapering shape, typical of a cup. The top view shows a circular opening, and the side view shows a cylindrical shape with a narrower top.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The circular base provides a stable surface for holding."
+      },
+      {
+        "action": "lift",
+        "rationale": "The tapering shape allows the cup to be lifted from the base."
+      },
+      {
+        "action": "contain",
+        "rationale": "The circular opening at the top can hold liquids or objects."
+      },
+      {
+        "action": "display",
+        "rationale": "The cup can be displayed for aesthetic or functional purposes."
+      },
+      {
+        "action": "move",
+        "rationale": "The cup can be moved from one location to another."
+      },
+      {
+        "action": "support",
+        "rationale": "The cup can support a small object placed inside it."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.6,
+  "time": "2026-11-19 18:50:00"
+}

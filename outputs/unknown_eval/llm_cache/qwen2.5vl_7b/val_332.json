@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"faucet\",\n  \"summary\": \"The object has a curved spout and a handle, typical of a faucet.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is a common feature for controlling the flow of water, which the robot could use to turn the faucet on or off.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The spout is designed to pour water, and the robot could lift it to pour water into a container.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The base of the faucet could support a container or a platform, allowing the robot to place objects on it.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The faucet could be used to display water flow or pressure, which might be useful for testing or demonstration purposes.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The handle could be pushed to adjust the water flow, which is a common action for faucets.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The handle could be pulled to close the water flow, which is another common action for faucets.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "faucet",
+    "summary": "The object has a curved spout and a handle, typical of a faucet.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is a common feature for controlling the flow of water, which the robot could use to turn the faucet on or off."
+      },
+      {
+        "action": "lift",
+        "rationale": "The spout is designed to pour water, and the robot could lift it to pour water into a container."
+      },
+      {
+        "action": "support",
+        "rationale": "The base of the faucet could support a container or a platform, allowing the robot to place objects on it."
+      },
+      {
+        "action": "display",
+        "rationale": "The faucet could be used to display water flow or pressure, which might be useful for testing or demonstration purposes."
+      },
+      {
+        "action": "push",
+        "rationale": "The handle could be pushed to adjust the water flow, which is a common action for faucets."
+      },
+      {
+        "action": "pull",
+        "rationale": "The handle could be pulled to close the water flow, which is another common action for faucets."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.2,
+  "time": "2026-11-26 08:16:38"
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"faucet\",\n  \"summary\": \"The object has a long handle, a spout, and a base with multiple nozzles, typical of a faucet.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle appears to be designed for manual control, allowing a robot to turn it to adjust water flow.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The spout is designed to pour water, so a robot could use it to pour water into a container.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The base with multiple nozzles could support a container or a cup for water.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The faucet could be used to display water flow or pressure.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The handle could be pushed to adjust the water flow or pressure.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The handle could be pulled to adjust the water flow or pressure in the opposite direction.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "faucet",
+    "summary": "The object has a long handle, a spout, and a base with multiple nozzles, typical of a faucet.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle appears to be designed for manual control, allowing a robot to turn it to adjust water flow."
+      },
+      {
+        "action": "open",
+        "rationale": "The spout is designed to pour water, so a robot could use it to pour water into a container."
+      },
+      {
+        "action": "support",
+        "rationale": "The base with multiple nozzles could support a container or a cup for water."
+      },
+      {
+        "action": "display",
+        "rationale": "The faucet could be used to display water flow or pressure."
+      },
+      {
+        "action": "push",
+        "rationale": "The handle could be pushed to adjust the water flow or pressure."
+      },
+      {
+        "action": "pull",
+        "rationale": "The handle could be pulled to adjust the water flow or pressure in the opposite direction."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.4,
+  "time": "2026-11-26 08:06:03"
+}

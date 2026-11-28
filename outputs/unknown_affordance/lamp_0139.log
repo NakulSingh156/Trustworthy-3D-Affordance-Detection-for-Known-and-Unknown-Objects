@@ -1,0 +1,8 @@
+{
+  "llm_object": "Lamp",
+  "supported": [],
+  "scan_supported_without_llm": [
+    "wrap_grasp"
+  ]
+}
+[saved] outputs/unknown_affordance_base/lamp_0139/ (views.png, affordance_map.png, explanations.txt, summary.json)

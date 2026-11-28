@@ -1,0 +1,59 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Chair\",\"summary\":\"The rendering shows a typical chair with a seat, back, and legs. The perspective views confirm this basic form.\",\"affordances\":[{\"action\":\"lift\",\"rationale\":\"The seat and back can be lifted to move the chair.\",\"support\":\"seat\",\"reason\":\"The seat is the primary support for lifting.\",\"weight\":\"moderate\"}, {\"action\":\"support\",\"rationale\":\"The legs provide support for the chair's stability.\",\"support\":\"legs\",\"reason\":\"The legs are the structural support.\",\"weight\":\"light\"}, {\"action\":\"sit on\",\"rationale\":\"The seat is designed for sitting.\",\"support\":\"seat\",\"reason\":\"The seat is the primary surface for sitting.\",\"weight\":\"moderate\"}, {\"action\":\"grasp\",\"rationale\":\"The robot could grasp the backrest to adjust it.\",\"support\":\"backrest\",\"reason\":\"The backrest is a handle-like feature.\",\"weight\":\"light\"}, {\"action\":\"lay on\",\"rationale\":\"The seat is designed for laying on.\",\"support\":\"seat\",\"reason\":\"The seat is the primary surface for laying.\",\"weight\":\"moderate\"}, {\"action\":\"push\",\"rationale\":\"The robot could push the chair to move it.\",\"support\":\"legs\",\"reason\":\"The legs provide the base for pushing.\",\"weight\":\"moderate\"}]}",
+  "response": {
+    "object_type": "Chair",
+    "summary": "The rendering shows a typical chair with a seat, back, and legs. The perspective views confirm this basic form.",
+    "affordances": [
+      {
+        "action": "lift",
+        "rationale": "The seat and back can be lifted to move the chair.",
+        "support": "seat",
+        "reason": "The seat is the primary support for lifting.",
+        "weight": "moderate"
+      },
+      {
+        "action": "support",
+        "rationale": "The legs provide support for the chair's stability.",
+        "support": "legs",
+        "reason": "The legs are the structural support.",
+        "weight": "light"
+      },
+      {
+        "action": "sit on",
+        "rationale": "The seat is designed for sitting.",
+        "support": "seat",
+        "reason": "The seat is the primary surface for sitting.",
+        "weight": "moderate"
+      },
+      {
+        "action": "grasp",
+        "rationale": "The robot could grasp the backrest to adjust it.",
+        "support": "backrest",
+        "reason": "The backrest is a handle-like feature.",
+        "weight": "light"
+      },
+      {
+        "action": "lay on",
+        "rationale": "The seat is designed for laying on.",
+        "support": "seat",
+        "reason": "The seat is the primary surface for laying.",
+        "weight": "moderate"
+      },
+      {
+        "action": "push",
+        "rationale": "The robot could push the chair to move it.",
+        "support": "legs",
+        "reason": "The legs provide the base for pushing.",
+        "weight": "moderate"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 11.7,
+  "time": "2026-11-26 07:52:18"
+}

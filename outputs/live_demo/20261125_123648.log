@@ -1,0 +1,28 @@
+{
+  "llm_object": "bottle",
+  "supported": [
+    {
+      "label": "wrap grasp",
+      "source": "mapped",
+      "llm_word": "grasp",
+      "trust": 34.65,
+      "verdict": "Conditionally Trusted",
+      "note": "LLM said 'grasp' \u2192 wrap grasp (grasp family)",
+      "n_points": 274
+    },
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 38.13,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 56
+    }
+  ],
+  "scan_supported_without_llm": [
+    "wrap_grasp",
+    "pourable"
+  ]
+}
+[saved] outputs/live_demo/20261125_123648/bottle_0340/ (views.png, affordance_map.png, explanations.txt, summary.json)

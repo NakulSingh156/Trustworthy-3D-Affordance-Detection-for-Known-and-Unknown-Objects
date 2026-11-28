@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bowl\",\"summary\":\"The rendering shows a rounded, concave shape with a circular base, consistent with a bowl or cup.\",\"affordances\":[{\"action\":\"Lift\",\"rationale\":\"The rounded shape suggests grasping and lifting.\",\"part\":\"Top surface\"},{\"action\":\"Rotate\",\"rationale\":\"The shape is suitable for turning to pour contents.\",\"part\":\"Side surface\"},{\"action\":\"Place\",\"rationale\":\"The base suggests setting down the bowl.\",\"part\":\"Base\"},{\"action\":\"Fill\",\"rationale\":\"The concave shape is designed for holding liquid or solid items.\",\"part\":\"Interior surface\"},{\"action\":\"Empty\",\"rationale\":\"The concave shape is designed for dispensing contents.\",\"part\":\"Interior surface\"},{\"action\":\"Stabilize\",\"rationale\":\"The base provides a stable foundation.\",\"part\":\"Base\"}]}",
+  "response": {
+    "object_type": "Bowl",
+    "summary": "The rendering shows a rounded, concave shape with a circular base, consistent with a bowl or cup.",
+    "affordances": [
+      {
+        "action": "Lift",
+        "rationale": "The rounded shape suggests grasping and lifting.",
+        "part": "Top surface"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The shape is suitable for turning to pour contents.",
+        "part": "Side surface"
+      },
+      {
+        "action": "Place",
+        "rationale": "The base suggests setting down the bowl.",
+        "part": "Base"
+      },
+      {
+        "action": "Fill",
+        "rationale": "The concave shape is designed for holding liquid or solid items.",
+        "part": "Interior surface"
+      },
+      {
+        "action": "Empty",
+        "rationale": "The concave shape is designed for dispensing contents.",
+        "part": "Interior surface"
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The base provides a stable foundation.",
+        "part": "Base"
+      }
+    ]
+  },
+  "seconds": 9.2,
+  "time": "2026-11-19 17:01:48"
+}

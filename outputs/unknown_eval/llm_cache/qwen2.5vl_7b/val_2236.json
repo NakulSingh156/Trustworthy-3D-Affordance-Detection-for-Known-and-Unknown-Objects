@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"L-shaped bracket\",\n  \"summary\": \"The object has a distinct L-shape with a flat top and a vertical leg, typical of a bracket used in construction or machinery.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The flat top and vertical leg provide a stable surface for gripping.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The vertical leg can be used to support a load or structure.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The flat top can be used to lift the object.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The object can be moved to different positions as needed.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object can be displayed for inspection or presentation.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The vertical leg can be used to push against a surface.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "L-shaped bracket",
+    "summary": "The object has a distinct L-shape with a flat top and a vertical leg, typical of a bracket used in construction or machinery.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The flat top and vertical leg provide a stable surface for gripping."
+      },
+      {
+        "action": "support",
+        "rationale": "The vertical leg can be used to support a load or structure."
+      },
+      {
+        "action": "lift",
+        "rationale": "The flat top can be used to lift the object."
+      },
+      {
+        "action": "move",
+        "rationale": "The object can be moved to different positions as needed."
+      },
+      {
+        "action": "display",
+        "rationale": "The object can be displayed for inspection or presentation."
+      },
+      {
+        "action": "push",
+        "rationale": "The vertical leg can be used to push against a surface."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.1,
+  "time": "2026-11-26 09:05:46"
+}

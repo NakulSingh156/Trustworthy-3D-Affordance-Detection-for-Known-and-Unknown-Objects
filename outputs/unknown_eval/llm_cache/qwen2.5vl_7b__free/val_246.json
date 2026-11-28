@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"knife\",\n  \"summary\": \"The object has a long, narrow shape with a handle and a blade, typical of a knife.\",\n  \"affordances\": [\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The long, sharp blade is designed for cutting.\"\n    },\n    {\n      \"action\": \"stab\",\n      \"rationale\": \"The pointed tip of the blade is suitable for stabbing.\"\n    },\n    {\n      \"action\": \"slice\",\n      \"rationale\": \"The blade's width and length make it suitable for slicing.\"\n    },\n    {\n      \"action\": \"chop\",\n      \"rationale\": \"The blade's shape and size are ideal for chopping.\"\n    },\n    {\n      \"action\": \"pry\",\n      \"rationale\": \"The handle's grip and the blade's edge could be used to pry open objects.\"\n    },\n    {\n      \"action\": \"shred\",\n      \"rationale\": \"The blade's edge can be used to shred materials.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "knife",
+    "summary": "The object has a long, narrow shape with a handle and a blade, typical of a knife.",
+    "affordances": [
+      {
+        "action": "cut",
+        "rationale": "The long, sharp blade is designed for cutting."
+      },
+      {
+        "action": "stab",
+        "rationale": "The pointed tip of the blade is suitable for stabbing."
+      },
+      {
+        "action": "slice",
+        "rationale": "The blade's width and length make it suitable for slicing."
+      },
+      {
+        "action": "chop",
+        "rationale": "The blade's shape and size are ideal for chopping."
+      },
+      {
+        "action": "pry",
+        "rationale": "The handle's grip and the blade's edge could be used to pry open objects."
+      },
+      {
+        "action": "shred",
+        "rationale": "The blade's edge can be used to shred materials."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.7,
+  "time": "2026-11-19 17:59:19"
+}

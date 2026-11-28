@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a conical shape with a narrow neck and wider base, resembling a typical bottle design.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The wider base provides a stable surface for a robot to grip and hold the bottle.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The conical shape allows the robot to tilt the bottle to pour its contents.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The bottle's cylindrical neck can be rotated to screw caps or lids on and off.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The bottle's shape and size allow it to be lifted and moved by a robot.\"\n    },\n    {\n      \"action\": \"invert\",\n      \"rationale\": \"The bottle's shape can be inverted to pour its contents into another container.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The bottle's narrow neck can be used to stack multiple bottles together.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a conical shape with a narrow neck and wider base, resembling a typical bottle design.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The wider base provides a stable surface for a robot to grip and hold the bottle."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The conical shape allows the robot to tilt the bottle to pour its contents."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The bottle's cylindrical neck can be rotated to screw caps or lids on and off."
+      },
+      {
+        "action": "lift",
+        "rationale": "The bottle's shape and size allow it to be lifted and moved by a robot."
+      },
+      {
+        "action": "invert",
+        "rationale": "The bottle's shape can be inverted to pour its contents into another container."
+      },
+      {
+        "action": "stack",
+        "rationale": "The bottle's narrow neck can be used to stack multiple bottles together."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.8,
+  "time": "2026-11-19 18:14:04"
+}

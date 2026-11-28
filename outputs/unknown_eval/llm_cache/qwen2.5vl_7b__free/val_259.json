@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bowl\",\n  \"summary\": \"The point-cloud data shows a rounded, shallow shape with a smooth interior, typical of a bowl.\",\n  \"affordances\": [\n    {\n      \"action\": \"pick up\",\n      \"rationale\": \"The bowl's shape allows it to be lifted from the bottom.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The bowl's shallow depth allows it to be tilted without spilling.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The bowl's open top allows for contents to be poured in or out.\"\n    },\n    {\n      \"action\": \"stack\",\n      \"rationale\": \"The bowl's flat bottom can be used to stack with other bowls.\"\n    },\n    {\n      \"action\": \"store\",\n      \"rationale\": \"The bowl's shape provides a contained space for storing small items.\"\n    },\n    {\n      \"action\": \"serve\",\n      \"rationale\": \"The bowl's shallow depth and wide opening make it suitable for serving food.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bowl",
+    "summary": "The point-cloud data shows a rounded, shallow shape with a smooth interior, typical of a bowl.",
+    "affordances": [
+      {
+        "action": "pick up",
+        "rationale": "The bowl's shape allows it to be lifted from the bottom."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The bowl's shallow depth allows it to be tilted without spilling."
+      },
+      {
+        "action": "pour",
+        "rationale": "The bowl's open top allows for contents to be poured in or out."
+      },
+      {
+        "action": "stack",
+        "rationale": "The bowl's flat bottom can be used to stack with other bowls."
+      },
+      {
+        "action": "store",
+        "rationale": "The bowl's shape provides a contained space for storing small items."
+      },
+      {
+        "action": "serve",
+        "rationale": "The bowl's shallow depth and wide opening make it suitable for serving food."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.2,
+  "time": "2026-11-19 18:03:44"
+}

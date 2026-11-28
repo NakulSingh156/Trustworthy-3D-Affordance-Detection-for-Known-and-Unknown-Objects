@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/person_0092.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "bat",
+  "llm_summary": "The silhouette clearly shows a bat with a handle and a striking surface, consistent with the views.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Handle - to pick up the bat",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Bat - to raise it above the ground",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "Striking surface - to propel a ball",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Handle - to hold the bat steady",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Bat - to place it on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "wear",
+      "rationale": "Bat - to hold it against the body",
+      "mapped_to": "wear",
+      "resolved_to": "wear"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "push",
+    "support",
+    "lay on",
+    "wear"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

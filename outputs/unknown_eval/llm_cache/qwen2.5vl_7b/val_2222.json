@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"box\",\n  \"summary\": \"The object has a rectangular shape with a flat top and bottom, and a side view indicating a corner structure, typical of a box.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface, which is suitable for gripping.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The object appears to be lightweight and has a flat top, making it easy to lift.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The box-like structure can hold items, as indicated by the flat top and sides.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The top view suggests a lid or cover that can be lifted or opened.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object's structure can be used to display items, with the top serving as a platform.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The sides of the box can support objects placed inside or on top of it.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "box",
+    "summary": "The object has a rectangular shape with a flat top and bottom, and a side view indicating a corner structure, typical of a box.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface, which is suitable for gripping."
+      },
+      {
+        "action": "lift",
+        "rationale": "The object appears to be lightweight and has a flat top, making it easy to lift."
+      },
+      {
+        "action": "contain",
+        "rationale": "The box-like structure can hold items, as indicated by the flat top and sides."
+      },
+      {
+        "action": "open",
+        "rationale": "The top view suggests a lid or cover that can be lifted or opened."
+      },
+      {
+        "action": "display",
+        "rationale": "The object's structure can be used to display items, with the top serving as a platform."
+      },
+      {
+        "action": "support",
+        "rationale": "The sides of the box can support objects placed inside or on top of it."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.2,
+  "time": "2026-11-26 09:00:56"
+}

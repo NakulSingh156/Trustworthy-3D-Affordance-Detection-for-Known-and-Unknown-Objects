@@ -1,0 +1,8190 @@
+{
+  "report": {
+    "identification": {
+      "Knife": 0.9032258064516129,
+      "Mug": 0.9473684210526315,
+      "Bowl": 0.6111111111111112,
+      "Bottle": 0.8780487804878049,
+      "all": 0.8532110091743119
+    },
+    "llm_object_names": {
+      "Knife": [
+        [
+          "knife",
+          21
+        ],
+        [
+          "sword",
+          7
+        ],
+        [
+          "pen",
+          1
+        ],
+        [
+          "screwdriver",
+          1
+        ],
+        [
+          "scissors",
+          1
+        ]
+      ],
+      "Mug": [
+        [
+          "mug",
+          16
+        ],
+        [
+          "cup",
+          2
+        ],
+        [
+          "key",
+          1
+        ]
+      ],
+      "Bowl": [
+        [
+          "bowl",
+          11
+        ],
+        [
+          "ring",
+          3
+        ],
+        [
+          "plate",
+          1
+        ],
+        [
+          "cup",
+          1
+        ],
+        [
+          "pillow",
+          1
+        ]
+      ],
+      "Bottle": [
+        [
+          "bottle",
+          35
+        ],
+        [
+          "can",
+          2
+        ],
+        [
+          "spray bottle",
+          1
+        ],
+        [
+          "cup",
+          1
+        ],
+        [
+          "hat",
+          1
+        ]
+      ]
+    },
+    "affordance_relevance": {
+      "scan (no LLM)": {
+        "precision": 0.1437308868501529,
+        "recall": 0.12691131498470948,
+        "actions_per_object": 0.4954128440366973
+      },
+      "oracle (perfect LLM) \u2229 scan": {
+        "precision": 0.1834862385321101,
+        "recall": 0.12691131498470948,
+        "actions_per_object": 0.25688073394495414
+      },
+      "LLM proposals": {
+        "precision": 0.3856269113149848,
+        "recall": 0.7605504587155963,
+        "actions_per_object": 5.89908256880734
+      },
+      "LLM \u2229 scan (final map)": {
+        "precision": 0.12844036697247707,
+        "recall": 0.08256880733944955,
+        "actions_per_object": 0.2018348623853211
+      }
+    },
+    "open_vocabulary": {
+      "llm_words": 649,
+      "mapped_words": 645,
+      "unmapped_words": 4,
+      "supported_rate_mapped": 0.027906976744186046,
+      "supported_rate_unmapped": 0.0,
+      "mean_iou_with_mapped_region": 0.9025346349353904,
+      "precision_vs_truth": 0.30707648035743806
+    },
+    "region_quality": {
+      "all supported regions (scan)": {
+        "n": 54,
+        "mean_precision": 0.11988824405988917,
+        "correct_rate": 0.05555555555555555,
+        "mean_trust": 42.190185185185186,
+        "verdicts": {
+          "Conditionally Trusted": 54
+        }
+      },
+      "regions for true actions": {
+        "n": 28,
+        "mean_precision": 0.23011896464199683,
+        "correct_rate": 0.10714285714285714,
+        "mean_trust": 41.386071428571434,
+        "verdicts": {
+          "Conditionally Trusted": 28
+        }
+      },
+      "regions for false actions": {
+        "n": 26,
+        "mean_precision": 0.0011782372791577993,
+        "correct_rate": 0.0,
+        "mean_trust": 43.05615384615385,
+        "verdicts": {
+          "Conditionally Trusted": 26
+        }
+      },
+      "final map (LLM \u2229 scan)": {
+        "n": 22,
+        "mean_precision": 0.251244393019722,
+        "correct_rate": 0.13636363636363635,
+        "mean_trust": 43.66272727272729,
+        "verdicts": {
+          "Conditionally Trusted": 22
+        }
+      }
+    },
+    "trust_layer": {
+      "config_hash": "954bbcf91900",
+      "weights": {
+        "support": 0.848242,
+        "coherence": 0.0,
+        "corroboration": 0.066865,
+        "condition_reliability": 0.084893
+      },
+      "note": "decision code and configuration unchanged; unknown objects are marked unseen, so verdicts are capped at Conditionally Trusted (C5)"
+    },
+    "llm_model": "qwen2.5vl:7b (Ollama, local)",
+    "setup": {
+      "view": "single_view",
+      "model": "language_base",
+      "reference": "baseline_base",
+      "llm_model": "qwen2.5vl:7b (Ollama, local)",
+      "prompt": "vocab",
+      "trust_config_hash": "954bbcf91900",
+      "objects": 109,
+      "present_threshold": 0.005,
+      "llm_failures": [],
+      "date": "2026-11-19 19:02"
+    }
+  },
+  "objects": [
+    {
+      "row": "partial_val_864",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 19.2,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_868",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.7,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "openable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_872",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "sword",
+      "identified": true,
+      "llm_seconds": 18.1,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_876",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.6,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_880",
+      "category": "Knife",
+      "truth": [],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "sword",
+      "identified": true,
+      "llm_seconds": 18.7,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "lift",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_884",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.6,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_888",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 19.1,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_892",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.0,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_896",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [
+        "move",
+        "sittable"
+      ],
+      "llm_used": true,
+      "llm_object": "pen",
+      "identified": false,
+      "llm_seconds": 18.6,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "press"
+      ],
+      "llm_unmapped": [
+        "write"
+      ],
+      "final": [],
+      "regions": {
+        "sittable": {
+          "trust": 46.36,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        },
+        "move": {
+          "trust": 38.49,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "write",
+          "mapped_to": null,
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "hold",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "press",
+          "mapped_to": "press",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_900",
+      "category": "Knife",
+      "truth": [
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "sword",
+      "identified": true,
+      "llm_seconds": 18.4,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_904",
+      "category": "Knife",
+      "truth": [
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.4,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_908",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "sword",
+      "identified": true,
+      "llm_seconds": 18.2,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "lift",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_912",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "sword",
+      "identified": true,
+      "llm_seconds": 18.1,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_916",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.4,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_920",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.1,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "lift",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_924",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "screwdriver",
+      "identified": false,
+      "llm_seconds": 18.1,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_928",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.3,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_932",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.3,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_936",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 19.3,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_940",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.2,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "lift",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_944",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "sword",
+      "identified": true,
+      "llm_seconds": 18.8,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "lift",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_948",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "scissors",
+      "identified": false,
+      "llm_seconds": 19.5,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "openable",
+        "pushable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "close",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_952",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.0,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_956",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.3,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_960",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.8,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "openable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_964",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "sword",
+      "identified": true,
+      "llm_seconds": 18.8,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "lift",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_968",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.0,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "press",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "press",
+          "mapped_to": "press",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_972",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 19.0,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_976",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.7,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "stab"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_980",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 20.0,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_984",
+      "category": "Knife",
+      "truth": [
+        "cut",
+        "grasp",
+        "stab"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "knife",
+      "identified": true,
+      "llm_seconds": 18.4,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "stab",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "stab",
+          "mapped_to": "stab",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_988",
+      "category": "Bowl",
+      "truth": [
+        "contain"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "ring",
+      "identified": false,
+      "llm_seconds": 18.8,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pushable",
+        "support",
+        "wear"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wear",
+          "mapped_to": "wear",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_992",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 18.0,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "pourable"
+      ],
+      "regions": {
+        "pourable": {
+          "trust": 45.22,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.2210065645514223,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 44.44,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.016352201257861635,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 38.57,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.2210065645514223,
+          "iou_with_mapped_region": 1.0
+        }
+      ]
+    },
+    {
+      "row": "partial_val_996",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "plate",
+      "identified": false,
+      "llm_seconds": 17.6,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "move",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "move",
+          "mapped_to": "move",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1000",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 18.6,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "contain",
+        "pourable"
+      ],
+      "regions": {
+        "contain": {
+          "trust": 40.64,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.4634146341463415,
+          "in_truth": true
+        },
+        "pourable": {
+          "trust": 43.72,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.22965116279069767,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 41.64,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.07704918032786885,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": true,
+          "trust": 33.96,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.4634146341463415,
+          "iou_with_mapped_region": 1.0
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 37.04,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.22965116279069767,
+          "iou_with_mapped_region": 1.0
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1004",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable"
+      ],
+      "scan": [
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 19.6,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pull",
+        "pushable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {
+        "wrap_grasp": {
+          "trust": 36.97,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1008",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 19.0,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "contain",
+        "pourable"
+      ],
+      "regions": {
+        "contain": {
+          "trust": 40.47,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.8888888888888888,
+          "in_truth": true
+        },
+        "pourable": {
+          "trust": 43.96,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.3407960199004975,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 43.36,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.011842105263157895,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": true,
+          "trust": 33.78,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.8888888888888888,
+          "iou_with_mapped_region": 1.0
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 37.27,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.3407960199004975,
+          "iou_with_mapped_region": 1.0
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1012",
+      "category": "Bowl",
+      "truth": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "cup",
+      "identified": false,
+      "llm_seconds": 18.9,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "pourable"
+      ],
+      "regions": {
+        "pourable": {
+          "trust": 37.28,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.22105263157894736,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 39.81,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.022435897435897436,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 37.28,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.22105263157894736,
+          "iou_with_mapped_region": 1.0
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1016",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "ring",
+      "identified": false,
+      "llm_seconds": 20.1,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "pull",
+        "pushable",
+        "wear"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {
+        "wrap_grasp": {
+          "trust": 45.07,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.336283185840708,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wear",
+          "mapped_to": "wear",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1020",
+      "category": "Bowl",
+      "truth": [],
+      "scan": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "pillow",
+      "identified": false,
+      "llm_seconds": 20.0,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "lift",
+        "pushable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {
+        "contain": {
+          "trust": 35.34,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.006711409395973154,
+          "in_truth": false
+        },
+        "pourable": {
+          "trust": 40.24,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.01834862385321101,
+          "in_truth": false
+        },
+        "wrap_grasp": {
+          "trust": 45.46,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.005574136008918618,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1024",
+      "category": "Bowl",
+      "truth": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "ring",
+      "identified": false,
+      "llm_seconds": 17.8,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "press",
+        "support",
+        "wear"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wear",
+          "mapped_to": "wear",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "press",
+          "mapped_to": "press",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1028",
+      "category": "Bowl",
+      "truth": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 18.3,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {
+        "wrap_grasp": {
+          "trust": 38.38,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.03546099290780142,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1032",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable"
+      ],
+      "scan": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 20.3,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "contain",
+        "pourable"
+      ],
+      "regions": {
+        "contain": {
+          "trust": 40.43,
+          "verdict": "Conditionally Trusted",
+          "precision": 1.0,
+          "in_truth": true
+        },
+        "pourable": {
+          "trust": 44.61,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.5033112582781457,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 43.21,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": true,
+          "trust": 33.75,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 1.0,
+          "iou_with_mapped_region": 1.0
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 37.92,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.5033112582781457,
+          "iou_with_mapped_region": 1.0
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1036",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 17.9,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "pourable"
+      ],
+      "regions": {
+        "pourable": {
+          "trust": 45.47,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.25949367088607594,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 44.36,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0011961722488038277,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 38.81,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.25949367088607594,
+          "iou_with_mapped_region": 1.0
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1040",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable"
+      ],
+      "scan": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 19.1,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "pourable"
+      ],
+      "regions": {
+        "pourable": {
+          "trust": 40.41,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.37142857142857144,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 45.91,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 33.72,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.37142857142857144,
+          "iou_with_mapped_region": 1.0
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1044",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 17.6,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "pourable"
+      ],
+      "regions": {
+        "pourable": {
+          "trust": 43.24,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.3302325581395349,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 41.69,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 36.59,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.3302325581395349,
+          "iou_with_mapped_region": 1.0
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1048",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 18.7,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "move",
+        "pourable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {
+        "wrap_grasp": {
+          "trust": 43.4,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.08059701492537313,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "move",
+          "mapped_to": "move",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1052",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bowl",
+      "identified": true,
+      "llm_seconds": 17.8,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_1056",
+      "category": "Bowl",
+      "truth": [
+        "contain",
+        "pourable"
+      ],
+      "scan": [
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "pizza",
+      "identified": false,
+      "llm_seconds": 20.7,
+      "llm_mapped": [
+        "cut",
+        "displaY",
+        "grasp",
+        "lift",
+        "pull",
+        "pushable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {
+        "wrap_grasp": {
+          "trust": 36.1,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "cut",
+          "mapped_to": "cut",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pull",
+          "mapped_to": "pull",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4176",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "move",
+        "support"
+      ],
+      "llm_used": true,
+      "llm_object": "can",
+      "identified": false,
+      "llm_seconds": 18.7,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "support"
+      ],
+      "regions": {
+        "support": {
+          "trust": 52.61,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        },
+        "move": {
+          "trust": 36.37,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": true,
+          "trust": 38.24,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.0,
+          "iou_with_mapped_region": 0.33658536585365856
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4180",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.1,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4184",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.5,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4188",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 17.3,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4192",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.8,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4196",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "openable",
+        "pourable"
+      ],
+      "scan": [
+        "listen"
+      ],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.4,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {
+        "listen": {
+          "trust": 36.89,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4200",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.5,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4204",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "openable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 19.1,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4208",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.3,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support",
+        "wrap_grasp"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wrap grasp",
+          "mapped_to": "wrap_grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4212",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 17.0,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "openable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4216",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 19.2,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4220",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.3,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4224",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "can",
+      "identified": false,
+      "llm_seconds": 18.8,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "support",
+        "wrap_grasp"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wrap grasp",
+          "mapped_to": "wrap_grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4228",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 19.0,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4232",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "spray bottle",
+      "identified": true,
+      "llm_seconds": 21.2,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "listen",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "listen",
+          "mapped_to": "listen",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4236",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.2,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4240",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.1,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "move",
+        "openable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "move",
+          "mapped_to": "move",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4244",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 19.5,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4248",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 19.9,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4252",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 17.5,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4256",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.9,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support",
+        "wrap_grasp"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wrap grasp",
+          "mapped_to": "wrap_grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4260",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.8,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4264",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.2,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support",
+        "wrap_grasp"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wrap grasp",
+          "mapped_to": "wrap_grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4268",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "cup",
+      "identified": false,
+      "llm_seconds": 18.6,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "move",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "move",
+          "mapped_to": "move",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4272",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 20.5,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4276",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "openable",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.5,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4280",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.7,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pushable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4284",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "openable",
+        "pourable"
+      ],
+      "scan": [
+        "move"
+      ],
+      "llm_used": true,
+      "llm_object": "hat",
+      "identified": false,
+      "llm_seconds": 19.8,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "layable",
+        "pushable",
+        "support",
+        "wear"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {
+        "move": {
+          "trust": 36.48,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wear",
+          "mapped_to": "wear",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lay on",
+          "mapped_to": "layable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4288",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "openable",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.6,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4292",
+      "category": "Bottle",
+      "truth": [
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "vase",
+      "identified": false,
+      "llm_seconds": 19.8,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pushable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "push",
+          "mapped_to": "pushable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4296",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.8,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support",
+        "wrap_grasp"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wrap grasp",
+          "mapped_to": "wrap_grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4300",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 19.9,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support",
+        "wrap_grasp"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wrap grasp",
+          "mapped_to": "wrap_grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4304",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.2,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "support",
+        "wrap_grasp"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wrap grasp",
+          "mapped_to": "wrap_grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4308",
+      "category": "Bottle",
+      "truth": [
+        "grasp",
+        "openable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 19.1,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4312",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.2,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4316",
+      "category": "Bottle",
+      "truth": [
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.4,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4320",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 17.6,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "support",
+        "wrap_grasp"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wrap grasp",
+          "mapped_to": "wrap_grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4324",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 19.4,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support",
+        "wrap_grasp"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "wrap grasp",
+          "mapped_to": "wrap_grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4328",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 19.4,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4332",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 18.8,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_4336",
+      "category": "Bottle",
+      "truth": [
+        "contain",
+        "grasp",
+        "openable",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "bottle",
+      "identified": true,
+      "llm_seconds": 19.2,
+      "llm_mapped": [
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5356",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable"
+      ],
+      "scan": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 17.8,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "pourable"
+      ],
+      "regions": {
+        "pourable": {
+          "trust": 40.17,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.3183856502242152,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 42.74,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 40.17,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.3183856502242152,
+          "iou_with_mapped_region": 1.0
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5360",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "support"
+      ],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 18.4,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "support"
+      ],
+      "regions": {
+        "support": {
+          "trust": 43.47,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5364",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable"
+      ],
+      "scan": [
+        "support"
+      ],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 17.3,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "support"
+      ],
+      "regions": {
+        "support": {
+          "trust": 49.41,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5368",
+      "category": "Mug",
+      "truth": [],
+      "scan": [
+        "support"
+      ],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 20.2,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "support"
+      ],
+      "regions": {
+        "support": {
+          "trust": 46.8,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5372",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable"
+      ],
+      "scan": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 20.2,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "pourable"
+      ],
+      "regions": {
+        "pourable": {
+          "trust": 38.51,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.2559055118110236,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 43.62,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 38.51,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.2559055118110236,
+          "iou_with_mapped_region": 1.0
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5376",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable"
+      ],
+      "scan": [
+        "move",
+        "support"
+      ],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 19.2,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "support"
+      ],
+      "regions": {
+        "support": {
+          "trust": 45.83,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        },
+        "move": {
+          "trust": 35.39,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5380",
+      "category": "Mug",
+      "truth": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "move",
+        "support"
+      ],
+      "llm_used": true,
+      "llm_object": "key",
+      "identified": false,
+      "llm_seconds": 17.8,
+      "llm_mapped": [
+        "grasp",
+        "openable"
+      ],
+      "llm_unmapped": [
+        "insert",
+        "turn",
+        "lock"
+      ],
+      "final": [],
+      "regions": {
+        "support": {
+          "trust": 50.54,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        },
+        "move": {
+          "trust": 40.95,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "insert",
+          "mapped_to": null,
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "turn",
+          "mapped_to": null,
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lock",
+          "mapped_to": null,
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5384",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 19.0,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5388",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 18.9,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "pourable"
+      ],
+      "regions": {
+        "pourable": {
+          "trust": 38.24,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.12380952380952381,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 43.8,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 38.24,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.12380952380952381,
+          "iou_with_mapped_region": 1.0
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5392",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable"
+      ],
+      "scan": [
+        "support"
+      ],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 18.6,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "support"
+      ],
+      "regions": {
+        "support": {
+          "trust": 52.71,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": true,
+          "trust": 38.62,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.0,
+          "iou_with_mapped_region": 0.5547945205479452
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5396",
+      "category": "Mug",
+      "truth": [
+        "contain",
+        "grasp",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 19.6,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5400",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 19.2,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5404",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 19.7,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "pourable"
+      ],
+      "regions": {
+        "pourable": {
+          "trust": 35.06,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 43.89,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.27049180327868855,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": true,
+          "trust": 35.06,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.0,
+          "iou_with_mapped_region": 1.0
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5408",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable"
+      ],
+      "scan": [
+        "move",
+        "support"
+      ],
+      "llm_used": true,
+      "llm_object": "cup",
+      "identified": true,
+      "llm_seconds": 19.8,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [
+        "support"
+      ],
+      "regions": {
+        "support": {
+          "trust": 52.32,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        },
+        "move": {
+          "trust": 42.45,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": true,
+          "trust": 36.76,
+          "verdict": "Conditionally Trusted",
+          "precision_vs_mapped_truth": 0.0,
+          "iou_with_mapped_region": 0.35424354243542433
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5412",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable"
+      ],
+      "scan": [
+        "pourable",
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "cup",
+      "identified": true,
+      "llm_seconds": 22.5,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "openable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {
+        "pourable": {
+          "trust": 37.13,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.06424581005586592,
+          "in_truth": true
+        },
+        "wrap_grasp": {
+          "trust": 42.8,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": false
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "open",
+          "mapped_to": "openable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5416",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 20.4,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5420",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 18.6,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "move",
+        "pourable"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "move",
+          "mapped_to": "move",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5424",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [
+        "wrap_grasp"
+      ],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 19.7,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {
+        "wrap_grasp": {
+          "trust": 34.41,
+          "verdict": "Conditionally Trusted",
+          "precision": 0.0,
+          "in_truth": true
+        }
+      },
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    },
+    {
+      "row": "partial_val_5428",
+      "category": "Mug",
+      "truth": [
+        "grasp",
+        "pourable",
+        "wrap_grasp"
+      ],
+      "scan": [],
+      "llm_used": true,
+      "llm_object": "mug",
+      "identified": true,
+      "llm_seconds": 19.3,
+      "llm_mapped": [
+        "contain",
+        "displaY",
+        "grasp",
+        "lift",
+        "pourable",
+        "support"
+      ],
+      "llm_unmapped": [],
+      "final": [],
+      "regions": {},
+      "open_vocab": [
+        {
+          "word": "grasp",
+          "mapped_to": "grasp",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "pour",
+          "mapped_to": "pourable",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "display",
+          "mapped_to": "displaY",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "support",
+          "mapped_to": "support",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "lift",
+          "mapped_to": "lift",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        },
+        {
+          "word": "contain",
+          "mapped_to": "contain",
+          "supported": false,
+          "trust": null,
+          "verdict": "Insufficient Evidence"
+        }
+      ]
+    }
+  ]
+}

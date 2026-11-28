@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"brick\",\n  \"summary\": \"The object is rectangular with a uniform pattern, suggesting it is a building material.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The rectangular shape and uniform pattern suggest it could be handled and manipulated by a robot.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The object's shape and material suggest it could be used to support other objects.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The object's uniform pattern and rectangular shape indicate it could be lifted and moved by a robot.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object's uniform pattern and rectangular shape suggest it could be displayed in a structured manner.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The object's uniform pattern and rectangular shape suggest it could be pushed into place in a construction setting.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The object's uniform pattern and rectangular shape suggest it could be cut to size for specific applications.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "brick",
+    "summary": "The object is rectangular with a uniform pattern, suggesting it is a building material.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The rectangular shape and uniform pattern suggest it could be handled and manipulated by a robot."
+      },
+      {
+        "action": "support",
+        "rationale": "The object's shape and material suggest it could be used to support other objects."
+      },
+      {
+        "action": "lift",
+        "rationale": "The object's uniform pattern and rectangular shape indicate it could be lifted and moved by a robot."
+      },
+      {
+        "action": "display",
+        "rationale": "The object's uniform pattern and rectangular shape suggest it could be displayed in a structured manner."
+      },
+      {
+        "action": "push",
+        "rationale": "The object's uniform pattern and rectangular shape suggest it could be pushed into place in a construction setting."
+      },
+      {
+        "action": "cut",
+        "rationale": "The object's uniform pattern and rectangular shape suggest it could be cut to size for specific applications."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.1,
+  "time": "2026-11-26 08:26:38"
+}

@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Bowl\",\"summary\":\"The rendering shows a rounded, concave shape with a defined rim, consistent with a bowl or dish. The point cloud density suggests a smooth surface.\",\"affordances\":[{\"action\":\"Lift\",\"rationale\":\"The rounded shape suggests grasping and lifting.\",\"support\":\"Top view, overall shape\"}, {\"action\":\"Rotate\",\"rationale\":\"The bowl's shape allows for rotational movement.\",\"support\":\"Side view\"}, {\"action\":\"Pour\",\"rationale\":\"The bowl's shape is suitable for containing and dispensing liquids or solids.\",\"support\":\"Front view\"}, {\"action\":\"Stabilize\",\"rationale\":\"The bowl's base provides a stable platform.\",\"support\":\"All views\"}, {\"action\":\"Measure\",\"rationale\":\"The bowl's dimensions can be measured.\",\"support\":\"Top view\"}, {\"action\":\"Inspect\",\"rationale\":\"The robot can examine the bowl's surface.\",\"support\":\"All views\"}]}",
+  "response": {
+    "object_type": "Bowl",
+    "summary": "The rendering shows a rounded, concave shape with a defined rim, consistent with a bowl or dish. The point cloud density suggests a smooth surface.",
+    "affordances": [
+      {
+        "action": "Lift",
+        "rationale": "The rounded shape suggests grasping and lifting.",
+        "support": "Top view, overall shape"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The bowl's shape allows for rotational movement.",
+        "support": "Side view"
+      },
+      {
+        "action": "Pour",
+        "rationale": "The bowl's shape is suitable for containing and dispensing liquids or solids.",
+        "support": "Front view"
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The bowl's base provides a stable platform.",
+        "support": "All views"
+      },
+      {
+        "action": "Measure",
+        "rationale": "The bowl's dimensions can be measured.",
+        "support": "Top view"
+      },
+      {
+        "action": "Inspect",
+        "rationale": "The robot can examine the bowl's surface.",
+        "support": "All views"
+      }
+    ]
+  },
+  "seconds": 9.8,
+  "time": "2026-11-19 16:59:24"
+}

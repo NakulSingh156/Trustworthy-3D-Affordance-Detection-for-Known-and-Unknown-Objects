@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"box\",\n  \"summary\": \"The object has a rectangular shape with a smaller rectangle inside, suggesting a container or a box with a lid.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a handle-like structure, which could be used to grasp and lift the object.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The front and side views show a smaller rectangle inside, which could be the lid of a box.\"\n    },\n    {\n      \"action\": \"contain\",\n      \"rationale\": \"The smaller rectangle inside the larger one suggests the object could be used to contain other items.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The object's shape and structure could support smaller objects or items placed inside.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object's design could be used to display items, such as a decorative box.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The object's shape could be used to push or apply force to another object.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "box",
+    "summary": "The object has a rectangular shape with a smaller rectangle inside, suggesting a container or a box with a lid.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a handle-like structure, which could be used to grasp and lift the object."
+      },
+      {
+        "action": "open",
+        "rationale": "The front and side views show a smaller rectangle inside, which could be the lid of a box."
+      },
+      {
+        "action": "contain",
+        "rationale": "The smaller rectangle inside the larger one suggests the object could be used to contain other items."
+      },
+      {
+        "action": "support",
+        "rationale": "The object's shape and structure could support smaller objects or items placed inside."
+      },
+      {
+        "action": "display",
+        "rationale": "The object's design could be used to display items, such as a decorative box."
+      },
+      {
+        "action": "push",
+        "rationale": "The object's shape could be used to push or apply force to another object."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.7,
+  "time": "2026-11-26 08:53:35"
+}

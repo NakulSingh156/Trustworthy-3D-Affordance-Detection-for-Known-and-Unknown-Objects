@@ -1,0 +1,73 @@
+{
+  "input": "data/raw/modelnet40/hard/lamp_0128.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "Lamp",
+  "llm_summary": "The rendering shows a typical table lamp with a shade, a central stem, and a base. The views confirm this basic form.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "The base - to physically hold the lamp",
+      "mapped_to": "grasp",
+      "resolved_to": "wrap_grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The stem - to raise the lamp",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The shade - to enclose the light source",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The base - to place the lamp on a surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The stem - to provide stability",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "The switch (implied) - to turn the lamp on/off",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    }
+  ],
+  "supported": [
+    {
+      "label": "wrap grasp",
+      "source": "mapped",
+      "llm_word": "grasp",
+      "trust": 34.92,
+      "verdict": "Conditionally Trusted",
+      "note": "LLM said 'grasp' \u2192 wrap grasp (grasp family)",
+      "n_points": 319
+    }
+  ],
+  "deferred": [
+    "lift",
+    "contain",
+    "lay on",
+    "support",
+    "press"
+  ],
+  "scan_supported_without_llm": [
+    "wrap_grasp",
+    "pourable"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

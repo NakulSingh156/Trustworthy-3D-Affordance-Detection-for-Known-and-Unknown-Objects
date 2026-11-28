@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"spray bottle\",\n  \"summary\": \"The object has a shape typical of a spray bottle, with a nozzle at the top and a wider body, which is consistent with the front and side views.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The nozzle at the top is a common feature of spray bottles, which can be grasped to control the spray.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The nozzle at the top can be opened to release the contents of the bottle.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The bottle can be displayed to show its shape and design.\"\n    },\n    {\n      \"action\": \"pour\",\n      \"rationale\": \"The bottle can be used to pour its contents if it contains a liquid.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The bottle can be moved to different locations or orientations.\"\n    },\n    {\n      \"action\": \"press\",\n      \"rationale\": \"The nozzle can be pressed to release the spray.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "spray bottle",
+    "summary": "The object has a shape typical of a spray bottle, with a nozzle at the top and a wider body, which is consistent with the front and side views.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The nozzle at the top is a common feature of spray bottles, which can be grasped to control the spray."
+      },
+      {
+        "action": "open",
+        "rationale": "The nozzle at the top can be opened to release the contents of the bottle."
+      },
+      {
+        "action": "display",
+        "rationale": "The bottle can be displayed to show its shape and design."
+      },
+      {
+        "action": "pour",
+        "rationale": "The bottle can be used to pour its contents if it contains a liquid."
+      },
+      {
+        "action": "move",
+        "rationale": "The bottle can be moved to different locations or orientations."
+      },
+      {
+        "action": "press",
+        "rationale": "The nozzle can be pressed to release the spray."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.9,
+  "time": "2026-11-19 17:34:18"
+}

@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"knife\",\n  \"summary\": \"The object has a long, narrow shape with a handle and a blade, typical of a knife.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is designed for a firm grip, allowing the user to hold and manipulate the knife.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The blade is sharp and straight, suitable for cutting through various materials.\"\n    },\n    {\n      \"action\": \"stab\",\n      \"rationale\": \"The blade is long and pointed, ideal for stabbing.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The handle provides a stable base for the user to rest the knife while cutting or stabbing.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The knife can be displayed for aesthetic or ceremonial purposes.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The blade can be used to push or force objects apart.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "knife",
+    "summary": "The object has a long, narrow shape with a handle and a blade, typical of a knife.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is designed for a firm grip, allowing the user to hold and manipulate the knife."
+      },
+      {
+        "action": "cut",
+        "rationale": "The blade is sharp and straight, suitable for cutting through various materials."
+      },
+      {
+        "action": "stab",
+        "rationale": "The blade is long and pointed, ideal for stabbing."
+      },
+      {
+        "action": "support",
+        "rationale": "The handle provides a stable base for the user to rest the knife while cutting or stabbing."
+      },
+      {
+        "action": "display",
+        "rationale": "The knife can be displayed for aesthetic or ceremonial purposes."
+      },
+      {
+        "action": "push",
+        "rationale": "The blade can be used to push or force objects apart."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.6,
+  "time": "2026-11-19 18:27:02"
+}

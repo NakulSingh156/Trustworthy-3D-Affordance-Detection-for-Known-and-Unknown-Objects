@@ -1,0 +1,19 @@
+{
+  "llm_object": "bottle",
+  "supported": [
+    {
+      "label": "pour",
+      "source": "mapped",
+      "llm_word": "pour",
+      "trust": 38.13,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 1.00",
+      "n_points": 56
+    }
+  ],
+  "scan_supported_without_llm": [
+    "wrap_grasp",
+    "pourable"
+  ]
+}
+[saved] outputs/unknown_affordance_base/bottle_0340/ (views.png, affordance_map.png, explanations.txt, summary.json)

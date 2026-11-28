@@ -1,0 +1,12 @@
+gemini-3.8-flash         answered 4/8  identified 3/8  median 60.413381695747375s
+     [('Knife', 'knife'), ('Knife', None), ('Bowl', 'pedestal bowl'), ('Bowl', None), ('Bottle', 'jar'), ('Bottle', None), ('Mug', 'mug'), ('Mug', None)]
+gemini-flash-latest      answered 0/8  identified 0/8  median Nones
+     [('Knife', None), ('Knife', None), ('Bowl', None), ('Bowl', None), ('Bottle', None), ('Bottle', None), ('Mug', None), ('Mug', None)]
+gemini-3.6-flash         answered 0/8  identified 0/8  median Nones
+     [('Knife', None), ('Knife', None), ('Bowl', None), ('Bowl', None), ('Bottle', None), ('Bottle', None), ('Mug', None), ('Mug', None)]
+gemini-3.5-flash         answered 2/8  identified 2/8  median 90.44585311412811s
+     [('Knife', 'knife'), ('Knife', 'knife'), ('Bowl', None), ('Bowl', None), ('Bottle', None), ('Bottle', None), ('Mug', None), ('Mug', None)]
+gemini-3-flash-preview   answered 8/8  identified 5/8  median 6.0601701736450195s
+     [('Knife', 'pen'), ('Knife', 'knife'), ('Bowl', 'trophy'), ('Bowl', 'bowl'), ('Bottle', 'jar'), ('Bottle', 'bottle'), ('Mug', 'mug'), ('Mug', 'mug')]
+gemini-pro-latest        answered 0/8  identified 0/8  median Nones
+     [('Knife', None), ('Knife', None), ('Bowl', None), ('Bowl', None), ('Bottle', None), ('Bottle', None), ('Mug', None), ('Mug', None)]

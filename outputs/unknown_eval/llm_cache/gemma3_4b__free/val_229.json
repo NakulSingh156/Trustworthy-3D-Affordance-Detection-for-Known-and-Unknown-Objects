@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Knife\",\"summary\":\"The point-cloud rendering shows a long, slender object with a distinct handle and a sharp point, consistent with a knife.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"Handle - for gripping and control\"},\n{\"action\":\"Slice\",\"rationale\":\"Blade - for cutting through objects\"},\n{\"action\":\"Push\",\"rationale\":\"Blade - for applying force to move objects\"},\n{\"action\":\"Rotate\",\"rationale\":\"Blade - for changing the cutting angle\"},\n{\"action\":\"Point\",\"rationale\":\"Point - for directing or indicating\"},\n{\"action\":\"Lift\",\"rationale\":\"Handle - for raising the object\"}]}",
+  "response": {
+    "object_type": "Knife",
+    "summary": "The point-cloud rendering shows a long, slender object with a distinct handle and a sharp point, consistent with a knife.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "Handle - for gripping and control"
+      },
+      {
+        "action": "Slice",
+        "rationale": "Blade - for cutting through objects"
+      },
+      {
+        "action": "Push",
+        "rationale": "Blade - for applying force to move objects"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "Blade - for changing the cutting angle"
+      },
+      {
+        "action": "Point",
+        "rationale": "Point - for directing or indicating"
+      },
+      {
+        "action": "Lift",
+        "rationale": "Handle - for raising the object"
+      }
+    ]
+  },
+  "seconds": 8.9,
+  "time": "2026-11-19 16:51:01"
+}

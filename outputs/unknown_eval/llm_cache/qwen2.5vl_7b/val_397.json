@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"monitor\",\n  \"summary\": \"The object has a rectangular shape with a screen and a base, typical of a computer monitor.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The top view shows a flat surface where the monitor could be held.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The base in the front view suggests a structure to support the monitor.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The screen in the front view is designed for displaying content.\"\n    },\n    {\n      \"action\": \"move\",\n      \"rationale\": \"The side view shows a vertical structure that could be used to adjust the monitor's position.\"\n    },\n    {\n      \"action\": \"lift\",\n      \"rationale\": \"The base in the top view indicates a structure that could be lifted to adjust the monitor's position.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The screen in the front view is designed for displaying content.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "monitor",
+    "summary": "The object has a rectangular shape with a screen and a base, typical of a computer monitor.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The top view shows a flat surface where the monitor could be held."
+      },
+      {
+        "action": "support",
+        "rationale": "The base in the front view suggests a structure to support the monitor."
+      },
+      {
+        "action": "display",
+        "rationale": "The screen in the front view is designed for displaying content."
+      },
+      {
+        "action": "move",
+        "rationale": "The side view shows a vertical structure that could be used to adjust the monitor's position."
+      },
+      {
+        "action": "lift",
+        "rationale": "The base in the top view indicates a structure that could be lifted to adjust the monitor's position."
+      },
+      {
+        "action": "display",
+        "rationale": "The screen in the front view is designed for displaying content."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.8,
+  "time": "2026-11-26 08:38:34"
+}

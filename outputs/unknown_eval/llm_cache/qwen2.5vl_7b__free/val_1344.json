@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"mug\",\n  \"summary\": \"The object has a cylindrical shape with a handle, typical of a mug.\",\n  \"affordances\": [\n    {\n      \"action\": \"drink\",\n      \"rationale\": \"The top view shows a circular opening, which is likely where liquid would be poured into the mug.\"\n    },\n    {\n      \"action\": \"hold\",\n      \"rationale\": \"The side view shows a handle, which is used to hold the mug.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The 3/4 view shows the mug from a side angle, allowing it to be rotated for different viewing angles.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The top view shows the mug from above, which could be used to pour liquid into it or pour it out.\"\n    },\n    {\n      \"action\": \"carry\",\n      \"rationale\": \"The handle on the side view suggests that the mug can be carried.\"\n    },\n    {\n      \"action\": \"place\",\n      \"rationale\": \"The front view shows the mug from the front, which could be used to place it on a surface.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "mug",
+    "summary": "The object has a cylindrical shape with a handle, typical of a mug.",
+    "affordances": [
+      {
+        "action": "drink",
+        "rationale": "The top view shows a circular opening, which is likely where liquid would be poured into the mug."
+      },
+      {
+        "action": "hold",
+        "rationale": "The side view shows a handle, which is used to hold the mug."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The 3/4 view shows the mug from a side angle, allowing it to be rotated for different viewing angles."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The top view shows the mug from above, which could be used to pour liquid into it or pour it out."
+      },
+      {
+        "action": "carry",
+        "rationale": "The handle on the side view suggests that the mug can be carried."
+      },
+      {
+        "action": "place",
+        "rationale": "The front view shows the mug from the front, which could be used to place it on a surface."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.3,
+  "time": "2026-11-19 18:21:04"
+}

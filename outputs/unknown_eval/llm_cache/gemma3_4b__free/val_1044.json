@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Cylinder\",\"summary\":\"The image shows a cylindrical object with a rounded top, represented by a point cloud rendering.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The rounded top suggests grasping capability.\",\"support\":\"Top surface\"},\n{\"action\":\"Rotate\",\"rationale\":\"The cylindrical shape is conducive to rotation.\",\"support\":\"Entire surface\"},\n{\"action\":\"Lift\",\"rationale\":\"The cylinder's shape is suitable for lifting.\",\"support\":\"Bottom surface\"},\n{\"action\":\"Push\",\"rationale\":\"The cylinder's shape is suitable for pushing.\",\"support\":\"Bottom surface\"},\n{\"action\":\"Slide\",\"rationale\":\"The cylinder's shape is suitable for sliding.\",\"support\":\"Bottom surface\"},\n{\"action\":\"Measure\",\"rationale\":\"The cylindrical shape is suitable for measuring.\",\"support\":\"Entire surface\"}]}",
+  "response": {
+    "object_type": "Cylinder",
+    "summary": "The image shows a cylindrical object with a rounded top, represented by a point cloud rendering.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The rounded top suggests grasping capability.",
+        "support": "Top surface"
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The cylindrical shape is conducive to rotation.",
+        "support": "Entire surface"
+      },
+      {
+        "action": "Lift",
+        "rationale": "The cylinder's shape is suitable for lifting.",
+        "support": "Bottom surface"
+      },
+      {
+        "action": "Push",
+        "rationale": "The cylinder's shape is suitable for pushing.",
+        "support": "Bottom surface"
+      },
+      {
+        "action": "Slide",
+        "rationale": "The cylinder's shape is suitable for sliding.",
+        "support": "Bottom surface"
+      },
+      {
+        "action": "Measure",
+        "rationale": "The cylindrical shape is suitable for measuring.",
+        "support": "Entire surface"
+      }
+    ]
+  },
+  "seconds": 9.2,
+  "time": "2026-11-19 17:02:11"
+}

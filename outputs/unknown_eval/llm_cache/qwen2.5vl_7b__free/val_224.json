@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"screw\",\n  \"summary\": \"The object has a pointed tip and a threaded shaft, typical of screws used for fastening.\",\n  \"affordances\": [\n    {\n      \"action\": \"screw into wood\",\n      \"rationale\": \"The pointed tip is designed to penetrate material, and the threaded shaft allows for tightening and securing.\"\n    },\n    {\n      \"action\": \"fasten\",\n      \"rationale\": \"Screws are used to fasten objects together, such as in assembling furniture or fixing items.\"\n    },\n    {\n      \"action\": \"fix\",\n      \"rationale\": \"Screws are commonly used to fix and secure components in various applications.\"\n    },\n    {\n      \"action\": \"assemble\",\n      \"rationale\": \"Screws are essential in the assembly of many mechanical and structural components.\"\n    },\n    {\n      \"action\": \"repair\",\n      \"rationale\": \"Screws can be used to repair or reinforce structures by fastening parts together.\"\n    },\n    {\n      \"action\": \"mount\",\n      \"rationale\": \"Screws are used to mount objects to surfaces, such as attaching a sign to a wall.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "screw",
+    "summary": "The object has a pointed tip and a threaded shaft, typical of screws used for fastening.",
+    "affordances": [
+      {
+        "action": "screw into wood",
+        "rationale": "The pointed tip is designed to penetrate material, and the threaded shaft allows for tightening and securing."
+      },
+      {
+        "action": "fasten",
+        "rationale": "Screws are used to fasten objects together, such as in assembling furniture or fixing items."
+      },
+      {
+        "action": "fix",
+        "rationale": "Screws are commonly used to fix and secure components in various applications."
+      },
+      {
+        "action": "assemble",
+        "rationale": "Screws are essential in the assembly of many mechanical and structural components."
+      },
+      {
+        "action": "repair",
+        "rationale": "Screws can be used to repair or reinforce structures by fastening parts together."
+      },
+      {
+        "action": "mount",
+        "rationale": "Screws are used to mount objects to surfaces, such as attaching a sign to a wall."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.2,
+  "time": "2026-11-19 17:52:10"
+}

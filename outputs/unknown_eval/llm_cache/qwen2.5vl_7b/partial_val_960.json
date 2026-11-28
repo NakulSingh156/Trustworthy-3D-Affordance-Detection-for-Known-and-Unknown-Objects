@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"knife\",\n  \"summary\": \"The object has a blade and handle, typical of a knife, with varying depths indicating a three-dimensional structure.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle is designed for a firm grip, allowing a person to hold and manipulate the knife.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The blade is sharp and pointed, suitable for cutting materials.\"\n    },\n    {\n      \"action\": \"stab\",\n      \"rationale\": \"The pointed tip of the blade is designed for piercing.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object is shown from multiple angles, suggesting it is a display item.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The handle provides a stable base for the blade, which can be used to support other objects.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The blade can be opened and closed, typical of a folding knife.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "knife",
+    "summary": "The object has a blade and handle, typical of a knife, with varying depths indicating a three-dimensional structure.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle is designed for a firm grip, allowing a person to hold and manipulate the knife."
+      },
+      {
+        "action": "cut",
+        "rationale": "The blade is sharp and pointed, suitable for cutting materials."
+      },
+      {
+        "action": "stab",
+        "rationale": "The pointed tip of the blade is designed for piercing."
+      },
+      {
+        "action": "display",
+        "rationale": "The object is shown from multiple angles, suggesting it is a display item."
+      },
+      {
+        "action": "support",
+        "rationale": "The handle provides a stable base for the blade, which can be used to support other objects."
+      },
+      {
+        "action": "open",
+        "rationale": "The blade can be opened and closed, typical of a folding knife."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 18.8,
+  "time": "2026-11-19 18:33:57"
+}

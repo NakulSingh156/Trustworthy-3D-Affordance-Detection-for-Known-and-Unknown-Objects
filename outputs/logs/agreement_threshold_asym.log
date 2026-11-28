@@ -1,0 +1,187 @@
+235 unknown objects ['Mug', 'Scissors', 'Faucet', 'Laptop', 'Display', 'Microwave']; models language_asym/baseline_asym; LLM answers: gemma3_4b 235, qwen2_5vl_7b 235
+probabilities done
+  thr 0.20  min   5  gemma: precision 0.32 recall 0.09 maps 104  region-correct 0.05
+  thr 0.20  min  10  gemma: precision 0.33 recall 0.09 maps 102  region-correct 0.04
+  thr 0.20  min  20  gemma: precision 0.33 recall 0.08 maps 96  region-correct 0.04
+  thr 0.20  min  40  gemma: precision 0.37 recall 0.08 maps 82  region-correct 0.05
+  thr 0.20  min  80  gemma: precision 0.39 recall 0.07 maps 69  region-correct 0.03
+  thr 0.25  min   5  gemma: precision 0.35 recall 0.08 maps 92  region-correct 0.04
+  thr 0.25  min  10  gemma: precision 0.37 recall 0.08 maps 86  region-correct 0.05
+  thr 0.25  min  20  gemma: precision 0.38 recall 0.08 maps 82  region-correct 0.05
+  thr 0.25  min  40  gemma: precision 0.37 recall 0.07 maps 68  region-correct 0.03
+  thr 0.25  min  80  gemma: precision 0.38 recall 0.06 maps 56  region-correct 0.03
+  thr 0.30  min   5  gemma: precision 0.38 recall 0.08 maps 79  region-correct 0.05
+  thr 0.30  min  10  gemma: precision 0.38 recall 0.07 maps 71  region-correct 0.06
+  thr 0.30  min  20  gemma: precision 0.38 recall 0.06 maps 64  region-correct 0.04
+  thr 0.30  min  40  gemma: precision 0.42 recall 0.06 maps 52  region-correct 0.06
+  thr 0.30  min  80  gemma: precision 0.39 recall 0.05 maps 44  region-correct 0.02
+  thr 0.35  min   5  gemma: precision 0.40 recall 0.07 maps 63  region-correct 0.08
+  thr 0.35  min  10  gemma: precision 0.41 recall 0.06 maps 53  region-correct 0.08
+  thr 0.35  min  20  gemma: precision 0.41 recall 0.06 maps 53  region-correct 0.08
+  thr 0.35  min  40  gemma: precision 0.41 recall 0.05 maps 46  region-correct 0.07
+  thr 0.35  min  80  gemma: precision 0.45 recall 0.04 maps 29  region-correct 0.03
+  thr 0.40  min   5  gemma: precision 0.44 recall 0.06 maps 49  region-correct 0.15
+  thr 0.40  min  10  gemma: precision 0.42 recall 0.05 maps 48  region-correct 0.14
+  thr 0.40  min  20  gemma: precision 0.42 recall 0.05 maps 42  region-correct 0.11
+  thr 0.40  min  40  gemma: precision 0.43 recall 0.04 maps 30  region-correct 0.10
+  thr 0.40  min  80  gemma: precision 0.35 recall 0.03 maps 20  region-correct 0.05
+sanity: scan at 0.3/20 matches the evaluation on 235/235 objects
+{
+ "miss_reasons": {
+  "gemma3_4b": {
+   "found": 32,
+   "LLM did not propose it": 218,
+   "3D: no point above threshold": 136,
+   "3D: largest connected part < 20 points": 8
+  },
+  "qwen2_5vl_7b": {
+   "found": 36,
+   "3D: no point above threshold": 287,
+   "3D: largest connected part < 20 points": 9,
+   "LLM did not propose it": 62
+  }
+ },
+ "too_few_points": {
+  "Faucet:grasp": {
+   "cases": 5,
+   "median_largest_part": 8.0,
+   "median_true_points": 20.0
+  },
+  "Display:displaY": {
+   "cases": 1,
+   "median_largest_part": 6.0,
+   "median_true_points": 177.0
+  },
+  "Microwave:contain": {
+   "cases": 3,
+   "median_largest_part": 7.0,
+   "median_true_points": 17.0
+  },
+  "Mug:pourable": {
+   "cases": 1,
+   "median_largest_part": 1.0,
+   "median_true_points": 24.0
+  }
+ },
+ "symmetry": {
+  "Mug": {
+   "n": 19,
+   "asymmetry": 0.03579559177160263,
+   "gemma3_4b": {
+    "identified": 0.7368421052631579,
+    "recall": 0.31578947368421045,
+    "precision": 0.75,
+    "objects_with_map": 16
+   },
+   "qwen2_5vl_7b": {
+    "identified": 1.0,
+    "recall": 0.3552631578947368,
+    "precision": 0.7777777777777778,
+    "objects_with_map": 18
+   }
+  },
+  "Scissors": {
+   "n": 6,
+   "asymmetry": 0.046844374388456345,
+   "gemma3_4b": {
+    "identified": 0.6666666666666666,
+    "recall": 0.0,
+    "precision": null,
+    "objects_with_map": 0
+   },
+   "qwen2_5vl_7b": {
+    "identified": 1.0,
+    "recall": 0.0,
+    "precision": null,
+    "objects_with_map": 0
+   }
+  },
+  "Faucet": {
+   "n": 62,
+   "asymmetry": 0.0633014589548111,
+   "gemma3_4b": {
+    "identified": 0.5806451612903226,
+    "recall": 0.07258064516129033,
+    "precision": 0.4166666666666667,
+    "objects_with_map": 12
+   },
+   "qwen2_5vl_7b": {
+    "identified": 0.6774193548387096,
+    "recall": 0.08870967741935484,
+    "precision": 0.2857142857142857,
+    "objects_with_map": 21
+   }
+  },
+  "Laptop": {
+   "n": 42,
+   "asymmetry": 0.056471001356840134,
+   "gemma3_4b": {
+    "identified": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "objects_with_map": 21
+   },
+   "qwen2_5vl_7b": {
+    "identified": 0.5714285714285714,
+    "recall": 0.0,
+    "precision": 0.0,
+    "objects_with_map": 20
+   }
+  },
+  "Display": {
+   "n": 88,
+   "asymmetry": 0.037537720054388046,
+   "gemma3_4b": {
+    "identified": 0.1590909090909091,
+    "recall": 0.0,
+    "precision": 0.0,
+    "objects_with_map": 7
+   },
+   "qwen2_5vl_7b": {
+    "identified": 0.6477272727272727,
+    "recall": 0.011363636363636364,
+    "precision": 0.25,
+    "objects_with_map": 4
+   }
+  },
+  "Microwave": {
+   "n": 18,
+   "asymmetry": 0.03647622466087341,
+   "gemma3_4b": {
+    "identified": 0.0,
+    "recall": 0.25,
+    "precision": 0.875,
+    "objects_with_map": 8
+   },
+   "qwen2_5vl_7b": {
+    "identified": 0.05555555555555555,
+    "recall": 0.19444444444444445,
+    "precision": 0.5555555555555556,
+    "objects_with_map": 9
+   }
+  }
+ },
+ "found_by_true_part_size": {
+  "20-49": {
+   "true_actions": 132,
+   "found": 0.14393939393939395
+  },
+  "50-99": {
+   "true_actions": 63,
+   "found": 0.12698412698412698
+  },
+  "100-199": {
+   "true_actions": 93,
+   "found": 0.021505376344086023
+  },
+  "0-19": {
+   "true_actions": 72,
+   "found": 0.1388888888888889
+  },
+  "200+": {
+   "true_actions": 34,
+   "found": 0.029411764705882353
+  }
+ }
+}
+[saved] outputs/logs/agreement_threshold_asym.json

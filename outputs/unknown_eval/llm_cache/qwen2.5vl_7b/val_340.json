@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"scissors\",\n  \"summary\": \"The object has two handles and a blade, typical of scissors.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handles are designed for holding and manipulating the object.\"\n    },\n    {\n      \"action\": \"cut\",\n      \"rationale\": \"The blade is sharp and designed for cutting materials.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The handles can be moved to open the blade for cutting.\"\n    },\n    {\n      \"action\": \"close\",\n      \"rationale\": \"The handles can be moved to close the blade for storage.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The object can be displayed for visibility or inspection.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The blade can be pushed to cut through materials.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "scissors",
+    "summary": "The object has two handles and a blade, typical of scissors.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handles are designed for holding and manipulating the object."
+      },
+      {
+        "action": "cut",
+        "rationale": "The blade is sharp and designed for cutting materials."
+      },
+      {
+        "action": "open",
+        "rationale": "The handles can be moved to open the blade for cutting."
+      },
+      {
+        "action": "close",
+        "rationale": "The handles can be moved to close the blade for storage."
+      },
+      {
+        "action": "display",
+        "rationale": "The object can be displayed for visibility or inspection."
+      },
+      {
+        "action": "push",
+        "rationale": "The blade can be pushed to cut through materials."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 17.8,
+  "time": "2026-11-26 08:19:15"
+}

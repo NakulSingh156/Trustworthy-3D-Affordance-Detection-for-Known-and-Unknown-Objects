@@ -1,0 +1,302 @@
+{
+  "request": {
+    "action": "cut",
+    "model": "language",
+    "reference_model": "baseline",
+    "view": "full_3d",
+    "object_type": "Knife",
+    "object_type_seen_in_training": true,
+    "n_points": 1024,
+    "meta": {
+      "split": "val",
+      "row": 217,
+      "shape_id": "b8fe56eeed3951392f98be9d5bb04d17",
+      "checkpoints": {
+        "language": "language_fix",
+        "baseline": "baseline_fix"
+      }
+    }
+  },
+  "method": {
+    "formula": "trust_score = 100 * (0.848*support + 0.000*coherence + 0.067*corroboration + 0.085*condition_reliability)",
+    "weights": {
+      "support": 0.848242,
+      "coherence": 0.0,
+      "corroboration": 0.066865,
+      "condition_reliability": 0.084893
+    },
+    "provenance": {
+      "written_by": "scripts/16_fit_trust_score.py",
+      "date": "2026-10-15",
+      "models": {
+        "baseline": "baseline_fix",
+        "language": "language_fix"
+      },
+      "reference_pairs": {
+        "baseline": "language",
+        "language": "baseline"
+      },
+      "fit_data": "validation fit half (even positions): 3429 clouds, 7227 candidate regions",
+      "weights_method": "logistic regression of region correctness on the four factors; coefficients normalised to sum to 1",
+      "logistic_regression": {
+        "coefficients": {
+          "support": 7.696660817163842,
+          "corroboration": 0.6067119633678733,
+          "condition_reliability": 0.7702860545987664
+        },
+        "intercept": -4.740967982970886,
+        "dropped": [
+          {
+            "factor": "coherence",
+            "coefficient": -0.5762394005284192
+          }
+        ]
+      },
+      "test_auroc": {
+        "trust_score": 0.6500710013877166,
+        "support": 0.6372130547951502,
+        "coherence": 0.4878811307191676,
+        "corroboration": 0.5856899143053389,
+        "condition_reliability": 0.48761539599221065
+      }
+    },
+    "thresholds": {
+      "not_trusted_below": 0.0,
+      "trusted_at_least": 100.0,
+      "success_definition": "a region is correct when >= 50% of its points truly afford the action",
+      "trusted_target": 0.8,
+      "reject_target": 0.2
+    },
+    "proposal": {
+      "support_threshold": 0.3,
+      "knn": 10,
+      "min_region_points": 20
+    },
+    "calibration": {
+      "method": "offset_fix",
+      "detail": "subtract log(pos_weight) per action; pos_weight from training-set positive rates, capped at 50 (src/utils/trust.py)"
+    }
+  },
+  "definitions": {
+    "model_confidence": "Mean calibrated probability (offset fix) the model assigns to the region's points for the requested action. The model's own belief; one input to the trust score.",
+    "trust_score": "100 x weighted sum of four evidence factors (support, coherence, corroboration, condition reliability). A ranking score, not a probability of being correct.",
+    "rule_status": "Result of each validation check. A failed mandatory check makes the action Not Trusted whatever the trust score.",
+    "decision": "What the robot should do, derived from the verdict.",
+    "empirical_success": "How often regions in the same score band were correct (>= 50% of their points truly afford the action) on held-out validation data. Historical evidence, not a guarantee for this object."
+  },
+  "reproducibility": {
+    "config_hash": "954bbcf91900",
+    "input_hash": "b075f79ae767",
+    "deterministic": true
+  },
+  "request_checks": [
+    {
+      "id": "C1",
+      "name": "Input validity",
+      "mandatory": true,
+      "what": "The object is a usable point cloud, the scores are valid probabilities, the action is one of the 18.",
+      "evidence": "1024 finite points, 18 probabilities per point in [0, 1], action 'cut' known",
+      "result": "pass",
+      "why": "Nothing downstream is meaningful on malformed input.",
+      "impact": "Evaluation continues."
+    },
+    {
+      "id": "C2",
+      "name": "Sufficient supporting evidence",
+      "mandatory": true,
+      "what": "At least one connected part of the object is supported for 'cut' by enough points.",
+      "evidence": "1 candidate region(s) with >= 20 points scoring >= 0.3 for 'cut'",
+      "result": "pass",
+      "why": "Acting on a handful of scattered points is guessing, not evidence.",
+      "impact": "Candidates are scored."
+    }
+  ],
+  "fragments_set_aside": [],
+  "candidates": [
+    {
+      "id": 0,
+      "n_points": 71,
+      "share_of_object": 0.0693359375,
+      "centroid": [
+        0.001,
+        0.77,
+        -0.025
+      ],
+      "points": [
+        1,
+        5,
+        39,
+        42,
+        44,
+        50,
+        59,
+        68,
+        74,
+        85,
+        93,
+        109,
+        125,
+        133,
+        139,
+        147,
+        180,
+        217,
+        224,
+        228,
+        229,
+        235,
+        307,
+        348,
+        360,
+        372,
+        391,
+        393,
+        400,
+        401,
+        443,
+        448,
+        463,
+        481,
+        501,
+        506,
+        510,
+        532,
+        542,
+        583,
+        592,
+        599,
+        616,
+        698,
+        703,
+        748,
+        754,
+        758,
+        763,
+        767,
+        793,
+        797,
+        799,
+        815,
+        821,
+        853,
+        857,
+        875,
+        890,
+        891,
+        902,
+        907,
+        926,
+        950,
+        958,
+        968,
+        978,
+        995,
+        999,
+        1001,
+        1022
+      ],
+      "model_confidence": {
+        "mean": 0.34774982929229736,
+        "max": 0.37870946526527405
+      },
+      "factors": {
+        "support": {
+          "value": 0.34774982929229736,
+          "evidence": "mean calibrated probability 0.348 over 71 points (min 0.30, max 0.38)",
+          "weight": 0.848242,
+          "contribution": 29.49760106985569,
+          "deduction": "-55.3 points: value 0.35 of a possible 1.00"
+        },
+        "coherence": {
+          "value": 0.9408450704225352,
+          "evidence": "94% of the region's nearest-neighbour links stay inside the region (1.0 = one solid part)",
+          "weight": 0.0,
+          "contribution": 0.0,
+          "deduction": null
+        },
+        "corroboration": {
+          "value": 1.0,
+          "evidence": "the independently trained 'baseline' model also scores 100% of these points >= 0.3",
+          "weight": 0.066865,
+          "contribution": 6.6865,
+          "deduction": null
+        },
+        "condition_reliability": {
+          "value": 0.8693,
+          "evidence": "1 - promise gap (0.131) of the calibrated language model on full 3d objects, fit half of validation (1143 clouds; scripts/16_fit_trust_score.py)",
+          "weight": 0.084893,
+          "contribution": 7.37974849,
+          "deduction": "-1.1 points: value 0.87 of a possible 1.00"
+        }
+      },
+      "trust_score": 43.56,
+      "checks": [
+        {
+          "id": "C3",
+          "name": "Hazard exclusion (safety)",
+          "mandatory": true,
+          "why": "A hand-contact action on a cutting edge or point can injure or damage; this is a hard constraint, not a trade-off.",
+          "what": "For hand-contact actions, at most 5% of the region may be scored >= 0.3 for cut, stab.",
+          "result": "not applicable",
+          "evidence": "'cut' is not a hand-contact action",
+          "impact": "None."
+        },
+        {
+          "id": "C4",
+          "name": "Operating condition is one where this model's confidence has held up",
+          "mandatory": false,
+          "what": "Measured honesty of this model in this viewing condition.",
+          "evidence": "measured reliability 0.87 for this model and view (threshold 0.75)",
+          "result": "pass",
+          "why": "Our validation shows some models' confidence breaks on single camera views.",
+          "impact": "None."
+        },
+        {
+          "id": "C5",
+          "name": "Familiar object type",
+          "mandatory": false,
+          "what": "The model has been trained on this kind of object.",
+          "evidence": "object type 'Knife' was in the training data",
+          "result": "pass",
+          "why": "On unseen object types our models over-promise by ~0.4 even after calibration (few-shot study).",
+          "impact": "None."
+        },
+        {
+          "id": "C6",
+          "name": "Evidence completeness",
+          "mandatory": false,
+          "what": "Every trust factor could be measured.",
+          "evidence": "all factors measured",
+          "result": "pass",
+          "why": "A missing factor contributes 0 to the score and must not be mistaken for good evidence.",
+          "impact": "None."
+        }
+      ],
+      "passes_mandatory": true,
+      "verdict": "Conditionally Trusted",
+      "verdict_reasons": [
+        "all mandatory checks pass but trust score 43.6 is below the trusted threshold 100.0"
+      ],
+      "empirical_success": {
+        "low": 40,
+        "high": 50,
+        "n": 4378,
+        "success_rate": 0.3003654636820466,
+        "source": "fit half of validation"
+      },
+      "origin": "supported points",
+      "selected": true,
+      "why_not_selected": null
+    }
+  ],
+  "selected": 0,
+  "decision": {
+    "verdict": "Conditionally Trusted",
+    "decision": "ACT ONLY AFTER CONFIRMATION (another view or a human check)",
+    "reasons": [
+      "all mandatory checks pass but trust score 43.6 is below the trusted threshold 100.0"
+    ]
+  },
+  "uncertainties": [],
+  "ground_truth_check": "GROUND-TRUTH CHECK (after the decision; labels never used by the system): 23% of the selected points truly afford 'cut' \u2192 by our definition (>= 50%) the region is NOT correct. The object has 16 truly 'cut' points in total."
+}

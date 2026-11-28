@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\n  \"object_type\": \"pole\",\n  \"summary\": \"The object has a cylindrical shape with a handle at the top and a loop, suggesting it is designed for gripping and hanging.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The handle at the top is designed for gripping, allowing a person or robot to hold the object.\"\n    },\n    {\n      \"action\": \"hang\",\n      \"rationale\": \"The loop at the top suggests the object can be hung, which is a common function for poles.\"\n    },\n    {\n      \"action\": \"support\",\n      \"rationale\": \"The cylindrical shape and handle indicate the object can support weight, making it suitable for tasks like holding up a sign or a banner.\"\n    },\n    {\n      \"action\": \"display\",\n      \"rationale\": \"The pole can be used to display information or signs, especially if it is painted or has a sign attached to it.\"\n    },\n    {\n      \"action\": \"push\",\n      \"rationale\": \"The pole can be used to push against a surface, for example, to push a door open or to push against a wall.\"\n    },\n    {\n      \"action\": \"pull\",\n      \"rationale\": \"The pole can be used to pull objects, for example, to pull a rope or a cable.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "pole",
+    "summary": "The object has a cylindrical shape with a handle at the top and a loop, suggesting it is designed for gripping and hanging.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The handle at the top is designed for gripping, allowing a person or robot to hold the object."
+      },
+      {
+        "action": "hang",
+        "rationale": "The loop at the top suggests the object can be hung, which is a common function for poles."
+      },
+      {
+        "action": "support",
+        "rationale": "The cylindrical shape and handle indicate the object can support weight, making it suitable for tasks like holding up a sign or a banner."
+      },
+      {
+        "action": "display",
+        "rationale": "The pole can be used to display information or signs, especially if it is painted or has a sign attached to it."
+      },
+      {
+        "action": "push",
+        "rationale": "The pole can be used to push against a surface, for example, to push a door open or to push against a wall."
+      },
+      {
+        "action": "pull",
+        "rationale": "The pole can be used to pull objects, for example, to pull a rope or a cable."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 20.7,
+  "time": "2026-11-26 08:18:37"
+}

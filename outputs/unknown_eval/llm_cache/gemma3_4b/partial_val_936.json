@@ -1,0 +1,40 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"pen\",\"summary\":\"The rendering shows a typical pen with a barrel and a pointed tip, consistent with a writing instrument.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The barrel is easily graspable for manipulation.\"}, {\"action\":\"lift\",\"rationale\":\"The pen can be lifted and moved.\"}, {\"action\":\"press\",\"rationale\":\"The tip can be pressed against a surface to write.\"}, {\"action\":\"stab\",\"rationale\":\"The pointed tip is suitable for piercing a surface.\"}, {\"action\":\"contain\",\"rationale\":\"The barrel can contain ink.\"}, {\"action\":\"lay on\",\"rationale\":\"The pen can be laid on a surface.\"}]}",
+  "response": {
+    "object_type": "pen",
+    "summary": "The rendering shows a typical pen with a barrel and a pointed tip, consistent with a writing instrument.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The barrel is easily graspable for manipulation."
+      },
+      {
+        "action": "lift",
+        "rationale": "The pen can be lifted and moved."
+      },
+      {
+        "action": "press",
+        "rationale": "The tip can be pressed against a surface to write."
+      },
+      {
+        "action": "stab",
+        "rationale": "The pointed tip is suitable for piercing a surface."
+      },
+      {
+        "action": "contain",
+        "rationale": "The barrel can contain ink."
+      },
+      {
+        "action": "lay on",
+        "rationale": "The pen can be laid on a surface."
+      }
+    ]
+  },
+  "seconds": 8.6,
+  "time": "2026-11-19 16:44:06"
+}

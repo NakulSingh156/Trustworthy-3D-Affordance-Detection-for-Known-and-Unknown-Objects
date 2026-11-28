@@ -1,0 +1,47 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 8192,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"desk\",\"summary\":\"The rendering shows a desk with a rectangular tabletop and a metal frame, consistent with a standard office or study desk.\",\"affordances\":[{\"action\":\"lift\",\"rationale\":\"The tabletop can be lifted by a robotic arm.\",\"support\":\"tabletop\"}, {\"action\":\"move\",\"rationale\":\"The desk frame can be moved by a robotic arm.\",\"support\":\"frame\"}, {\"action\":\"support\",\"rationale\":\"The robot could support the desk to prevent it from falling over.\",\"support\":\"frame\"}, {\"action\":\"contain\",\"rationale\":\"The robot could contain objects on the desk surface.\",\"support\":\"tabletop\"}, {\"action\":\"lay on\",\"rationale\":\"The robot could lay objects on the desk surface.\",\"support\":\"tabletop\"}, {\"action\":\"push\",\"rationale\":\"The robot could push objects on the desk surface.\",\"support\":\"tabletop\"}]}",
+  "response": {
+    "object_type": "desk",
+    "summary": "The rendering shows a desk with a rectangular tabletop and a metal frame, consistent with a standard office or study desk.",
+    "affordances": [
+      {
+        "action": "lift",
+        "rationale": "The tabletop can be lifted by a robotic arm.",
+        "support": "tabletop"
+      },
+      {
+        "action": "move",
+        "rationale": "The desk frame can be moved by a robotic arm.",
+        "support": "frame"
+      },
+      {
+        "action": "support",
+        "rationale": "The robot could support the desk to prevent it from falling over.",
+        "support": "frame"
+      },
+      {
+        "action": "contain",
+        "rationale": "The robot could contain objects on the desk surface.",
+        "support": "tabletop"
+      },
+      {
+        "action": "lay on",
+        "rationale": "The robot could lay objects on the desk surface.",
+        "support": "tabletop"
+      },
+      {
+        "action": "push",
+        "rationale": "The robot could push objects on the desk surface.",
+        "support": "tabletop"
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 9.7,
+  "time": "2026-11-26 09:34:24"
+}

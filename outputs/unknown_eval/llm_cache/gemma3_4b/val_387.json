@@ -1,0 +1,41 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "vocab",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions. The 18-action model vocabulary is: grasp, contain, lift, open, lay on, sit on, support, wrap grasp, pour, move, display, push, pull, listen, wear, press, cut, stab. You may suggest other actions too; do not force-fit them.",
+  "raw": "{\"object_type\":\"Cube\",\"summary\":\"The rendering shows a cube with a textured surface, suggesting a decorative or possibly a structural element.\",\"affordances\":[{\"action\":\"grasp\",\"rationale\":\"The robot could grasp the cube's edges to pick it up.\"},{\"action\":\"lift\",\"rationale\":\"The robot could lift the cube to a higher position.\"}, {\"action\":\"lay on\",\"rationale\":\"The robot could lay the cube on a surface.\"}, {\"action\":\"display\",\"rationale\":\"The robot could display the cube as part of a larger arrangement.\"}, {\"action\":\"press\",\"rationale\":\"The robot could press on the cube's surface.\"}, {\"action\":\"support\",\"rationale\":\"The robot could support the cube from underneath.\"}]}",
+  "response": {
+    "object_type": "Cube",
+    "summary": "The rendering shows a cube with a textured surface, suggesting a decorative or possibly a structural element.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The robot could grasp the cube's edges to pick it up."
+      },
+      {
+        "action": "lift",
+        "rationale": "The robot could lift the cube to a higher position."
+      },
+      {
+        "action": "lay on",
+        "rationale": "The robot could lay the cube on a surface."
+      },
+      {
+        "action": "display",
+        "rationale": "The robot could display the cube as part of a larger arrangement."
+      },
+      {
+        "action": "press",
+        "rationale": "The robot could press on the cube's surface."
+      },
+      {
+        "action": "support",
+        "rationale": "The robot could support the cube from underneath."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 8.7,
+  "time": "2026-11-26 07:34:22"
+}

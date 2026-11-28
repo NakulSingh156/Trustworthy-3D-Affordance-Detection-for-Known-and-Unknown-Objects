@@ -1,0 +1,73 @@
+{
+  "input": "data/raw/modelnet40/hard/piano_0232.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "piano",
+  "llm_summary": "The rendering clearly shows the characteristic shape of a piano, including the keyboard, legs, and soundboard.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "Keyboard - the robot could grasp the keys to play a note",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "Legs - the robot could lift the piano to move it",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "Soundboard - the robot could support the soundboard to prevent damage",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "Top - the robot could lay the piano on the top surface",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "push",
+      "rationale": "Front - the robot could push the piano forward",
+      "mapped_to": "pushable",
+      "resolved_to": "pushable"
+    },
+    {
+      "llm_action": "open",
+      "rationale": "3/4 view - the robot could open the piano lid",
+      "mapped_to": "openable",
+      "resolved_to": "openable"
+    }
+  ],
+  "supported": [
+    {
+      "label": "support",
+      "source": "mapped",
+      "llm_word": "support",
+      "trust": 39.28,
+      "verdict": "Conditionally Trusted",
+      "note": "",
+      "n_points": 23
+    }
+  ],
+  "deferred": [
+    "grasp",
+    "lift",
+    "lay on",
+    "push",
+    "open"
+  ],
+  "scan_supported_without_llm": [
+    "sittable",
+    "support"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

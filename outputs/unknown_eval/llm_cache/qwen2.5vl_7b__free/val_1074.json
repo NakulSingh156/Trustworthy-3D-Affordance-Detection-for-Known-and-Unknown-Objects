@@ -1,0 +1,41 @@
+{
+  "llm_model": "qwen2.5vl:7b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\n  \"object_type\": \"bottle\",\n  \"summary\": \"The object has a cylindrical shape with a narrow neck, typical of beverage bottles.\",\n  \"affordances\": [\n    {\n      \"action\": \"grasp\",\n      \"rationale\": \"The bottle has a neck and body, which are common features for holding liquids.\"\n    },\n    {\n      \"action\": \"tilt\",\n      \"rationale\": \"The top view shows a circular opening, which could be used to pour or fill the bottle.\"\n    },\n    {\n      \"action\": \"rotate\",\n      \"rationale\": \"The side view shows the bottle's profile, which could be used to rotate it for better access to the top or bottom.\"\n    },\n    {\n      \"action\": \"open\",\n      \"rationale\": \"The top view shows a circular opening, which could be used to open the bottle.\"\n    },\n    {\n      \"action\": \"tilt for pouring\",\n      \"rationale\": \"The bottle's shape allows it to be tilted to pour its contents.\"\n    },\n    {\n      \"action\": \"shake\",\n      \"rationale\": \"The bottle's shape and size suggest it could be used to hold liquids that might need to be shaken, such as some types of beverages.\"\n    }\n  ]\n}",
+  "response": {
+    "object_type": "bottle",
+    "summary": "The object has a cylindrical shape with a narrow neck, typical of beverage bottles.",
+    "affordances": [
+      {
+        "action": "grasp",
+        "rationale": "The bottle has a neck and body, which are common features for holding liquids."
+      },
+      {
+        "action": "tilt",
+        "rationale": "The top view shows a circular opening, which could be used to pour or fill the bottle."
+      },
+      {
+        "action": "rotate",
+        "rationale": "The side view shows the bottle's profile, which could be used to rotate it for better access to the top or bottom."
+      },
+      {
+        "action": "open",
+        "rationale": "The top view shows a circular opening, which could be used to open the bottle."
+      },
+      {
+        "action": "tilt for pouring",
+        "rationale": "The bottle's shape allows it to be tilted to pour its contents."
+      },
+      {
+        "action": "shake",
+        "rationale": "The bottle's shape and size suggest it could be used to hold liquids that might need to be shaken, such as some types of beverages."
+      }
+    ],
+    "_seed": 0
+  },
+  "seconds": 19.7,
+  "time": "2026-11-19 18:15:44"
+}

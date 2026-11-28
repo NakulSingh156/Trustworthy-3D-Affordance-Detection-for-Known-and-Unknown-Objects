@@ -1,0 +1,46 @@
+{
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "render": "v2 (dense points, front/side/top/3-4 view)",
+  "preview_points": 2048,
+  "prompt_variant": "free",
+  "prompt": "You are inspecting a 3D point-cloud rendering of one object, shown from four views (front, side, top, and a three-quarter view; darker = closer). Identify the most likely object type, then list physical actions a robot could plausibly perform with specific parts. Be conservative: do not invent functions that the geometry does not support. Return only JSON with this schema: {\"object_type\":\"short name\",\"summary\":\"brief visual rationale\",\"affordances\":[{\"action\":\"short verb phrase\",\"rationale\":\"part and reason\"}]}. Give at most 6 distinct actions.",
+  "raw": "{\"object_type\":\"Perfume Bottle\",\"summary\":\"The rendering shows a tall, slender bottle with a distinct cap, consistent with a perfume or fragrance bottle. The faceted/faceted appearance suggests a decorative element, common in luxury fragrances.\",\"affordances\":[{\"action\":\"Grasp\",\"rationale\":\"The bottle's shape and size are suitable for grasping with a robotic gripper.\",\"weight\":0.8}, {\"action\":\"Lift\",\"rationale\":\"The bottle's weight and shape allow for lifting with a robotic arm.\",\"weight\":0.7}, {\"action\":\"Rotate\",\"rationale\":\"The bottle's shape allows for rotation, likely for inspection or pouring.\",\"weight\":0.6}, {\"action\":\"Pour\",\"rationale\":\"The bottle's shape and cap suggest pouring liquid, a common function of perfume bottles.\",\"weight\":0.5}, {\"action\":\"Inspect\",\"rationale\":\"The detailed rendering allows for close inspection of the bottle's features.\",\"weight\":0.4}, {\"action\":\"Stabilize\",\"rationale\":\"The bottle's shape and size allow for stabilization with a robotic arm.\",\"weight\":0.3}]}",
+  "response": {
+    "object_type": "Perfume Bottle",
+    "summary": "The rendering shows a tall, slender bottle with a distinct cap, consistent with a perfume or fragrance bottle. The faceted/faceted appearance suggests a decorative element, common in luxury fragrances.",
+    "affordances": [
+      {
+        "action": "Grasp",
+        "rationale": "The bottle's shape and size are suitable for grasping with a robotic gripper.",
+        "weight": 0.8
+      },
+      {
+        "action": "Lift",
+        "rationale": "The bottle's weight and shape allow for lifting with a robotic arm.",
+        "weight": 0.7
+      },
+      {
+        "action": "Rotate",
+        "rationale": "The bottle's shape allows for rotation, likely for inspection or pouring.",
+        "weight": 0.6
+      },
+      {
+        "action": "Pour",
+        "rationale": "The bottle's shape and cap suggest pouring liquid, a common function of perfume bottles.",
+        "weight": 0.5
+      },
+      {
+        "action": "Inspect",
+        "rationale": "The detailed rendering allows for close inspection of the bottle's features.",
+        "weight": 0.4
+      },
+      {
+        "action": "Stabilize",
+        "rationale": "The bottle's shape and size allow for stabilization with a robotic arm.",
+        "weight": 0.3
+      }
+    ]
+  },
+  "seconds": 10.6,
+  "time": "2026-11-19 17:09:03"
+}

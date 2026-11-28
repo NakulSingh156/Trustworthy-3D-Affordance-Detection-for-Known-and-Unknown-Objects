@@ -1,0 +1,61 @@
+{
+  "input": "data/raw/modelnet40/hard/guitar_0156.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "guitar",
+  "llm_summary": "The image shows a detailed rendering of a guitar from multiple viewpoints, including front, side, top, and a 3/4 view. The shape and features are consistent with a stringed instrument.",
+  "llm_actions": [
+    {
+      "llm_action": "grasp",
+      "rationale": "The robot could grasp the body of the guitar to hold it securely.",
+      "mapped_to": "grasp",
+      "resolved_to": "grasp"
+    },
+    {
+      "llm_action": "lift",
+      "rationale": "The robot could lift the guitar to move it from one location to another.",
+      "mapped_to": "lift",
+      "resolved_to": "lift"
+    },
+    {
+      "llm_action": "press",
+      "rationale": "The robot could press the strings to play a note.",
+      "mapped_to": "press",
+      "resolved_to": "press"
+    },
+    {
+      "llm_action": "support",
+      "rationale": "The robot could support the guitar to prevent it from falling.",
+      "mapped_to": "support",
+      "resolved_to": "support"
+    },
+    {
+      "llm_action": "lay on",
+      "rationale": "The robot could lay the guitar on a surface for display or storage.",
+      "mapped_to": "layable",
+      "resolved_to": "layable"
+    },
+    {
+      "llm_action": "contain",
+      "rationale": "The robot could contain the guitar within a case.",
+      "mapped_to": "contain",
+      "resolved_to": "contain"
+    }
+  ],
+  "supported": [],
+  "deferred": [
+    "grasp",
+    "lift",
+    "press",
+    "support",
+    "lay on",
+    "contain"
+  ],
+  "scan_supported_without_llm": [],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

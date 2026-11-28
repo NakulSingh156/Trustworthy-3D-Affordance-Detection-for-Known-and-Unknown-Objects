@@ -1,0 +1,128 @@
+{
+  "request": {
+    "action": "grasp",
+    "model": "language",
+    "reference_model": "baseline",
+    "view": "single_view",
+    "object_type": "Mug",
+    "object_type_seen_in_training": true,
+    "n_points": 1024,
+    "meta": {
+      "split": "partial_val",
+      "row": 5356,
+      "shape_id": "c34718bd10e378186c6c61abcbd83e5a",
+      "checkpoints": {
+        "language": "language_fix",
+        "baseline": "baseline_fix"
+      }
+    }
+  },
+  "method": {
+    "formula": "trust_score = 100 * (0.848*support + 0.000*coherence + 0.067*corroboration + 0.085*condition_reliability)",
+    "weights": {
+      "support": 0.848242,
+      "coherence": 0.0,
+      "corroboration": 0.066865,
+      "condition_reliability": 0.084893
+    },
+    "provenance": {
+      "written_by": "scripts/16_fit_trust_score.py",
+      "date": "2026-10-15",
+      "models": {
+        "baseline": "baseline_fix",
+        "language": "language_fix"
+      },
+      "reference_pairs": {
+        "baseline": "language",
+        "language": "baseline"
+      },
+      "fit_data": "validation fit half (even positions): 3429 clouds, 7227 candidate regions",
+      "weights_method": "logistic regression of region correctness on the four factors; coefficients normalised to sum to 1",
+      "logistic_regression": {
+        "coefficients": {
+          "support": 7.696660817163842,
+          "corroboration": 0.6067119633678733,
+          "condition_reliability": 0.7702860545987664
+        },
+        "intercept": -4.740967982970886,
+        "dropped": [
+          {
+            "factor": "coherence",
+            "coefficient": -0.5762394005284192
+          }
+        ]
+      },
+      "test_auroc": {
+        "trust_score": 0.6500710013877166,
+        "support": 0.6372130547951502,
+        "coherence": 0.4878811307191676,
+        "corroboration": 0.5856899143053389,
+        "condition_reliability": 0.48761539599221065
+      }
+    },
+    "thresholds": {
+      "not_trusted_below": 0.0,
+      "trusted_at_least": 100.0,
+      "success_definition": "a region is correct when >= 50% of its points truly afford the action",
+      "trusted_target": 0.8,
+      "reject_target": 0.2
+    },
+    "proposal": {
+      "support_threshold": 0.3,
+      "knn": 10,
+      "min_region_points": 20
+    },
+    "calibration": {
+      "method": "offset_fix",
+      "detail": "subtract log(pos_weight) per action; pos_weight from training-set positive rates, capped at 50 (src/utils/trust.py)"
+    }
+  },
+  "definitions": {
+    "model_confidence": "Mean calibrated probability (offset fix) the model assigns to the region's points for the requested action. The model's own belief; one input to the trust score.",
+    "trust_score": "100 x weighted sum of four evidence factors (support, coherence, corroboration, condition reliability). A ranking score, not a probability of being correct.",
+    "rule_status": "Result of each validation check. A failed mandatory check makes the action Not Trusted whatever the trust score.",
+    "decision": "What the robot should do, derived from the verdict.",
+    "empirical_success": "How often regions in the same score band were correct (>= 50% of their points truly afford the action) on held-out validation data. Historical evidence, not a guarantee for this object."
+  },
+  "reproducibility": {
+    "config_hash": "954bbcf91900",
+    "input_hash": "492dcc3a0e5d",
+    "deterministic": true
+  },
+  "request_checks": [
+    {
+      "id": "C1",
+      "name": "Input validity",
+      "mandatory": true,
+      "what": "The object is a usable point cloud, the scores are valid probabilities, the action is one of the 18.",
+      "evidence": "1024 finite points, 18 probabilities per point in [0, 1], action 'grasp' known",
+      "result": "pass",
+      "why": "Nothing downstream is meaningful on malformed input.",
+      "impact": "Evaluation continues."
+    },
+    {
+      "id": "C2",
+      "name": "Sufficient supporting evidence",
+      "mandatory": true,
+      "what": "At least one connected part of the object is supported for 'grasp' by enough points.",
+      "evidence": "0 candidate region(s) with >= 20 points scoring >= 0.3 for 'grasp'",
+      "result": "fail",
+      "why": "Acting on a handful of scattered points is guessing, not evidence.",
+      "impact": "No candidate to act on: Insufficient Evidence."
+    }
+  ],
+  "fragments_set_aside": [],
+  "candidates": [],
+  "selected": null,
+  "decision": {
+    "verdict": "Insufficient Evidence",
+    "decision": "DEFER: not enough evidence to act; gather more (e.g. another view)",
+    "reasons": [
+      "no part of the object is supported for this action: 0 candidate region(s) with >= 20 points scoring >= 0.3 for 'grasp'"
+    ]
+  },
+  "uncertainties": [
+    "the model does not find this action on the visible object; either the object does not afford it or the relevant part is not visible"
+  ],
+  "ground_truth_check": "GROUND-TRUTH CHECK (after the decision; labels never used by the system): no region selected; the object has 21 truly 'grasp' points."
+}
