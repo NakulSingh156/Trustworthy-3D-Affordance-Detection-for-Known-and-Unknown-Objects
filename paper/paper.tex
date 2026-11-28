@@ -78,7 +78,14 @@ An object is a cloud of $N=1{,}024$ points, complete or seen from one camera. Al
 z_{i,a} = s\,\cos\!\big(g(h_i),\,t_a\big) + b,
 \label{eq:lang}
 \end{equation}
-with a learned projection $g$, a scale $s$ and one shared bias $b$. Equation~(\ref{eq:lang}) has no action-specific parameters, so any new word can be scored. The \emph{vision-language} model also fuses dense CLIP image features~\cite{maskclip} from four rendered views. Only about 1\% of point--action pairs are positive, so training uses binary cross-entropy with a positive weight $w_a=\min\!\big((1-\pi_a)/\pi_a,\,50\big)$, where $\pi_a$ is the positive rate of action $a$; the training details are given in Section~\ref{sec:setup-impl}.
+with a learned projection $g$, a scale $s$ and one shared bias $b$. Equation~(\ref{eq:lang}) has no action-specific parameters, so any new word can be scored. The \emph{vision-language} model also fuses dense CLIP image features~\cite{maskclip} from four rendered views. Only about 1\% of point--action pairs are positive, so training uses binary cross-entropy with a positive weight $w_a=\min\!\big((1-\pi_a)/\pi_a,\,50\big)$, where $\pi_a$ is the positive rate of action $a$; the training details are given in Section~\ref{sec:setup-impl}. The layer-level architecture of the three models, with the tensor shape after every step, is shown in Fig.~\ref{fig:network}: the shared encoder stacks three EdgeConv layers (64, 64 and 128 channels) on a $k$-nearest-neighbour graph that is rebuilt in feature space after every layer, concatenates them with a max-pooled global shape code, and outputs a 512-dimensional feature per point, which each of the three heads turns into 18 logits.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig3_0_network.png}
+\caption{Network architecture. Top: the shared DGCNN encoder, with an inset showing one EdgeConv layer. Bottom: (a) the shape-only head, (b) the language-grounded head of (\ref{eq:lang}) with the frozen CLIP text encoder, and (c) the vision-language head, which adds dense CLIP image features from four depth renders. All logits pass through the offset calibration of (\ref{eq:offset}); the output shown is the calibrated probability of \emph{sit on} for a chair.}
+\label{fig:network}
+\end{figure*}
 
 \subsection{Offset Calibration}\label{sec:offset}
 Weighting positives by $w_a$ makes the loss minimiser the true log-odds plus $\log w_a$~\cite{kingzeng,menon}: every logit of (\ref{eq:lang}) is shifted up by a known amount, so every model is over-confident. Temperature scaling~\cite{guo} divides the logits by one fitted number and cannot remove a shift. We subtract the shift instead, as given in (\ref{eq:offset}):
@@ -109,20 +116,58 @@ where $\mathcal{U}_{\text{LLM}}$ is the set of words proposed by the LLM, $m(u)$
 This section describes how the system of Section~\ref{sec:method} is evaluated: the data and the held-out object types (Section~\ref{sec:setup-data}), the metrics used for accuracy, calibration and unknown objects (Section~\ref{sec:setup-metrics}), and the implementation details needed to reproduce the runs (Section~\ref{sec:setup-impl}). The results themselves are reported in Section~\ref{sec:results}.
 
 \subsection{Datasets and Splits}\label{sec:setup-data}
-We use 3D AffordanceNet~\cite{deng}: 16,082 training shapes, and the official validation split (2,285 shapes, plus 9,140 real single-camera views) as our test set. The test set is divided into alternating \emph{fit} and \emph{test} halves; the trust-score weights and thresholds of Section~\ref{sec:decision} are fitted on the fit half, and all reported numbers are on the test half. For unknown objects we train base models with whole object types held out: a first set (Knife, Mug, Bowl, Bottle; 109 test objects) and an \emph{asymmetric} set (Mug, Scissors, Faucet, Laptop, Display, Microwave; 235 test objects), chosen so that all 18 actions are still learned from the remaining types. We also run 72 ModelNet40~\cite{modelnet} test meshes of 18 types, 15 of which do not exist in 3D AffordanceNet; these have no affordance labels, but their class tells whether the LLM identified the object.
+We use 3D AffordanceNet~\cite{deng}, whose official validation split serves as our test set; it is divided into alternating \emph{fit} and \emph{test} halves, the trust-score weights and thresholds of Section~\ref{sec:decision} are fitted on the fit half, and all reported numbers are on the test half. For unknown objects we train base models with whole object types held out: a first set of four types and an \emph{asymmetric} set of six, chosen so that all 18 actions are still learned from the remaining types. We also run 72 ModelNet40~\cite{modelnet} test meshes, 15 of whose 18 types do not exist in 3D AffordanceNet; they have no affordance labels, but their class tells whether the LLM identified the object. Examples of the labelled data are shown in Fig.~\ref{fig:data}, and the size of every split is listed in the upper half of Table~\ref{tab:train}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig_dataset_samples.png}
+\caption{3D AffordanceNet as the models see it: 1,024 points per object, with every labelled action in its own colour (the first validation object of each type), and, on the right, one of the real single-camera views provided with the dataset.}
+\label{fig:data}
+\end{figure*}
 
 \subsection{Evaluation Metrics}\label{sec:setup-metrics}
 Accuracy is reported as the AUC of each action's point scores and as mIoU@best, the mean IoU when each action uses its best threshold in $\{0.05, 0.10, \dots, 0.95\}$. Calibration is measured with the ECE over 15 confidence bins~\cite{guo}, log-loss, the Brier score~\cite{brier} and the promise gap of Section~\ref{sec:offset}. For unknown objects, an action is truly present if $\geq$0.5\% of the object's points carry it. We report the share of objects the LLM identifies, the LLM's recall of true actions, the share of marked actions that are true actions of the object (``right''), the number of wrong actions before and after the agreement rule of (\ref{eq:agree}), and the verdicts. For the agreement threshold we report precision when the system commits and recall of true actions.
 
 \subsection{Implementation Details}\label{sec:setup-impl}
-Every model is trained for 25 epochs on 1,024 points per object with AdamW~\cite{adamw} (learning rate $10^{-3}$, weight decay $10^{-4}$, batch size 8, cosine schedule); the checkpoint with the best validation AUC is used, and the final epoch is kept as a check. The LLMs run locally through Ollama~\cite{ollama} with temperature 0.2 and a fixed seed, and every answer is cached together with its rendering and prompt. All training and inference ran on one Apple M1 Pro laptop (16\,GB); a model trains in about 3.6--4\,h, and one unknown object is processed in about 10\,s.
+Every model is trained for 25 epochs on 1,024 points per object with AdamW~\cite{adamw} (learning rate $10^{-3}$, weight decay $10^{-4}$, batch size 8, cosine schedule); the checkpoint with the best validation AUC is used, and the final epoch is kept as a check. The LLMs run locally through Ollama~\cite{ollama} with temperature 0.2 and a fixed seed, and every answer is cached together with its rendering and prompt. All training and inference ran on one Apple M1 Pro laptop (16\,GB); a model trains in about 3.6--4\,h, and one unknown object is processed in about 10\,s. Every dataset and training setting is collected in Table~\ref{tab:train}.
+
+\begin{table}[t]
+\centering
+\caption{Dataset and training details.}
+\label{tab:train}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.29\columnwidth}p{0.68\columnwidth}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Dataset}} \\
+Source & 3D AffordanceNet~\cite{deng}: 23 object types, 18 actions \\
+Splits & 16,082 train; 2,285 test (alternating fit/test halves); 9,140 real single-camera views \\
+Labels & 2,048 points per shape, soft labels in $[0,1]$; about 1\% of point--action pairs positive \\
+Held-out types & Knife, Mug, Bowl, Bottle (109 test objects); Mug, Scissors, Faucet, Laptop, Display, Microwave (235) \\
+External meshes & 72 ModelNet40~\cite{modelnet} test meshes, 18 types \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Training}} \\
+Input & 1,024 random points, scaled to the unit sphere \\
+Augmentation & rotation about the vertical axis, jitter $\sigma=0.005$; simulated single views ($p=0.5$) for the view-trained models \\
+Backbone & DGCNN~\cite{dgcnn}, $k=20$, EdgeConv 64/64/128, 512 features per point \\
+Trainable parameters & 0.95\,M (shape-only), 1.60\,M (language), 1.87\,M (vision-language) \\
+Frozen encoders & CLIP ViT-B/32 (LAION-2B)~\cite{clip,openclip}, 5 text templates; image features~\cite{maskclip} from 4 depth renders, 320\,px \\
+Loss & binary cross-entropy, $w_a=\min((1-\pi_a)/\pi_a,\,50)$ \\
+Optimiser & AdamW~\cite{adamw}, lr $10^{-3}$, weight decay $10^{-4}$, cosine schedule, dropout 0.3 \\
+Batch, epochs & 8, 25 \\
+Model selection & best validation AUC; final epoch kept as a check \\
+Hardware, time & Apple M1 Pro (MPS), 16\,GB; about 3.6--4\,h per model \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 % =====================================================================================================
 \section{Results}\label{sec:results}
 This section reports the results in the order of the method. Section~\ref{sec:exp-cal} measures calibration and where trust breaks, Section~\ref{sec:exp-dec} evaluates the decision layer, Section~\ref{sec:exp-unk} reports the unknown-object results, including the asymmetric hold-out set, Section~\ref{sec:exp-fail} analyses the agreement threshold and every missed action, and Section~\ref{sec:exp-rep} checks that the LLM step is repeatable. Section~\ref{sec:disc} then discusses what the results mean, their limitations and future work.
 
 \subsection{Calibration}\label{sec:exp-cal}
-On complete objects the three models are equally accurate (mIoU@best 0.185/0.185/0.178, AUC 0.976/0.974/0.972), so the language head of (\ref{eq:lang}) costs nothing. All are over-confident: at the 0.5 level the language model claims 79\% but is right 9\% of the time. As can be observed in Table~\ref{tab:ece} and Fig.~\ref{fig:ece}, temperature scaling~\cite{guo} makes every model worse, because the error is a shift rather than a stretch, whereas the offset correction of (\ref{eq:offset}) removes 91\% of the error with no data, close to Platt scaling~\cite{platt} fitted on labels, and the promise gap falls from 0.67 to 0.09--0.17.
+On complete objects the three models are equally accurate (mIoU@best 0.185/0.185/0.178, AUC 0.976/0.974/0.972), so the language head of (\ref{eq:lang}) costs nothing. All are over-confident: at the 0.5 level the language model claims 79\% but is right 9\% of the time. As can be observed in Table~\ref{tab:ece}, temperature scaling~\cite{guo} makes every model worse, because the error is a shift rather than a stretch, whereas the offset correction of (\ref{eq:offset}) removes 91\% of the error with no data, close to Platt scaling~\cite{platt} fitted on labels, and the promise gap falls from 0.67 to 0.09--0.17.
 
 \begin{table}[t]
 \centering
@@ -142,24 +187,19 @@ Vision-language & 0.0895 & 0.0991 & \textbf{0.0077} & 0.0007 & 0.67 $\to$ 0.09 \
 \end{tabular}}
 \end{table}
 
-\begin{figure}[t]
+The same effect is visible on individual objects, as shown in Fig.~\ref{fig:known}, where we take, for each of four types, the first test object with the action labelled. As trained, the language model paints large parts of every object: points without the action average 0.22--0.80. After the offset correction those points fall to 0.01--0.14, while the labelled part still scores higher on all four objects (0.10--0.53 on average). The last column of Fig.~\ref{fig:known} also previews the single-view problem: the chair seat is still found, but the mouth of the bottle almost disappears.
+
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig5_1_ece.png}
-\caption{Calibration error of the three models: temperature scaling increases it; the zero-data offset correction removes about 91\%.}
-\label{fig:ece}
-\end{figure}
+\includegraphics[width=0.62\textwidth]{figures/fig6_known_gallery_4.png}
+\caption{Visual results on objects of known types: ground truth and the per-point probability of each model for one action per object. The raw language-grounded scores (third column) over-promise; after the offset correction of (\ref{eq:offset}) they do not. The last column is the language-grounded model on one real camera view.}
+\label{fig:known}
+\end{figure*}
 
 Trust breaks on single views. There the language and vision-language models stay far from honest under every post-hoc calibrator (promise gap 0.32--0.40): their most confident points are often wrong, a ranking error that no monotone recalibration can repair. Training with simulated single views (probability 0.5) raises the language model's single-view mIoU from 0.102 to 0.149 and cuts its promise gap from 0.319 to 0.142. On held-out types, the language model that updates only its scoring layer reaches mIoU 0.190 from five examples per type, against 0.156 for shape-only, but it remains over-confident (0.30--0.49 at the 0.5 level). This is why the decision layer of Section~\ref{sec:decision} does not rely on the score alone.
 
 \subsection{Decision Layer}\label{sec:exp-dec}
-The trust score of (\ref{eq:trust}) ranks regions slightly better than the model's own confidence (AUROC 0.650 against 0.637 for support alone), and its bands are monotone on both halves. Over both models and views, requests for actions an object does not afford are refused 98--99.9\% of the time; genuine requests are deferred as Insufficient Evidence 37--61\% of the time; proposed regions are correct 37--44\% of the time and are all Conditionally Trusted. The layer therefore prefers deferring to overclaiming. Fig.~\ref{fig:chair} shows one complete decision. For ``sit on'' a chair, (\ref{eq:trust}) gives the selected seat region $T = 100\,(0.848\cdot0.505 + 0\cdot0.839 + 0.067\cdot1.0 + 0.085\cdot0.869) = 56.9$; the region passes every check and is returned as Conditionally Trusted, to be confirmed before acting, and 89\% of its points are truly sittable.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{figures/fig5_6_chair_example.png}
-\caption{A complete decision of the explainable layer for ``sit on'' a chair: the selected region (left), the contribution of each factor to the trust score (centre) and the checklist behind the verdict (right). Every decision is returned with this record in plain text.}
-\label{fig:chair}
-\end{figure*}
+The trust score of (\ref{eq:trust}) ranks regions slightly better than the model's own confidence (AUROC 0.650 against 0.637 for support alone), and its bands are monotone on both halves. Over both models and views, requests for actions an object does not afford are refused 98--99.9\% of the time; genuine requests are deferred as Insufficient Evidence 37--61\% of the time; proposed regions are correct 37--44\% of the time and are all Conditionally Trusted. The layer therefore prefers deferring to overclaiming. As an example of one complete decision, for ``sit on'' a chair (\ref{eq:trust}) gives the selected seat region $T = 100\,(0.848\cdot0.505 + 0\cdot0.839 + 0.067\cdot1.0 + 0.085\cdot0.869) = 56.9$; the region passes every check and is returned as Conditionally Trusted, to be confirmed before acting, and 89\% of its points are truly sittable.
 
 \subsection{Unknown Objects}\label{sec:exp-unk}
 The results on both hold-out sets are summarised in Table~\ref{tab:unknown}. As can be seen in its upper half, on the first set the LLMs name 81\% (Gemma) and 89\% (Qwen) of the objects, and their proposals cover 59\% and 75\% of the true actions, against 31\% for a scan of all 18 actions without an LLM: the LLM knows much more about what an object affords than the 3D model can locate. When the system commits to a map, 85--86\% of the actions it marks are correct. On these near-symmetric types the 3D model alone is already precise, and the agreement rule of (\ref{eq:agree}) changes little.
@@ -187,22 +227,15 @@ The asymmetric hold-out set, in the lower half of Table~\ref{tab:unknown}, is mu
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.84\textwidth]{figures/fig6_asym_gallery.png}
+\includegraphics[width=0.72\textwidth]{figures/fig6_asym_gallery.png}
 \caption{Unseen asymmetric types (models trained without them; Qwen2.5-VL 7B), one object per type. Rows: ground truth, what the 3D model marks on its own, and what remains after LLM agreement. The laptop shows the silhouette failure (\emph{sit on}, removed by the LLM; \emph{move} and \emph{support} remain), the monitor a wrong \emph{contain} that the LLM removes, and the scissors the small-part failure (nothing reaches $p\geq0.3$, so the system defers).}
 \label{fig:asym}
 \end{figure*}
 
-The system was also run on 72 ModelNet40~\cite{modelnet} meshes, with the examples shown in Fig.~\ref{fig:qual}. Gemma names 46\% of the objects (vehicles, guitars and lamps almost always; sinks, bathtubs, radios and stairs almost never). Of 359 proposed actions the system keeps 36 on 27 objects, all Conditionally Trusted: most are sensible (\emph{sit on} sofas, \emph{support} on benches and desks, \emph{pour} and \emph{contain} on cups), some are not (\emph{move} on a laptop), and for airplanes, guitars and people it defers on every action.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig5_qualitative.pdf}
-\caption{Objects of types absent from 3D AffordanceNet (asymmetric hold-out models, Gemma 3 4B). (a) A sofa, called an armchair, gets \emph{sit on} on its seat. (b) A guitar is named correctly but no proposed action has 3D support, so the system defers. (c) A failure: a laptop called a box receives \emph{move} on the screen edge, a chair-back cue; the verdict still requires confirmation.}
-\label{fig:qual}
-\end{figure*}
+The system was also run on 72 ModelNet40~\cite{modelnet} meshes. Gemma names 46\% of the objects (vehicles, guitars and lamps almost always; sinks, bathtubs, radios and stairs almost never). Of 359 proposed actions the system keeps 36 on 27 objects, all Conditionally Trusted: most are sensible (\emph{sit on} sofas, \emph{support} on benches and desks, \emph{pour} and \emph{contain} on cups), some are not (\emph{move} on a laptop), and for airplanes, guitars and people it defers on every action.
 
 \subsection{Agreement Threshold and Failure Analysis}\label{sec:exp-fail}
-The agreement rule of (\ref{eq:agree}) depends on two hand-set parameters of the decision layer, $\tau=0.3$ and $n_{\min}=20$. We repeated the selection for every combination of $\tau\in[0.20,0.40]$ and $n_{\min}\in[5,80]$ on the 109 held-out objects (from cached LLM answers; at the configured setting it reproduces the evaluation on 109 of 109 objects) and on 210 known objects. As can be observed in Table~\ref{tab:sweep} and Fig.~\ref{fig:sweep}(a), the minimum part size matters little (recall 26\% at 5 points and 24\% at 20), while the support level is the real control, trading precision for recall from 78\%/34\% at 0.20 to 89\%/8\% at 0.40. The configured 0.3/20 reaches 85\% precision on unknown and 92\% on known objects without giving up most detections, and it is the best setting for both LLMs.
+The agreement rule of (\ref{eq:agree}) depends on two hand-set parameters of the decision layer, $\tau=0.3$ and $n_{\min}=20$. We repeated the selection for every combination of $\tau\in[0.20,0.40]$ and $n_{\min}\in[5,80]$ on the 109 held-out objects (from cached LLM answers; at the configured setting it reproduces the evaluation on 109 of 109 objects) and on 210 known objects. As can be observed in Table~\ref{tab:sweep}, the minimum part size matters little (recall 26\% at 5 points and 24\% at 20), while the support level is the real control, trading precision for recall from 78\%/34\% at 0.20 to 89\%/8\% at 0.40. The configured 0.3/20 reaches 85\% precision on unknown and 92\% on known objects without giving up most detections, and it is the best setting for both LLMs.
 
 \begin{table}[t]
 \centering
@@ -223,14 +256,7 @@ $\tau$ & $n_{\min}$ & Unk. P & Unk. R & Maps & Known P & Known R \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig5_11_threshold_sweep.png}
-\caption{(a) Precision against recall for all 25 settings (circles: unknown objects with Gemma; squares: known objects). (b) Share of true actions found, by the size of the true part.}
-\label{fig:sweep}
-\end{figure}
-
-To find out why actions are missed, Table~\ref{tab:miss} decomposes every true action at the configured threshold. As it shows, the 20-point rule is almost never the cause (13 of 368). The large causes are an LLM that did not propose the action and, most often, a 3D model that gives no point of the object a probability of 0.3. These misses concentrate on small parts: Fig.~\ref{fig:sweep}(b) shows that on known objects, actions whose true part has fewer than 20 points are found 9\% of the time, against 52\% for parts of 100--199 points and 60\% above 200. A cup handle is about 3\% of its points, and the model that never saw a mug gives it a grasp probability of at most 0.004, so the system defers rather than guessing. Symmetry, by contrast, barely matters on known types: the Spearman correlation between an object's asymmetry score (best rotational self-overlap) and the share of actions found is 0.18, and 0.00 with region correctness. The hardest types, symmetric or not (knife, clock, keyboard, door, scissors, faucet), share small action-bearing parts. On \emph{unseen} asymmetric types the dominant failure becomes misleading silhouettes (Section~\ref{sec:exp-unk}, Fig.~\ref{fig:asym}), which the agreement rule largely filters.
+To find out why actions are missed, Table~\ref{tab:miss} decomposes every true action at the configured threshold. As it shows, the 20-point rule is almost never the cause (13 of 368). The large causes are an LLM that did not propose the action and, most often, a 3D model that gives no point of the object a probability of 0.3. These misses concentrate on small parts: on known objects, actions whose true part has fewer than 20 points are found 9\% of the time, against 52\% for parts of 100--199 points and 60\% above 200. A cup handle is about 3\% of its points, and the model that never saw a mug gives it a grasp probability of at most 0.004, so the system defers rather than guessing. Symmetry, by contrast, barely matters on known types: the Spearman correlation between an object's asymmetry score (best rotational self-overlap) and the share of actions found is 0.18, and 0.00 with region correctness. The hardest types, symmetric or not (knife, clock, keyboard, door, scissors, faucet), share small action-bearing parts. On \emph{unseen} asymmetric types the dominant failure becomes misleading silhouettes (Section~\ref{sec:exp-unk}, Fig.~\ref{fig:asym}), which the agreement rule largely filters.
 
 \begin{table}[t]
 \centering
@@ -258,7 +284,7 @@ Every number in Tables~\ref{tab:unknown}--\ref{tab:miss} is computed from cached
 \subsection{Discussion}\label{sec:disc}
 The results above answer the question posed in Section~\ref{sec:intro} only in part, so we summarise what they show, where they fall short, and what should come next.
 
-Honest confidence is cheap on complete objects: one subtraction, (\ref{eq:offset}), removes about 91\% of the calibration error (Table~\ref{tab:ece}), while the field's default~\cite{guo} makes it worse. Trust breaks where robots operate, on single views and unseen types, because the ranking itself is wrong (Section~\ref{sec:exp-cal}). For unknown objects, LLMs know \emph{what}, 3D models know \emph{where}, and a fixed rule layer decides \emph{whether}; as Table~\ref{tab:unknown} shows, the agreement is most valuable exactly where the 3D model is least reliable.
+In short, honest confidence is cheap on complete objects, where one subtraction, (\ref{eq:offset}), removes about 91\% of the calibration error (Table~\ref{tab:ece}); trust breaks on single views and unseen types because the ranking itself is wrong (Section~\ref{sec:exp-cal}); and for unknown objects LLMs know \emph{what}, 3D models know \emph{where}, and a fixed rule layer decides \emph{whether}, with the agreement most valuable where the 3D model is least reliable (Table~\ref{tab:unknown}).
 
 The work has clear limitations. Accuracy is modest (mIoU $\approx$ 0.19 at 1,024 points) and each model was trained with one seed. The trust score improves only slightly on raw confidence and does not transfer to unseen types; safety on unknown objects comes from the verdict cap, not from the score. Identification depends on rendering quality, the grasp-family rule was added after the first evaluation (both results are reported), and there is no physical robot experiment. On unseen asymmetric types about two thirds of the remaining actions are still wrong (Table~\ref{tab:unknown}), so confirmation before acting is necessary.
 
@@ -268,7 +294,7 @@ Future work follows from the failure analysis of Section~\ref{sec:exp-fail}: par
 \section{Conclusion}\label{sec:concl}
 We measured and repaired the trustworthiness of point-level 3D affordance detection, built a decision layer that explains its verdicts and defers instead of guessing, and extended it to unknown objects with feedback from a free local LLM while keeping the trust configuration fixed. Agreement between LLM and 3D evidence removes most wrong actions on hard, unseen shapes, small parts remain the main cause of misses, and no unseen-object region is ever declared Trusted.
 
-Every result in this paper can be reproduced. The code, configuration, cached LLM answers, logs and the scripts that generate every table and figure are available at \repo, and all results come from fixed seeds, an alternating fit/test split, a trust configuration identified by a hash (\texttt{954bbcf91900} in every run) and locally run open-source LLMs (no API needed). The test suite (32 tests, including an end-to-end rerun) runs with one command. Hardware: one Apple M1 Pro laptop, 16\,GB; a model trains in about 3.6--4\,h.
+Every result in this paper can be reproduced. The code, configuration, cached LLM answers, logs and the scripts that generate every table and figure are available at \repo, and every trained checkpoint is released. Point sampling, the alternating fit/test split and the LLM use fixed seeds, the results are produced with a single trust configuration identified by a hash (\texttt{954bbcf91900} in every run), and the LLMs are open-source models run locally (no API needed). The test suite (32 tests, including an end-to-end rerun) runs with one command. Hardware: one Apple M1 Pro laptop, 16\,GB; a model trains in about 3.6--4\,h.
 
 \bibliographystyle{IEEEtran}
 \begin{thebibliography}{99}

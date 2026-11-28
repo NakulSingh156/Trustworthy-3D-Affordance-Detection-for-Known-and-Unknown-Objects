@@ -282,7 +282,10 @@ CASES = [("Mug", "grasp"), ("Knife", "cut"), ("Chair", "sittable"), ("Bottle", "
          ("Laptop", "displaY")]
 
 
-def fig_known_gallery():
+def fig_known_gallery(cases=None, out="fig6_known_gallery.png"):
+    global CASES
+    if cases:
+        CASES = cases
     cols = ["Ground truth", "Shape-only", "Language\n(raw, $\\sigma(z)$)", "Language\n(calibrated)",
             "Vision-language\n(calibrated)", "Language, one\ncamera view"]
     fig, axes = plt.subplots(len(CASES), len(cols), figsize=(7.0, 1.02 * len(CASES) + 0.4),
@@ -316,15 +319,16 @@ def fig_known_gallery():
                      "mean_p_off_gt_lang_raw": float(sig[~gt].mean())})
     for c, t in enumerate(cols):
         axes[0, c].set_title(t, fontsize=7.4, pad=2)
-    fig.subplots_adjust(bottom=0.075)
-    cax = fig.add_axes([0.35, 0.06, 0.36, 0.009])
+    fig.subplots_adjust(bottom=0.075 if len(CASES) > 4 else 0.11)
+    cax = fig.add_axes([0.35, 0.06 if len(CASES) > 4 else 0.05, 0.36, 0.009 if len(CASES) > 4 else 0.013])
     sm = plt.cm.ScalarMappable(cmap=HEAT, norm=plt.Normalize(0, 1))
     cb = fig.colorbar(sm, cax=cax, orientation="horizontal"); cb.ax.tick_params(labelsize=6.5, length=2)
     cb.set_label("probability that the point affords the action (ground truth: label)", fontsize=6.8)
     cb.outline.set_linewidth(0.4)
-    fig.savefig(FIG / "fig6_known_gallery.png", dpi=300, bbox_inches="tight", pad_inches=0.03, facecolor="white")
+    fig.savefig(FIG / out, dpi=300, bbox_inches="tight", pad_inches=0.03, facecolor="white")
     plt.close(fig)
-    (OUT / "logs" / "report_known_gallery.json").write_text(json.dumps(rows, indent=1))
+    if out == "fig6_known_gallery.png":     # the compact paper version does not overwrite the log
+        (OUT / "logs" / "report_known_gallery.json").write_text(json.dumps(rows, indent=1))
     for r in rows:
         print(r)
 
@@ -493,15 +497,65 @@ def fig_asym_gallery():
               "final", sorted(got[n]["final"]))
 
 
+# ------------------------------------------------------------------------------- dataset samples
+DATA_CASES = [("Mug", "grasp"), ("Knife", "cut"), ("Chair", "sittable"), ("Bottle", "pourable"), ("Earphone", "listen"),
+              ("Laptop", "displaY"), ("Scissors", "cut")]
+
+
+def fig_dataset_samples():
+    """3D AffordanceNet as the models see it: the first validation object of seven types with every labelled
+    action (label >= 0.5) in its own colour, plus one real single-camera view."""
+    n = len(DATA_CASES) + 1
+    fig, axes = plt.subplots(1, n, figsize=(7.2, 1.75), gridspec_kw={"wspace": 0.02})
+    for c, (cat, act) in enumerate(DATA_CASES):
+        j = pick(cat, act)
+        xyz, y = sample(VC, VL_, j)
+        acts = [a for a in AFFORDANCES if (y[:, AFFORDANCES.index(a)] >= 0.5).mean() >= 0.005]
+        col = np.full(len(xyz), FAINT, dtype=object)
+        for a in sorted(acts, key=lambda a: -(y[:, AFFORDANCES.index(a)] >= 0.5).sum()):
+            col[y[:, AFFORDANCES.index(a)] >= 0.5] = ACT_COL.get(a, INK)
+        cloud(axes[c], xyz, colors=col, s=0.9)
+        axes[c].set_title(cat, fontsize=7.2, pad=1)
+        yy = -1.14
+        for a in acts[:5]:
+            axes[c].text(0, yy, AFFORDANCE_DISPLAY[a], fontsize=5.8, color=ACT_COL.get(a, INK), ha="center", va="top")
+            yy -= 0.27
+    # one real single-camera view of the chair, coloured the same way
+    j = pick("Chair", "sittable")
+    pv = [i for i, v in enumerate(PV["view_of"]) if v == j]
+    best = max(pv, key=lambda i: float((np.asarray(PL[i][:, AFFORDANCES.index("sittable")]) >= 0.5).sum()))
+    full = np.asarray(VC[j], np.float32); c0 = full.mean(0); s0 = np.linalg.norm(full - c0, axis=1).max()
+    sel = np.random.default_rng(0).choice(len(PC[best]), 1024)
+    xp = ((np.asarray(PC[best], np.float32)[sel] - c0) / s0).astype(np.float32)
+    yp = np.asarray(PL[best], np.float32)[sel]
+    acts = [a for a in AFFORDANCES if (yp[:, AFFORDANCES.index(a)] >= 0.5).mean() >= 0.005]
+    col = np.full(len(xp), FAINT, dtype=object)
+    for a in sorted(acts, key=lambda a: -(yp[:, AFFORDANCES.index(a)] >= 0.5).sum()):
+        col[yp[:, AFFORDANCES.index(a)] >= 0.5] = ACT_COL.get(a, INK)
+    cloud(axes[-1], xp, colors=col, s=0.9)
+    axes[-1].set_title("Chair, one\ncamera view", fontsize=7.2, pad=1)
+    yy = -1.14
+    for a in acts[:5]:
+        axes[-1].text(0, yy, AFFORDANCE_DISPLAY[a], fontsize=5.8, color=ACT_COL.get(a, INK), ha="center", va="top")
+        yy -= 0.27
+    fig.savefig(FIG / "fig_dataset_samples.png", dpi=300, bbox_inches="tight", pad_inches=0.03, facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["network", "known", "unknown", "asym"]
+    which = sys.argv[1:] or ["network", "known", "unknown", "asym", "dataset"]
     torch.set_grad_enabled(False)
     if "network" in which:
         fig_network()
     if "known" in which:
         fig_known_gallery()
+    if "known4" in which:        # compact version for the paper
+        fig_known_gallery([("Mug", "grasp"), ("Knife", "cut"), ("Chair", "sittable"), ("Bottle", "pourable")],
+                          "fig6_known_gallery_4.png")
     if "unknown" in which:
         fig_unknown_gallery()
     if "asym" in which:
         fig_asym_gallery()
+    if "dataset" in which:
+        fig_dataset_samples()
     print("ok")
