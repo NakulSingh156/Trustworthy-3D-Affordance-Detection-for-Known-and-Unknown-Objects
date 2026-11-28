@@ -367,4 +367,6 @@ This work builds on:
 - **Data:** [3D AffordanceNet](https://github.com/Gorilla-Lab-SCUT/AffordanceNet) (Deng et al., CVPR 2021) and [ModelNet40](https://modelnet.cs.princeton.edu) (Wu et al., CVPR 2015).
 - **Models and tools:** [DGCNN](https://github.com/WangYueFt/dgcnn), [OpenCLIP](https://github.com/mlfoundations/open_clip), Gemma 3, Qwen2.5-VL and [Ollama](https://ollama.com).
 
-The datasets and model weights are subject to their own licences and are not redistributed here; the scripts above download them.
+## License
+
+The code, our trained checkpoints, logs and documents in this repository are released under the [MIT License](LICENSE). The third-party datasets (3D AffordanceNet, ModelNet40) and pretrained weights (CLIP, Gemma 3, Qwen2.5-VL) are subject to their own licences and are not redistributed here; the commands above download them.
