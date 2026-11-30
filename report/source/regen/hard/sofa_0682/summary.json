@@ -1,0 +1,38 @@
+{
+  "input": "data/raw/modelnet40/hard/sofa_0682.off",
+  "up_axis": "z",
+  "llm_model": "gemma3:4b (Ollama, local)",
+  "llm_object": "armchair",
+  "llm_summary": "The image shows a classic armchair with a high back and armrests, typical of a lounge chair.",
+  "llm_actions": [
+    {
+      "llm_action": "sit on",
+      "rationale": "The robot could grasp the armrest for stability or to move the chair.",
+      "mapped_to": "sittable",
+      "resolved_to": "sittable"
+    }
+  ],
+  "supported": [
+    {
+      "label": "sit on",
+      "source": "mapped",
+      "llm_word": "sit on",
+      "trust": 50.46,
+      "verdict": "Conditionally Trusted",
+      "note": "raw word agrees, IoU 0.74",
+      "n_points": 85
+    }
+  ],
+  "deferred": [],
+  "scan_supported_without_llm": [
+    "sittable",
+    "support",
+    "move"
+  ],
+  "trust_config_hash": "954bbcf91900",
+  "checkpoints": [
+    "language_asym",
+    "baseline_asym"
+  ],
+  "note": "object type unseen in training \u2192 verdicts capped at Conditionally Trusted (C5); new words calibrated with the capped offset log(50)"
+}

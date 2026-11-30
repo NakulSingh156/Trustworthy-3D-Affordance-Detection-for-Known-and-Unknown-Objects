@@ -127,14 +127,15 @@ def to_text(rec: dict) -> str:
 
 
 def to_figure(rec: dict, xyz: np.ndarray, path) -> None:
-    """Object with candidate regions, factor contributions, and the checks — one PNG."""
+    """Object with candidate regions, factor contributions, and the checks — one PNG, drawn at print size
+    (6.4 in wide), so the font sizes are the sizes on a printed page."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.family": "Times New Roman", "font.size": 12})
-    fig = plt.figure(figsize=(15, 5.2))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.1, 1.0, 1.25])
-    ax = fig.add_subplot(gs[0])
+    plt.rcParams.update({"font.family": "Times New Roman", "font.size": 10})
+    fig = plt.figure(figsize=(6.4, 5.6))
+    gs = fig.add_gridspec(2, 2, width_ratios=[0.85, 1.15], height_ratios=[1.0, 1.05], hspace=0.25, wspace=0.35)
+    ax = fig.add_subplot(gs[0, 0])
     a, e = np.radians(-60), np.radians(20)
     ry = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
     rx = np.array([[1, 0, 0], [0, np.cos(e), -np.sin(e)], [0, np.sin(e), np.cos(e)]])
@@ -144,42 +145,44 @@ def to_figure(rec: dict, xyz: np.ndarray, path) -> None:
         colour[c["points"]] = "#15703F" if c.get("selected") else ("#B23B3B" if not c["passes_mandatory"]
                                                                    else "#C46A00")
     o = np.argsort(-p[:, 2])
-    ax.scatter(p[o, 0], p[o, 1], c=list(colour[o]), s=7, linewidths=0)
+    ax.scatter(p[o, 0], p[o, 1], c=list(colour[o]), s=3, linewidths=0)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_title(f"'{rec['request']['action']}': green = selected, orange = ranked lower,\n"
-                 f"red = fails a mandatory check", fontsize=10)
+    ax.set_title(f"'{rec['request']['action']}': green = selected,\norange = ranked lower,\n"
+                 f"red = fails a mandatory check", fontsize=9.5)
 
-    ax = fig.add_subplot(gs[1])
+    ax = fig.add_subplot(gs[0, 1])
     sel = next((c for c in rec.get("candidates", []) if c["id"] == rec["selected"]), None)
     focus = sel or (max(rec["candidates"], key=lambda c: c["trust_score"]) if rec.get("candidates") else None)
     if focus:
-        names = [FACTOR_LABEL[k].split(" (")[0] for k in FACTORS][::-1]
+        names = [FACTOR_LABEL[k].split(" (")[0].replace("Condition reliability", "Condition\nreliability")
+                 for k in FACTORS][::-1]
         maxes = [100 * focus["factors"][k]["weight"] for k in FACTORS][::-1]
         got = [focus["factors"][k]["contribution"] for k in FACTORS][::-1]
         ax.barh(names, maxes, color="#E3EEF6", label="maximum (weight × 100)")
         ax.barh(names, got, color="#1B5C8A", label="contribution")
         for i, (g, m) in enumerate(zip(got, maxes)):
-            ax.text(m + 0.8, i, f"{g:.1f} / {m:.1f}", va="center", fontsize=10)
-        ax.set_xlim(0, max(maxes) * 1.35)
-        ax.legend(frameon=False, fontsize=9, loc="lower right")
-        ax.set_title(f"trust score {focus['trust_score']:.1f} / 100", fontsize=12)
+            ax.text(m + 1.5, i, f"{g:.1f} / {m:.1f}", va="center", fontsize=9)
+        ax.set_xlim(0, max(maxes) * 1.6)
+        ax.legend(frameon=False, fontsize=8.5, loc="lower right")
+        ax.set_title(f"trust score {focus['trust_score']:.1f} / 100", fontsize=10.5)
+        ax.tick_params(labelsize=9)
     ax.spines[["top", "right"]].set_visible(False)
 
-    ax = fig.add_subplot(gs[2]); ax.axis("off")
+    ax = fig.add_subplot(gs[1, :]); ax.axis("off")
     d = rec["decision"]
     col = {"Trusted": "#15703F", "Conditionally Trusted": "#C46A00", "Not Trusted": "#B23B3B",
            "Insufficient Evidence": "#7D8894"}[d["verdict"]]
-    ax.text(0, 1, d["verdict"], fontsize=17, fontweight="bold", color=col, va="top")
-    ax.text(0, 0.9, d["decision"], fontsize=11, va="top", wrap=True)
-    y = 0.78
+    ax.text(0, 1.0, d["verdict"], fontsize=13, fontweight="bold", color=col, va="top")
+    ax.text(0, 0.88, d["decision"], fontsize=9.5, va="top")
+    y = 0.76
     checks = rec["request_checks"] + (focus["checks"] if focus else [])
     for c in checks:
         mark = {"pass": "✓", "fail": "✗", "unknown": "?", "not applicable": "–"}[c["result"]]
         ccol = {"pass": "#15703F", "fail": "#B23B3B", "unknown": "#C46A00", "not applicable": "#7D8894"}[c["result"]]
-        ax.text(0, y, f"{mark}  {c['id']} {c['name']}", color=ccol, fontsize=10.5, va="top")
-        ax.text(0.04, y - 0.045, c["evidence"][:88] + ("…" if len(c["evidence"]) > 88 else ""),
+        ax.text(0, y, mark, color=ccol, fontsize=9.5, va="top", family="DejaVu Sans")
+        ax.text(0.03, y, f"{c['id']} {c['name']}", color=ccol, fontsize=9.5, va="top")
+        ax.text(0.035, y - 0.062, c["evidence"][:105] + ("…" if len(c["evidence"]) > 105 else ""),
                 fontsize=8.5, color="#1F2933", va="top")
-        y -= 0.115
-    fig.tight_layout()
-    fig.savefig(path, dpi=160)
+        y -= 0.128
+    fig.savefig(path, dpi=300, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)

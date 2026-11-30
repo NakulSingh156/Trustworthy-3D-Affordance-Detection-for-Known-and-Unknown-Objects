@@ -16,6 +16,7 @@ from matplotlib.patches import Circle, Ellipse, FancyArrowPatch, FancyBboxPatch,
 FIG = Path(__file__).resolve().parent / "figures"
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "STIXGeneral", "DejaVu Serif"],
                      "mathtext.fontset": "stix", "font.size": 8})
+K = 1.4          # text scale: diagrams print at full text width; K makes the text ~8-9 pt on paper
 INK, MUTED, FAINT = "#1f2430", "#6b7280", "#DDE3E9"
 BLUE, GREEN, ORANGE, PURPLE, RED = "#2a5d9f", "#1a7a4c", "#c2610c", "#5b3f8f", "#a33b3b"
 FILL = {BLUE: "#eaf1fb", GREEN: "#e8f5ee", ORANGE: "#fdf0e2", PURPLE: "#f1ecf8", RED: "#fbecec", MUTED: "#f2f3f5"}
@@ -41,7 +42,7 @@ def arrow(ax, p0, p1, color=INK, ls="-", lw=0.8, rad=0.0, head="-|>", ms=7):
 
 def label(ax, x, y, s, fs=6.6, color=INK, **kw):
     kw.setdefault("ha", "center"); kw.setdefault("va", "center")
-    ax.text(x, y, s, fontsize=fs, color=color, linespacing=1.2, **kw)
+    ax.text(x, y, s, fontsize=fs * K, color=color, linespacing=1.2, **kw)
 
 
 def rbox(ax, x, y, w, h, text="", color=BLUE, fs=6.6, weight="normal", fc=None, ls="-", round_=0.8):
@@ -72,11 +73,11 @@ def stereo(ax, p0, p1, kind, rad=0.0, off=(0, 0.9)):
 
 
 def fig_use_case():
-    fig, ax = canvas(7.2, 4.3, 100, 60)
-    ax.add_patch(Rectangle((17, 1.5), 66, 57, fc="#fbfcfe", ec=INK, lw=0.9))
-    label(ax, 50, 57.2, "Trustworthy 3D affordance system", fs=7.4, weight="bold", va="top")
+    fig, ax = canvas(7.2, 4.55, 100, 63.5)
+    ax.add_patch(Rectangle((17, 1.5), 66, 60.5, fc="#fbfcfe", ec=INK, lw=0.9))
+    label(ax, 50, 61.0, "Trustworthy 3D affordance system", fs=7.4, weight="bold", va="top")
     ax.plot([18.5, 81.5], [25.0, 25.0], color=FAINT, lw=0.8, ls="--")
-    label(ax, 19.0, 53.6, "Operation", fs=6.0, color=MUTED, ha="left", style="italic")
+    label(ax, 19.0, 57.5, "Operation", fs=6.0, color=MUTED, ha="left", style="italic")
 
     U = {"req": (36, 50.0, "Request an action\non an object"),
          "score": (64.5, 53.0, "Score points and\ncalibrate probabilities"),
@@ -88,11 +89,11 @@ def fig_use_case():
     R = {"train": (38, 20.2, "Train the three 3D models"),
          "eval": (38, 15.2, "Evaluate calibration and trust suite"),
          "fit": (38, 10.2, "Fit trust-score weights"),
-         "repro": (38, 5.2, "Reproduce results from cached LLM answers")}
+         "repro": (38, 5.2, "Reproduce results from cached answers")}
     for k, (x, y, t) in U.items():
         usecase(ax, x, y, t, color=PURPLE if k in ("unk", "llm") else BLUE, h=5.8, w=20.5)
     for k, (x, y, t) in R.items():
-        usecase(ax, x, y, t, color=GREEN, h=4.3, w=30.0)
+        usecase(ax, x, y, t, color=GREEN, h=4.3, w=34.0)
 
     actor(ax, 8, 37.5, "Robot or\noperator")
     actor(ax, 8, 11.0, "Researcher")
@@ -101,14 +102,14 @@ def fig_use_case():
     for k in ("req", "verdict"):
         ax.plot([10.2, U[k][0] - 10.25], [39.1, U[k][1]], color=INK, lw=0.7)
     for k in R:
-        ax.plot([10.2, R[k][0] - 15.0], [12.6, R[k][1]], color=INK, lw=0.7)
+        ax.plot([10.2, R[k][0] - 17.0], [12.6, R[k][1]], color=INK, lw=0.7)
     ax.plot([89.8, U["llm"][0] + 10.25], [44.6, U["llm"][1]], color=INK, lw=0.7)
     ax.plot([89.8, U["confirm"][0] + 10.25], [27.6, U["confirm"][1]], color=INK, lw=0.7)
 
     stereo(ax, (46.3, 51.4), (54.2, 52.6), "include", off=(-0.6, 1.5))
     stereo(ax, (46.3, 48.6), (54.2, 46.2), "include", off=(-0.6, -1.9))
     stereo(ax, (36, 43.7), (36, 47.1), "extend", off=(4.4, 0.0))
-    label(ax, 24.0, 45.4, "[object type not\nin training data]", fs=5.0, color=MUTED)
+    label(ax, 28.0, 45.4, "[object type not\nin training data]", fs=5.0, color=MUTED)
     stereo(ax, (46.3, 40.0), (54.2, 38.4), "include", off=(-0.4, 1.5))
     stereo(ax, (54.2, 29.8), (46.3, 30.4), "extend", off=(0.0, 1.4))
     label(ax, 50.2, 27.4, "[Conditionally\nTrusted]", fs=5.0, color=MUTED)
@@ -188,9 +189,9 @@ def fig_dfd():
     # stores
     store(ax, 24, 42.6, 18, 3.6, "D1", "checkpoints (*.pt)")
     flow(ax, (33, 42.6), (33, 38.1))
-    store(ax, 61, 42.6, 21, 3.6, "D2", "trust config, hash 954bbcf91900")
-    flow(ax, (73, 42.6), (74.6, 38.1))
-    store(ax, 46, 1.6, 22, 3.6, "D3", "LLM answer cache (JSON)")
+    store(ax, 51.5, 42.6, 30, 3.6, "D2", "trust config (954bbcf91900)")
+    flow(ax, (70, 42.6), (74.0, 38.1))
+    store(ax, 45, 1.6, 26, 3.6, "D3", "LLM answer cache (JSON)")
     flow(ax, (40.0, 8.0), (49.0, 5.2), "", fs=5.2)
     flow(ax, (51.0, 5.2), (40.4, 9.6), "", fs=5.2)
     store(ax, 72, 1.6, 25, 3.6, "D4", "decision records and logs")
@@ -287,13 +288,13 @@ def fig_class():
                     stereotype="module")
     llm = uml_class(ax, 81.5, 31.0, 17.5, "LLM", ["backend, model", "prompt, slug"], ["ask(image) → JSON"],
                     color=RED)
-    cfg = uml_class(ax, 58, dsc[3] - 3.4, 20, "decision.config", None, ["load_config()", "config_hash() → 954bbcf91900"],
+    cfg = uml_class(ax, 58, dsc[3] - 3.4, 20, "decision.config", None, ["load_config()", "config_hash()"],
                     color=MUTED, stereotype="module")
     tr = uml_class(ax, 29, ts[3] - 3.4, 25, "utils.trust", None, ["offset_fix(z, w) → p", "ece(), promise_curve()"],
                    color=ORANGE, stereotype="module")
     link(ax, (29, 22.0), (25, 22.0), "", "reads", off=(0, 1.0))
     link(ax, (58, 24.0), (54, 24.0), "", "calls", off=(0, 1.0))
-    link(ax, (81.5, 24.5), (78.0, 24.5), "", "answer", off=(0, 1.0))
+    link(ax, (81.5, 24.5), (78.0, 24.5), "", "")
     link(ax, (68, dsc[3]), (68, cfg[1]), "", "cfg", off=(1.8, 0))
     ax.plot([70, 70, 13], [31.0, 32.6, 32.6], color=MUTED, lw=0.7, ls=(0, (3, 2)))
     arrow(ax, (13, 32.6), (13, 31.0), color=MUTED, ls=(0, (3, 2)), lw=0.7, head="->", ms=6)
@@ -317,7 +318,7 @@ def fig_sequence():
         xa, xb = X[a], X[b]
         arrow(ax, (xa + (0.6 if xb > xa else -0.6), y), (xb + (-0.6 if xb > xa else 0.6), y),
               color=MUTED if ret else INK, ls=(0, (3, 2)) if ret else "-", lw=0.7, head="->" if ret else "-|>", ms=6)
-        ax.text((xa + xb) / 2, y + 1.15, text, fontsize=fs, color=MUTED if ret else INK, ha="center", va="center",
+        ax.text((xa + xb) / 2, y + 1.15, text, fontsize=fs * K, color=MUTED if ret else INK, ha="center", va="center",
                 bbox=box, zorder=4)
 
     def act(x, y0, y1):
@@ -328,14 +329,14 @@ def fig_sequence():
         tw = 2.2 + 1.3 * len(tag)
         ax.add_patch(Polygon([(x, y + h), (x + tw, y + h), (x + tw, y + h - 1.2), (x + tw - 1.0, y + h - 2.0),
                               (x, y + h - 2.0)], fc="#ffffff", ec=INK, lw=0.6, zorder=4))
-        ax.text(x + tw / 2 - 0.4, y + h - 1.0, tag, fontsize=5.8, weight="bold", ha="center", va="center", zorder=5)
-        ax.text(x + tw + 1.0, y + h - 1.0, guard, fontsize=5.2, color=MUTED, ha="left", va="center", bbox=box, zorder=5)
+        ax.text(x + tw / 2 - 0.4, y + h - 1.0, tag, fontsize=5.8 * K, weight="bold", ha="center", va="center", zorder=5)
+        ax.text(x + tw + 1.0, y + h - 1.0, guard, fontsize=5.2 * K, color=MUTED, ha="left", va="center", bbox=box, zorder=5)
 
     act(X["Pipeline"], 61.5, 3.2)
     msg(61.0, "Operator", "Pipeline", "mesh (.off/.obj)")
     ax.add_patch(FancyArrowPatch((X["Pipeline"] + 0.7, 57.6), (X["Pipeline"] + 0.7, 55.2), arrowstyle="-|>",
                                  mutation_scale=6, lw=0.7, color=INK, connectionstyle="arc3,rad=-1.4"))
-    ax.text(X["Pipeline"] + 3.0, 56.4, "sample 1,024 points, normalise", fontsize=5.4, ha="left", va="center",
+    ax.text(X["Pipeline"] + 3.0, 56.4, "sample 1,024 points, normalise", fontsize=5.4 * K, ha="left", va="center",
             bbox=box, zorder=4)
     msg(52.4, "Pipeline", "Renderer", "render 4 depth views")
     msg(49.4, "Renderer", "Pipeline", "views.png", ret=True)
@@ -344,7 +345,7 @@ def fig_sequence():
     msg(40.4, "Vision LLM", "Pipeline", "JSON: object type, ≤ 6 actions + reasons", ret=True, fs=5.3)
     act(X["Vision LLM"], 43.8, 39.9)
     ax.plot([15.5, 56.0], [38.9, 38.9], color=INK, lw=0.5, ls=(0, (4, 2)))
-    ax.text(23.0, 37.7, "[cached] read the stored answer (identical JSON)", fontsize=5.2, color=MUTED, ha="left",
+    ax.text(23.0, 37.7, "[cached] read the stored answer (identical JSON)", fontsize=5.2 * K, color=MUTED, ha="left",
             va="center", bbox=box, zorder=4)
     msg(33.6, "Pipeline", "3D models", "score 18 trained actions (language + reference)")
     act(X["3D models"], 34.0, 28.4)
@@ -358,7 +359,7 @@ def fig_sequence():
     msg(10.2, "Decision", "Pipeline", "verdict, trust score, region, reasons, alternatives", ret=True, fs=5.3)
     msg(4.6, "Pipeline", "Operator", "map + explanations", ret=True, fs=5.3)
     ax.text(29.0, 4.6, "kept: LLM-proposed actions with 3D support; others → Insufficient Evidence (deferred)",
-            fontsize=5.2, color=MUTED, ha="left", va="center", bbox=box, zorder=4)
+            fontsize=5.2 * K, color=MUTED, ha="left", va="center", bbox=box, zorder=4)
     save(fig, "fig3_d3_sequence.png")
 
 
@@ -395,47 +396,47 @@ def fig_activity():
     ax.add_patch(Circle((cx, 68.0), 1.1, fc=INK, ec=INK))
     action(ax, cx, 62.5, "Receive request (observation, action)", w=32)
     arrow(ax, (cx, 66.9), (cx, 65.0))
-    diamond(ax, cx, 55.0, "C1: valid input?\n(≥ 256 finite points,\nknown action)", w=17.0, h=7.6)
-    arrow(ax, (cx, 60.0), (cx, 58.8))
+    diamond(ax, cx, 55.0, "C1: valid input?\n(≥ 256 finite points,\nknown action)", w=24.0, h=9.4)
+    arrow(ax, (cx, 60.0), (cx, 59.7))
     action(ax, cx, 45.2, "Propose candidate regions: $p \\geq 0.3$,\nconnected on 10-NN graph, ≥ 20 points", w=32,
            h=6.0)
-    arrow(ax, (cx, 51.2), (cx, 48.2)); yn(ax, cx + 2.2, 49.8, "yes")
-    diamond(ax, cx, 36.6, "C2: at least one\nregion found?", w=16.0, h=6.6)
-    arrow(ax, (cx, 42.2), (cx, 39.9))
+    arrow(ax, (cx, 50.3), (cx, 48.2)); yn(ax, cx + 2.2, 49.3, "yes")
+    diamond(ax, cx, 36.6, "C2: at least one\nregion found?", w=21.0, h=7.6)
+    arrow(ax, (cx, 42.2), (cx, 40.4))
     action(ax, cx, 26.8, "For each region: 4 factors → trust score $T$;\nC3 hazard (mandatory); C4–C6 (advisory)", w=32,
            h=6.0)
-    arrow(ax, (cx, 33.3), (cx, 29.8)); yn(ax, cx + 2.2, 31.6, "yes")
+    arrow(ax, (cx, 32.8), (cx, 29.8)); yn(ax, cx + 2.2, 31.3, "yes")
     action(ax, cx, 19.6, "Rank: passes mandatory checks first,\nthen by trust score", w=32, h=5.0)
     arrow(ax, (cx, 23.8), (cx, 22.1))
-    diamond(ax, cx, 12.4, "best region\npasses C1–C3?", w=16.0, h=6.6)
-    arrow(ax, (cx, 17.1), (cx, 15.7))
+    diamond(ax, cx, 12.4, "best region\npasses C1–C3?", w=20.0, h=7.6)
+    arrow(ax, (cx, 17.1), (cx, 16.2))
 
     ox, ow = 84, 19.0
     # Insufficient Evidence (from C1 and C2)
     outcome(ax, ox, 45.8, "Insufficient Evidence", MUTED, w=ow)
-    ax.plot([cx + 8.5, ox, ox], [55.0, 55.0, 48.4], color=INK, lw=0.8); arrow(ax, (ox, 49.0), (ox, 47.9))
+    ax.plot([cx + 12.0, ox, ox], [55.0, 55.0, 48.4], color=INK, lw=0.8); arrow(ax, (ox, 49.0), (ox, 47.9))
     yn(ax, cx + 11.0, 56.2, "no")
-    ax.plot([cx + 8.0, ox, ox], [36.6, 36.6, 43.2], color=INK, lw=0.8); arrow(ax, (ox, 42.6), (ox, 43.7))
+    ax.plot([cx + 10.5, ox, ox], [36.6, 36.6, 43.2], color=INK, lw=0.8); arrow(ax, (ox, 42.6), (ox, 43.7))
     yn(ax, cx + 11.0, 37.8, "no")
     # Not Trusted
     outcome(ax, ox, 4.0, "Not Trusted", RED, w=ow)
-    ax.plot([cx, cx], [9.1, 4.0], color=INK, lw=0.8); arrow(ax, (cx, 4.0), (ox - ow / 2, 4.0))
+    ax.plot([cx, cx], [8.6, 4.0], color=INK, lw=0.8); arrow(ax, (cx, 4.0), (ox - ow / 2, 4.0))
     yn(ax, cx + 2.2, 7.0, "no")
     # advisory caps -> Conditionally Trusted
     dx = 50
-    diamond(ax, dx, 12.4, "an advisory check\n(C4–C6) caps it?", w=17.0, h=7.0)
-    arrow(ax, (cx + 8.0, 12.4), (dx - 8.5, 12.4)); yn(ax, cx + 10.6, 13.6, "yes")
+    diamond(ax, dx, 12.4, "an advisory check\n(C4–C6) caps it?", w=23.0, h=8.4)
+    arrow(ax, (cx + 10.0, 12.4), (dx - 11.5, 12.4)); yn(ax, cx + 10.6, 13.6, "yes")
     outcome(ax, ox, 12.4, "Conditionally Trusted", ORANGE, w=ow)
-    arrow(ax, (dx + 8.5, 12.4), (ox - ow / 2, 12.4)); yn(ax, dx + 11.0, 13.6, "yes")
+    arrow(ax, (dx + 11.5, 12.4), (ox - ow / 2, 12.4)); yn(ax, dx + 11.0, 13.6, "yes")
     # threshold
     tx, ty = 66, 23.0
-    diamond(ax, tx, ty, "$T \\geq$ trusted\nthreshold?", w=14.0, h=6.6)
-    ax.plot([dx, dx, tx - 7.0], [15.9, ty, ty], color=INK, lw=0.8); arrow(ax, (tx - 7.6, ty), (tx - 7.0, ty))
+    diamond(ax, tx, ty, "$T \\geq$ trusted\nthreshold?", w=17.0, h=7.6)
+    ax.plot([dx, dx, tx - 8.5], [16.6, ty, ty], color=INK, lw=0.8); arrow(ax, (tx - 9.1, ty), (tx - 8.5, ty))
     yn(ax, dx + 2.0, 18.6, "no")
     outcome(ax, ox, 31.0, "Trusted", GREEN, w=ow)
-    ax.plot([tx, tx], [ty + 3.3, 31.0], color=INK, lw=0.8); arrow(ax, (tx, 31.0), (ox - ow / 2, 31.0))
+    ax.plot([tx, tx], [ty + 3.8, 31.0], color=INK, lw=0.8); arrow(ax, (tx, 31.0), (ox - ow / 2, 31.0))
     yn(ax, tx - 2.2, 28.4, "yes")
-    ax.plot([tx, tx, ox - 4.0], [ty - 3.3, 17.4, 17.4], color=INK, lw=0.8); arrow(ax, (ox - 4.0, 17.4), (ox - 4.0, 14.6))
+    ax.plot([tx, tx, ox - 4.0], [ty - 3.8, 17.4, 17.4], color=INK, lw=0.8); arrow(ax, (ox - 4.0, 17.4), (ox - 4.0, 14.6))
     yn(ax, tx + 2.2, 18.6, "no")
     label(ax, ox, 25.2, "threshold = 100 in the fitted\nconfiguration (no score band\nreached 80% precision)", fs=5.0,
           color=MUTED)
@@ -483,7 +484,7 @@ def fig_deployment():
     comp(ax, 50, 27.5, 16, 4.2, "gemma3:4b", color=RED)
     comp(ax, 50, 23.0, 16, 4.2, "qwen2.5vl:7b", color=RED)
     ax.plot([44, 48], [31.5, 31.5], color=INK, lw=0.8)
-    ax.text(46.0, 28.6, "HTTP\nlocal-\nhost", fontsize=4.8, color=MUTED, ha="center", va="center", linespacing=1.1)
+    ax.text(46.0, 28.6, "HTTP\nlocal-\nhost", fontsize=4.8 * K, color=MUTED, ha="center", va="center", linespacing=1.1)
     artifact(ax, 4, 5.5, 15, 6.0, "checkpoints\n(*.pt, 4–8 MB)")
     artifact(ax, 21, 5.5, 15, 6.0, "trust_config.json\n(954bbcf91900)")
     artifact(ax, 38, 5.5, 14.5, 6.0, "LLM answer cache\n(JSON + render)")

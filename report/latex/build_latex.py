@@ -3,7 +3,7 @@
     python build_latex.py            # writes the .tex files and compiles main.pdf with tectonic
     python build_latex.py --no-pdf   # .tex files only
 
-The text, tables and figures come from ../source/build_report.py (the same chapter
+The text, tables and figures come from ../final-report/build_report.py (the same chapter
 functions that build the Word version), so every number is read from the same logs.
 This file adds a TESTING chapter (Chapter 5, from the pytest JUnit report) and renders
 everything as LaTeX. Chapters: 1 Introduction, 2 Requirement Analysis, 3 System Design,
@@ -65,8 +65,8 @@ def esc(s: str) -> str:
 
 
 REMAP = {"on": True}
-WIDE_FIGS = {"fig3_0_network.png": 1.0, "fig6_unknown_gallery.png": 1.0}   # small labels: use the full text width
-TALL_FIGS = {"fig6_known_gallery.png": 0.66}   # 6 x 6 grid: needs more than the usual height cap
+WIDE_FIGS = {"fig1_1_knife.png": 1.0, "fig2_1_use_case.png": 1.0, "fig3_0_network.png": 1.0, "fig3_1_architecture.png": 1.0, "fig3_2_unknown_pipeline.png": 1.0, "fig3_3_decision_layer.png": 1.0, "fig3_4_language_head.png": 1.0, "fig3_5_strategies.png": 1.0, "fig3_d1_dfd.png": 1.0, "fig3_d2_class.png": 1.0, "fig3_d3_sequence.png": 1.0, "fig3_d4_activity.png": 1.0, "fig3_d5_deployment.png": 1.0, "fig5_1_ece.png": 1.0, "fig5_2_promise_curves.png": 1.0, "fig5_3_viewaug_promise.png": 1.0, "fig5_4_fewshot.png": 1.0, "fig5_5_trust_bands.png": 1.0, "fig5_6_chair_example.png": 1.0, "fig5_11_threshold_sweep.png": 1.0, "fig6_known_gallery.png": 1.0, "fig6_unknown_gallery.png": 1.0, "fig6_asym_gallery.png": 1.0, "demo_cup_0091_map.png": 1.0, "hard_sofa_0682_map.png": 1.0, "hard_laptop_0152_map.png": 1.0, "demo_cup_0091_views.png": 0.45}   # print-size figures: placed at their drawn width
+TALL_FIGS = {"fig6_known_gallery.png": 0.66, "fig3_1_architecture.png": 0.56, "fig5_3_viewaug_promise.png": 0.52, "fig3_2_unknown_pipeline.png": 0.48, "fig5_6_chair_example.png": 0.6, "fig3_d1_dfd.png": 0.55, "fig3_d2_class.png": 0.55, "fig3_d4_activity.png": 0.5, "fig3_0_network.png": 0.5, "fig6_asym_gallery.png": 0.62, "fig5_2_promise_curves.png": 0.5}
 
 
 def remap(text: str) -> str:
@@ -624,7 +624,7 @@ def appendix(R: TexReport) -> None:
             shutil.copy(img, FIGS / img.name)
             c = re.sub(r"^Figure A\.\d+:\s*", "", cap)
             out.append(r"\begin{figure}[!htbp]\centering" + "\n"
-                       + rf"\includegraphics[width=0.78\linewidth,height=0.29\textheight,keepaspectratio]{{figures/{img.name}}}"
+                       + rf"\includegraphics[width=\linewidth,height=0.64\textheight,keepaspectratio]{{figures/{img.name}}}"
                        + "\n" + r"\caption{" + inline(c) + "}\n" + r"\end{figure}")
     out.append(r"\FloatBarrier" + "\n" + r"\section{Reproducing the Results}")
     rep = []

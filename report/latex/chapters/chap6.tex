@@ -36,7 +36,7 @@ Every model, as trained, is over-confident. At the 0.5 level the language model 
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.77\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_1_ece.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_1_ece.png}
 \caption[Calibration error of the three bug-fixed models]{Calibration error of the three bug-fixed models: temperature scaling makes every model worse; the zero-data offset fix removes about 91\% of the error}
 \end{figure}
 
@@ -44,7 +44,7 @@ Figure 6.2 shows the same effect on individual test objects (for each of six typ
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.66\textheight,keepaspectratio]{figures/fig6_known_gallery.png}
+\includegraphics[width=1.00\linewidth,height=0.66\textheight,keepaspectratio]{figures/fig6_known_gallery.png}
 \caption[Visual results on objects of known types]{Visual results on objects of known types: ground truth and the per-point probability of each model for one action per object; the raw language-grounded scores (third column) over-promise, the calibrated ones do not}
 \end{figure}
 
@@ -64,7 +64,7 @@ Temperature scaling, the field's default \cite{guo}, makes every model worse, be
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_2_promise_curves.png}
+\includegraphics[width=1.00\linewidth,height=0.5\textheight,keepaspectratio]{figures/fig5_2_promise_curves.png}
 \caption[Promise curves for complete objects and single views]{Promise curves (claimed vs delivered) for complete objects (top) and single views (bottom). The diagonal is perfect honesty}
 \end{figure}
 
@@ -88,7 +88,7 @@ Single-view training improves single-view accuracy by 24\% for shape-only and 46
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.71\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_3_viewaug_promise.png}
+\includegraphics[width=1.00\linewidth,height=0.52\textheight,keepaspectratio]{figures/fig5_3_viewaug_promise.png}
 \caption[Promise curves of the view-trained models]{Promise curves of the view-trained models (final epoch); the language model's single-view curve now follows the diagonal up to claims of about 0.6}
 \end{figure}
 
@@ -111,7 +111,7 @@ Single-view training improves single-view accuracy by 24\% for shape-only and 46
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.68\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_4_fewshot.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_4_fewshot.png}
 \caption[Few-shot adaptation of the language-grounded model]{Few-shot adaptation: the language-grounded model with only its scoring layer updated reaches its known-object level from five examples}
 \end{figure}
 
@@ -123,7 +123,7 @@ The trust score ranks regions better than the model's own confidence, though mod
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.63\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_5_trust_bands.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_5_trust_bands.png}
 \caption[Share of correct regions per trust-score band on the fit and test halves]{Share of correct regions per trust-score band on the fit and test halves}
 \end{figure}
 
@@ -131,7 +131,7 @@ End to end, over both models and both conditions, requests for actions an object
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_6_chair_example.png}
+\includegraphics[width=1.00\linewidth,height=0.6\textheight,keepaspectratio]{figures/fig5_6_chair_example.png}
 \caption[Worked example: ``sit on'' a chair]{Worked example: ``sit on'' a chair --- selected region, factor contributions and the checklist behind the verdict}
 \end{figure}
 
@@ -264,13 +264,13 @@ To test the module on objects from outside our dataset, thirteen meshes were tak
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.36\linewidth,height=0.42\textheight,keepaspectratio]{figures/demo_cup_0091_views.png}
+\includegraphics[width=0.45\linewidth,height=0.42\textheight,keepaspectratio]{figures/demo_cup_0091_views.png}
 \caption[Rendering sent to the LLM for an unseen cup]{Rendering sent to the LLM for an unseen cup (front, side, top, 3/4 view; darker = closer); Gemma 3 4B answers ``mug''}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/demo_cup_0091_map.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/demo_cup_0091_map.png}
 \caption[Affordance map of the unseen cup]{Affordance map of the unseen cup: pour at the rim and contain on the inner floor (the raw LLM word gives the same region, IoU 1.00); the LLM's other proposals have no 3D support and are reported as Insufficient Evidence}
 \end{figure}
 
@@ -309,7 +309,7 @@ An action proposed by the LLM enters the final map only if the 3D model supports
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_11_threshold_sweep.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig5_11_threshold_sweep.png}
 \caption[Agreement threshold: precision against recall, and recall by part size]{(a) Precision against recall for all 25 settings (circles: unknown objects with Gemma 3 4B; squares: known objects; marker size = minimum points). (b) Share of true actions the 3D model finds, by the size of the true part}
 \end{figure}
 
@@ -396,7 +396,7 @@ Figure 6.12 shows these outcomes on six held-out objects, one per type (for each
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig6_asym_gallery.png}
+\includegraphics[width=1.00\linewidth,height=0.62\textheight,keepaspectratio]{figures/fig6_asym_gallery.png}
 \caption[Unseen asymmetric types]{Unseen asymmetric types: ground truth, what the 3D model marks on its own, and what remains after the LLM agreement (Qwen2.5-VL 7B; a tick marks a true action, a cross a wrong one)}
 \end{figure}
 
@@ -434,13 +434,13 @@ Finally, 72 ModelNet40 test meshes \cite{modelnet} --- four each of 18 types, 15
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.63\linewidth,height=0.42\textheight,keepaspectratio]{figures/hard_sofa_0682_map.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/hard_sofa_0682_map.png}
 \caption[A sofa (a type absent from the dataset)]{A sofa (a type absent from the dataset), called an armchair: sit on is placed on the seat with trust 50.5, the highest of any unseen object}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.77\linewidth,height=0.42\textheight,keepaspectratio]{figures/hard_laptop_0152_map.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/hard_laptop_0152_map.png}
 \caption[A failure: a laptop called a box]{A failure: a laptop called a box. The 3D model marks move on the screen's top edge (a chair-back cue) and grasp, lift and contain are deferred; the verdict asks for confirmation}
 \end{figure}
 

@@ -1,6 +1,6 @@
 \chapter{TESTING}
 
-Testing checks that every module does what Chapter 2 requires, and that the reported results can be reproduced. Four levels of testing were used: \textbf{unit tests} on small hand-built inputs whose expected values can be worked out on paper, \textbf{integration tests} that run the trained checkpoints and the full unknown-object pipeline, \textbf{system tests}, which are the scripted evaluations on held-out data in Chapter 6, and \textbf{acceptance tests}, which check each functional and non-functional requirement against a measured criterion. Unit and integration tests are automated with \texttt{pytest} (Python \texttt{unittest} test classes) and run with one command, \texttt{python -m pytest tests/ -v}. The run writes a JUnit XML report (\texttt{outputs/logs/pytest\_report.xml}); the status and time columns below are generated from that file, not typed by hand. The run reported here was executed on 2026-11-28 on the Apple M1 Pro laptop of Table 2.1 (Python 3.12, pytest 7.1.2, CPU only).
+Testing checks that every module does what Chapter 2 requires, and that the reported results can be reproduced. Four levels of testing were used: \textbf{unit tests} on small hand-built inputs whose expected values can be worked out on paper, \textbf{integration tests} that run the trained checkpoints and the full unknown-object pipeline, \textbf{system tests}, which are the scripted evaluations on held-out data in Chapter 6, and \textbf{acceptance tests}, which check each functional and non-functional requirement against a measured criterion. Unit and integration tests are automated with \texttt{pytest} (Python \texttt{unittest} test classes) and run with one command, \texttt{python -m pytest tests/ -v}. The run writes a JUnit XML report (\texttt{outputs/logs/pytest\_report.xml}); the status and time columns below are generated from that file, not typed by hand. The run reported here was executed on 2026-11-30 on the Apple M1 Pro laptop of Table 2.1 (Python 3.12, pytest 7.1.2, CPU only).
 
 \section{Test Plan}
 
@@ -68,7 +68,7 @@ Testing checks that every module does what Chapter 2 requires, and that the repo
 \begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr 0.0951\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1457\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3221\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.3067\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr 0.1304\linewidth-2\tabcolsep-1.2\arrayrulewidth\relax}|}
 \hline \rowcolor{tabhead} \hspace{0pt}\textbf{ID} & \hspace{0pt}\textbf{Scope} & \hspace{0pt}\textbf{Procedure} & \hspace{0pt}\textbf{Expected result} & \hspace{0pt}\textbf{Status} \\ \hline
 \hspace{0pt}IT-01 & \hspace{0pt}Trained checkpoints + processed data & \hspace{0pt}One validation object of each of the 23 types through language\_\allowbreak{}fix and baseline\_\allowbreak{}fix, offset-calibrated & \hspace{0pt}Probabilities in [0, 1]; mean AUC $>$ 0.9 (observed 0.976 and 0.973) & \hspace{0pt}Pass (2 s) \\ \hline
-\hspace{0pt}IT-02 & \hspace{0pt}Full unknown-object pipeline & \hspace{0pt}scripts/\allowbreak{}18\_\allowbreak{}unknown\_\allowbreak{}affordance.py on the ModelNet40 cup\_\allowbreak{}0091 with the saved Gemma answer, in a fresh folder & \hspace{0pt}Same kept actions, points, trust scores, verdicts and deferrals as the report run; hash 954bbcf91900; nothing Trusted & \hspace{0pt}Pass (12 s) \\ \hline
+\hspace{0pt}IT-02 & \hspace{0pt}Full unknown-object pipeline & \hspace{0pt}scripts/\allowbreak{}18\_\allowbreak{}unknown\_\allowbreak{}affordance.py on the ModelNet40 cup\_\allowbreak{}0091 with the saved Gemma answer, in a fresh folder & \hspace{0pt}Same kept actions, points, trust scores, verdicts and deferrals as the report run; hash 954bbcf91900; nothing Trusted & \hspace{0pt}Pass (11 s) \\ \hline
 \end{tabular}
 \end{table}
 
@@ -107,8 +107,8 @@ System tests are the evaluation scripts of Chapter 6; each writes a log and a JS
 \hline \rowcolor{tabhead} \hspace{0pt}\textbf{Suite} & \hspace{0pt}\textbf{Tests} & \hspace{0pt}\textbf{Passed} & \hspace{0pt}\textbf{Failed} & \hspace{0pt}\textbf{Skipped} & \hspace{0pt}\textbf{Time (s)} \\ \hline
 \hspace{0pt}Unit (decision layer) & \hspace{0pt}13 & \hspace{0pt}13 & \hspace{0pt}0 & \hspace{0pt}0 & \hspace{0pt}0.5 \\ \hline
 \hspace{0pt}Unit (data, calibration, metrics, evidence, LLM, config, models) & \hspace{0pt}17 & \hspace{0pt}17 & \hspace{0pt}0 & \hspace{0pt}0 & \hspace{0pt}0.1 \\ \hline
-\hspace{0pt}Integration & \hspace{0pt}2 & \hspace{0pt}2 & \hspace{0pt}0 & \hspace{0pt}0 & \hspace{0pt}14.2 \\ \hline
-\hspace{0pt}\textbf{Total} & \hspace{0pt}\textbf{32} & \hspace{0pt}\textbf{32} & \hspace{0pt}\textbf{0} & \hspace{0pt}\textbf{0} & \hspace{0pt}\textbf{16.5} \\ \hline
+\hspace{0pt}Integration & \hspace{0pt}2 & \hspace{0pt}2 & \hspace{0pt}0 & \hspace{0pt}0 & \hspace{0pt}13.4 \\ \hline
+\hspace{0pt}\textbf{Total} & \hspace{0pt}\textbf{32} & \hspace{0pt}\textbf{32} & \hspace{0pt}\textbf{0} & \hspace{0pt}\textbf{0} & \hspace{0pt}\textbf{15.7} \\ \hline
 \end{tabular}
 \end{table}
 

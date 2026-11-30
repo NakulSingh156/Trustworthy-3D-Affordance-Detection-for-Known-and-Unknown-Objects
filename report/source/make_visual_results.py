@@ -103,8 +103,10 @@ def logits(tag, kind, xyz):
     return model(tag, kind)(torch.from_numpy(xyz[None])).numpy()
 
 
+KG = 1.25      # gallery text scale
+KN = 1.3       # network diagram text scale (prints at full text width)
 # ----------------------------------------------------------------------------- network architecture
-def slab(ax, x, y, w, h, fc, ec, depth=1.2, label=None, sub=None, fs=6.6):
+def slab(ax, x, y, w, h, fc, ec, depth=1.2, label=None, sub=None, fs=6.6 * KN):
     """A tensor drawn as a slab with a little depth."""
     ax.add_patch(Polygon([(x, y + h), (x + depth, y + h + depth), (x + w + depth, y + h + depth), (x + w, y + h)],
                          closed=True, fc=ec, ec=ec, lw=0.6, alpha=0.35))
@@ -114,10 +116,10 @@ def slab(ax, x, y, w, h, fc, ec, depth=1.2, label=None, sub=None, fs=6.6):
     if label:
         ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=fs, color=INK)
     if sub:
-        ax.text(x + w / 2 + depth / 2, y - 1.0, sub, ha="center", va="top", fontsize=5.8, color=MUTED)
+        ax.text(x + w / 2 + depth / 2, y - 1.0, sub, ha="center", va="top", fontsize=5.8 * KN, color=MUTED)
 
 
-def rbox(ax, x, y, w, h, text, fc, ec, fs=6.6, weight="normal", ls="-"):
+def rbox(ax, x, y, w, h, text, fc, ec, fs=6.6 * KN, weight="normal", ls="-"):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=0.8", fc=fc, ec=ec, lw=0.8,
                                 ls=ls))
     ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=INK, weight=weight,
@@ -153,44 +155,44 @@ def fig_network():
 
     # ------------------------------------------------------------------ input
     ia = fig.add_axes([X(0.3), Y(45.0), X(9.2), Y(14.0)]); cloud(ia, xyz, s=0.9)
-    ax.text(5.0, 44.5, "Input: $N\\times3$\n($N = 1{,}024$)", ha="center", va="top", fontsize=6.2)
+    ax.text(5.0, 44.5, "Input: $N\\times3$\n($N = 1{,}024$)", ha="center", va="top", fontsize=6.2 * KN)
 
     # ------------------------------------------------------------------ encoder
     ax.add_patch(FancyBboxPatch((11.0, 41.0), 63.5, 23.0, boxstyle="round,pad=0.3,rounding_size=1.2",
                                 fc="#f4f8fd", ec=BLUE, lw=0.9))
-    ax.text(12.0, 63.4, "Shared DGCNN encoder", fontsize=7.2, weight="bold", color=BLUE, va="top")
+    ax.text(12.0, 63.4, "Shared DGCNN encoder", fontsize=7.2 * KN, weight="bold", color=BLUE, va="top")
     yc = 51.0                                      # centre line of the encoder row
     arr(ax, 9.8, yc, 12.4, yc)
-    rbox(ax, 12.8, yc - 3.0, 6.8, 6.0, "$k$-NN graph\n$k = 20$", "#ffffff", BLUE, fs=5.8)
+    rbox(ax, 12.8, yc - 3.0, 6.8, 6.0, "$k$-NN\ngraph\n$k = 20$", "#ffffff", BLUE, fs=5.8 * KN)
     xs, ws = [22.2, 28.0, 33.8], (64, 64, 128)
+    ax.text(28.6, yc + 5.6, "3 × EdgeConv", ha="center", va="bottom", fontsize=5.8 * KN)
     prev = 19.9
     for x, c in zip(xs, ws):
         h = 7.0 if c == 64 else 11.0
         slab(ax, x, yc - h / 2, 3.0, h, "#dbe8f7", BLUE, sub=f"$N\\times{c}$")
-        ax.text(x + 1.8, yc + 7.6, f"EdgeConv\n{c}", ha="center", va="bottom", fontsize=5.8, linespacing=1.1)
         arr(ax, prev, yc, x - 0.2, yc)
         prev = x + 4.3
     slab(ax, 40.4, yc - 5.5, 2.4, 11.0, "#c9dbf2", BLUE, sub="$N\\times256$")
-    ax.text(42.0, yc + 7.6, "concat\nall three", ha="center", va="bottom", fontsize=5.8, linespacing=1.1)
+    ax.text(42.0, yc + 7.6, "concat\nall three", ha="center", va="bottom", fontsize=5.8 * KN, linespacing=1.1)
     arr(ax, prev, yc, 40.2, yc)
-    rbox(ax, 46.0, yc + 2.6, 7.6, 4.6, "Conv1d 512\n+ max-pool", "#ffffff", BLUE, fs=5.6)
+    rbox(ax, 46.0, yc + 2.6, 7.6, 4.6, "Conv1d 512\n+ max-pool", "#ffffff", BLUE, fs=5.6 * KN)
     arr(ax, 44.2, yc + 3.0, 45.8, yc + 4.4)
     slab(ax, 55.4, yc + 3.4, 2.8, 2.8, "#b7cdea", BLUE, depth=0.9)
-    ax.text(56.8, yc + 7.6, "global\nshape code", ha="center", va="bottom", fontsize=5.6, linespacing=1.1)
+    ax.text(56.8, yc + 7.6, "global\nshape code", ha="center", va="bottom", fontsize=5.6 * KN, linespacing=1.1)
     arr(ax, 53.9, yc + 4.8, 55.2, yc + 4.8)
-    rbox(ax, 61.0, yc - 4.4, 5.0, 6.0, "MLP\n512, 512", "#ffffff", BLUE, fs=5.6)
+    rbox(ax, 61.0, yc - 4.4, 5.0, 6.0, "MLP\n512, 512", "#ffffff", BLUE, fs=5.6 * KN)
     arr(ax, 44.2, yc - 1.4, 60.8, yc - 1.4)
     arr(ax, 57.4, yc + 3.2, 60.8, yc + 0.4, rad=0.25)
     ax.text(52.0, yc - 2.4, "concat; global code copied\nto every point ($N\\times768$)", ha="center", va="top",
-            fontsize=5.4, color=MUTED, linespacing=1.15)
+            fontsize=5.4 * KN, color=MUTED, linespacing=1.15)
     slab(ax, 68.2, yc - 7.0, 2.6, 14.0, "#9fbde4", BLUE, sub="$N\\times512$")
-    ax.text(69.6, yc + 8.4, "point\nfeature $h_i$", ha="center", va="bottom", fontsize=5.8, linespacing=1.1)
+    ax.text(69.6, yc + 8.4, "point\nfeature $h_i$", ha="center", va="bottom", fontsize=5.8 * KN, linespacing=1.1)
     arr(ax, 66.3, yc - 1.4, 68.0, yc - 1.4)
 
     # EdgeConv inset
     ax.add_patch(FancyBboxPatch((77.0, 45.0), 22.3, 18.6, boxstyle="round,pad=0.3,rounding_size=1.2",
                                 fc="#ffffff", ec=MUTED, lw=0.7, ls="--"))
-    ax.text(78.0, 63.0, "Inside one EdgeConv layer", fontsize=6.8, weight="bold", va="top")
+    ax.text(78.0, 63.0, "Inside one EdgeConv layer", fontsize=6.8 * KN, weight="bold", va="top")
     c0 = np.array([82.6, 53.6])
     t = np.linspace(0, 2 * np.pi, 7, endpoint=False) + 0.3
     nb = c0 + np.c_[np.cos(t) * 3.6, np.sin(t) * 4.6] * (1 + 0.15 * np.sin(3 * t))[:, None]
@@ -198,48 +200,48 @@ def fig_network():
         ax.plot([c0[0], q[0]], [c0[1], q[1]], color=BLUE, lw=0.6, zorder=2)
         ax.scatter(*q, s=7, color="#8a94a3", zorder=3)
     ax.scatter(*c0, s=16, color=ORANGE, zorder=4)
-    ax.text(c0[0] + 0.6, c0[1] - 1.6, "$x_i$", fontsize=6.4)
-    ax.text(nb[1][0] + 0.5, nb[1][1] + 0.3, "$x_j$", fontsize=6.2)
+    ax.text(c0[0] + 0.6, c0[1] - 1.6, "$x_i$", fontsize=6.4 * KN)
+    ax.text(nb[1][0] + 0.5, nb[1][1] + 0.3, "$x_j$", fontsize=6.2 * KN)
     ax.text(87.7, 54.0, "for each of the $k$\nneighbours $j$:\n$[\\,x_i,\; x_j - x_i\\,]$\n→ shared MLP\n"
-            "→ max over $j$", fontsize=5.9, va="center", linespacing=1.25)
-    ax.text(88.1, 46.2, "graph rebuilt in feature space after every layer", fontsize=5.3, color=MUTED, ha="center")
+            "→ max over $j$", fontsize=5.9 * KN, va="center", linespacing=1.25)
+    ax.text(88.1, 45.8, "graph rebuilt in feature space\nafter every layer", fontsize=5.3 * KN, color=MUTED, ha="center", linespacing=1.1)
 
     # ------------------------------------------------------------------ heads (left to right)
     bus = 11.8
     ax.plot([71.0, 72.9, 72.9, bus, bus], [yc - 1.4, yc - 1.4, 39.4, 39.4, 10.6], color=INK, lw=0.8)
-    ax.text(40.0, 39.9, "$h_i$ to each head", fontsize=5.6, color=MUTED, ha="center")
+    ax.text(40.0, 38.0, "$h_i$ to each head", fontsize=5.6 * KN, color=MUTED, ha="center")
     zx = 68.0                                       # x of the logit slabs
 
     def head(y0, h, title):
         ax.add_patch(FancyBboxPatch((13.6, y0), 60.6, h, boxstyle="round,pad=0.2,rounding_size=1.0",
                                     fc="#eef7f2", ec=GREEN, lw=0.7))
-        ax.text(14.4, y0 + h - 0.5, title, fontsize=6.8, weight="bold", color=GREEN, va="top")
+        ax.text(14.4, y0 + h - 0.5, title, fontsize=6.8 * KN, weight="bold", color=GREEN, va="top")
 
     def zslab(y):
-        slab(ax, zx, y - 1.6, 4.2, 3.2, "#cfe8da", GREEN, depth=0.7, label="$z$: $N\\times18$", fs=5.6)
+        slab(ax, zx, y - 1.6, 4.2, 3.2, "#cfe8da", GREEN, depth=0.7, label="$N\\times18$", fs=5.4 * KN)
 
     # (a) shape-only
     y = 33.0
     head(29.8, 7.6, "(a) Shape-only")
     arr(ax, bus, y, 31.8, y)
-    rbox(ax, 32.0, y - 1.8, 13.0, 3.6, "Conv1d 512 → 256 → 18", "#ffffff", GREEN, fs=5.8)
-    ax.text(55.8, y, "one learned detector per action;\ncannot score a new word", fontsize=5.5, color=MUTED,
+    rbox(ax, 30.0, y - 1.8, 16.5, 3.6, "Conv1d 512 → 256 → 18", "#ffffff", GREEN, fs=5.8 * KN)
+    ax.text(57.0, y - 1.9, "cannot score a new word", fontsize=5.5 * KN, color=MUTED,
             ha="center", va="center", linespacing=1.15)
-    arr(ax, 45.2, y, zx - 0.2, y)
+    arr(ax, 46.7, y, zx - 0.2, y)
     zslab(y)
 
     # (b) language-grounded
     y = 23.6
     head(15.2, 13.0, "(b) Language-grounded")
     arr(ax, bus, y, 20.8, y)
-    rbox(ax, 21.0, y - 2.2, 11.0, 4.4, "MLP 512, 512, 512\n→ unit vector $g(h_i)$", "#ffffff", GREEN, fs=5.5)
+    rbox(ax, 21.0, y - 2.2, 11.0, 4.4, "MLP 512, 512, 512\n→ unit vector $g(h_i)$", "#ffffff", GREEN, fs=5.5 * KN)
     arr(ax, 32.2, y, 43.8, y)
     rbox(ax, 44.0, y - 2.2, 17.4, 4.4, "$z_{ia} = s\\,\\cos(g(h_i),\\,t_a) + b$\n"
-         "no per-action weights", "#ffffff", GREEN, fs=5.7)
-    rbox(ax, 21.0, 16.4, 20.0, 3.4, "Frozen CLIP text encoder (5 templates) → $t_a$",
-         "#ffffff", MUTED, fs=5.3)
+         "no per-action weights", "#ffffff", GREEN, fs=5.7 * KN)
+    rbox(ax, 21.0, 15.8, 20.0, 4.4, "Frozen CLIP text encoder\n(5 templates) → $t_a$",
+         "#ffffff", MUTED, fs=5.3 * KN)
     arr(ax, 41.2, 18.1, 46.0, y - 2.4, rad=0.2)
-    ax.text(51.4, 17.0, "any new word can be scored", fontsize=5.4, color=ORANGE, style="italic", ha="center")
+    ax.text(51.4, 17.0, "any new word can be scored", fontsize=5.4 * KN, color=ORANGE, style="italic", ha="center")
     arr(ax, 61.6, y, zx - 0.2, y)
     zslab(y)
 
@@ -247,24 +249,23 @@ def fig_network():
     y = 10.6
     head(0.6, 13.0, "(c) Vision-language")
     va = fig.add_axes([X(15.0), Y(2.6), X(5.6), Y(7.6)]); depth_views(va, xyz)
-    ax.text(17.8, 1.0, "4 depth renders", fontsize=5.0, color=MUTED, ha="center", va="bottom")
+    ax.text(17.8, 1.0, "4 depth renders", fontsize=5.0 * KN, color=MUTED, ha="center", va="bottom")
     arr(ax, 21.6, 5.0, 23.4, 5.0)
-    rbox(ax, 23.6, 3.2, 11.6, 3.6, "Frozen CLIP image\nencoder (dense)", "#ffffff", MUTED, fs=5.3)
+    rbox(ax, 23.6, 3.2, 11.6, 3.6, "Frozen CLIP image\nencoder (dense)", "#ffffff", MUTED, fs=5.3 * KN)
     arr(ax, 35.4, 5.0, 37.0, 5.0)
-    rbox(ax, 37.2, 3.2, 10.6, 3.6, "back-project to\nvisible points → 256", "#ffffff", GREEN, fs=5.3)
-    arr(ax, 48.0, 5.0, 50.6, y - 1.8, rad=0.25)
-    arr(ax, bus, y, 49.8, y)
-    rbox(ax, 50.0, y - 1.6, 11.6, 3.2, "concat → MLP → cos", "#ffffff", GREEN, fs=5.5)
-    ax.text(55.8, y + 2.3, "scored as in (b)", fontsize=5.3, color=MUTED, ha="center")
-    arr(ax, 61.8, y, zx - 0.2, y)
+    rbox(ax, 36.8, 3.2, 12.4, 3.6, "back-project to\nvisible points → 256", "#ffffff", GREEN, fs=5.3 * KN)
+    arr(ax, 49.4, 5.0, 51.8, y - 2.4, rad=0.25)
+    arr(ax, bus, y, 49.1, y)
+    rbox(ax, 49.3, y - 2.2, 13.2, 4.4, "concat → MLP → cos,\nscored as in (b)", "#ffffff", GREEN, fs=5.5 * KN)
+    arr(ax, 62.7, y, zx - 0.2, y)
     zslab(y)
 
     # ------------------------------------------------------------------ calibration and output
     ax.add_patch(FancyBboxPatch((77.4, 25.2), 21.8, 13.6, boxstyle="round,pad=0.3,rounding_size=1.2",
                                 fc="#fdf0e2", ec=ORANGE, lw=0.9))
-    ax.text(88.3, 38.2, "Offset calibration", fontsize=7.2, weight="bold", color=ORANGE, ha="center", va="top")
+    ax.text(88.3, 38.2, "Offset calibration", fontsize=7.2 * KN, weight="bold", color=ORANGE, ha="center", va="top")
     ax.text(88.3, 30.6, "$p_{ia} = \\sigma(z_{ia} - \\log w_a)$\n$w_a$ = training class weight\n"
-            "(cap 50); no data, no fitting", fontsize=6.0, ha="center", va="center", linespacing=1.35)
+            "(cap 50); no data, no fitting", fontsize=6.0 * KN, ha="center", va="center", linespacing=1.35)
     for yy in (33.0, 23.6, 10.6):
         ax.add_patch(FancyArrowPatch((zx + 5.1, yy), (77.2, 31.0), arrowstyle="-|>", mutation_scale=6, lw=0.7,
                                      color=INK, shrinkA=0, shrinkB=0))
@@ -272,7 +273,7 @@ def fig_network():
     oa = fig.add_axes([X(80.8), Y(5.2), X(15.0), Y(16.4)])
     cloud(oa, xyz, values=p[:, AFFORDANCES.index("sittable")], s=1.0)
     ax.text(88.3, 4.6, "Output: $N\\times18$ probabilities\n(shown: sit on)  → decision layer", ha="center",
-            va="top", fontsize=5.8, linespacing=1.2)
+            va="top", fontsize=5.8 * KN, linespacing=1.2)
     fig.savefig(FIG / "fig3_0_network.png", dpi=300, bbox_inches="tight", pad_inches=0.03, facecolor="white")
     plt.close(fig)
 
@@ -310,7 +311,7 @@ def fig_known_gallery(cases=None, out="fig6_known_gallery.png"):
         pp = offset_fix(logits("language_fix", "language", unit(xp)), W)[0, :, a]
         for c, m in enumerate(maps + [pp]):
             cloud(axes[r, c], xp if c == 5 else xyz, values=m, s=1.3)
-        axes[r, 0].text(-1.25, 0.0, f"{cat}\n{AFFORDANCE_DISPLAY[act]}", ha="right", va="center", fontsize=7.4,
+        axes[r, 0].text(-1.25, 0.0, f"{cat}\n{AFFORDANCE_DISPLAY[act]}", ha="right", va="center", fontsize=7.4 * KG,
                         transform=axes[r, 0].transData)
         gt = y[:, a] >= 0.5
         rows.append({"category": cat, "action": act, "val_index": j, "shape_id": VAL["shape_ids"][j],
@@ -318,12 +319,12 @@ def fig_known_gallery(cases=None, out="fig6_known_gallery.png"):
                      "mean_p_on_gt_lang_cal": float(maps[3][gt].mean()), "mean_p_off_gt_lang_cal": float(maps[3][~gt].mean()),
                      "mean_p_off_gt_lang_raw": float(sig[~gt].mean())})
     for c, t in enumerate(cols):
-        axes[0, c].set_title(t, fontsize=7.4, pad=2)
+        axes[0, c].set_title(t, fontsize=7.4 * KG, pad=2)
     fig.subplots_adjust(bottom=0.075 if len(CASES) > 4 else 0.11)
     cax = fig.add_axes([0.35, 0.06 if len(CASES) > 4 else 0.05, 0.36, 0.009 if len(CASES) > 4 else 0.013])
     sm = plt.cm.ScalarMappable(cmap=HEAT, norm=plt.Normalize(0, 1))
-    cb = fig.colorbar(sm, cax=cax, orientation="horizontal"); cb.ax.tick_params(labelsize=6.5, length=2)
-    cb.set_label("probability that the point affords the action (ground truth: label)", fontsize=6.8)
+    cb = fig.colorbar(sm, cax=cax, orientation="horizontal"); cb.ax.tick_params(labelsize=6.5 * KG, length=2)
+    cb.set_label("probability that the point affords the action (ground truth: label)", fontsize=6.8 * KG)
     cb.outline.set_linewidth(0.4)
     fig.savefig(FIG / out, dpi=300, bbox_inches="tight", pad_inches=0.03, facecolor="white")
     plt.close(fig)
@@ -375,15 +376,15 @@ def regions(name):
 
 def fig_unknown_gallery():
     n = len(UNKNOWN)
-    fig, axes = plt.subplots(2, n, figsize=(7.2, 2.25), gridspec_kw={"wspace": 0.04, "hspace": 0.0,
+    fig, axes = plt.subplots(2, n, figsize=(7.2, 2.75), gridspec_kw={"wspace": 0.04, "hspace": 0.0,
                                                                       "height_ratios": [1, 1.0]})
     for c, name in enumerate(UNKNOWN):
         xyz, s, regs = regions(name)
         v = Image.open(OUT / "unknown_affordance" / name / "views.png")
         w, h = v.size
         axes[0, c].imshow(v.crop((w // 2 + 10, h // 2 + 22, w - 10, h - 10))); axes[0, c].axis("off")
-        axes[0, c].set_title(f"{name.split('_')[0]} ({name.split('_')[1]})\nLLM: “{s['llm_object'].lower()}”",
-                             fontsize=6.6, pad=2)
+        axes[0, c].set_title(f"{name.split('_')[0]}\n“{s['llm_object'].lower()}”",
+                             fontsize=6.6 * KG, pad=2)
         col = np.full(len(xyz), FAINT, dtype=object)
         for k, (lab, pts, _) in enumerate(regs):
             col[pts] = ACOL.get(lab, INK)
@@ -391,17 +392,17 @@ def fig_unknown_gallery():
         cloud(axes[1, c], xyz, colors=col, s=1.5)
         y = -1.12
         for k, (lab, pts, t) in enumerate(regs):
-            axes[1, c].text(0, y, f"{lab} {t:.0f}", color=ACOL.get(lab, INK), fontsize=6.2, ha="center",
-                            va="top", transform=axes[1, c].transData); y -= 0.27
+            axes[1, c].text(0, y, f"{lab} {t:.0f}", color=ACOL.get(lab, INK), fontsize=6.2 * KG, ha="center",
+                            va="top", transform=axes[1, c].transData); y -= 0.36
         if s["deferred"]:
             d = ", ".join(s["deferred"][:4]) + ("…" if len(s["deferred"]) > 4 else "")
             if not regs:
-                axes[1, c].text(0, y, "no 3D support:\nall deferred", color=MUTED, fontsize=6.0, ha="center",
+                axes[1, c].text(0, y, "no 3D support:\nall deferred", color=MUTED, fontsize=6.0 * KG, ha="center",
                                 va="top", transform=axes[1, c].transData)
-    axes[0, 0].text(-0.08, 0.5, "what the\nLLM saw", transform=axes[0, 0].transAxes, ha="right", va="center",
-                    fontsize=6.8, color=MUTED)
+    axes[0, 0].text(-0.08, 0.5, "what the LLM\nsaw (its answer\nin quotes)", transform=axes[0, 0].transAxes, ha="right", va="center",
+                    fontsize=6.8 * KG, color=MUTED)
     axes[1, 0].text(-0.08, 0.6, "kept actions\n(trust score)", transform=axes[1, 0].transAxes, ha="right",
-                    va="center", fontsize=6.8, color=MUTED)
+                    va="center", fontsize=6.8 * KG, color=MUTED)
     fig.savefig(FIG / "fig6_unknown_gallery.png", dpi=300, bbox_inches="tight", pad_inches=0.03, facecolor="white")
     plt.close(fig)
 
@@ -461,7 +462,7 @@ def fig_asym_gallery():
         for a in sorted(g["truth"], key=lambda a: -(g["gt"][:, AFFORDANCES.index(a)] >= 0.5).sum()):
             col[g["gt"][:, AFFORDANCES.index(a)] >= 0.5] = ACT_COL.get(a, INK)
         cloud(axes[0, c], g["xyz"], colors=col, s=1.0)
-        axes[0, c].set_title(f"{g['cat']}\nLLM: \u201c{g['llm'].lower()}\u201d", fontsize=6.8, pad=2)
+        axes[0, c].set_title(f"{g['cat']}\nLLM: \u201c{g['llm'].lower()}\u201d", fontsize=6.8 * KG, pad=2)
         for r, regs in ((1, g["scan"]), (2, g["final"])):
             col = np.full(len(g["xyz"]), FAINT, dtype=object)
             for a, pts in sorted(regs.items(), key=lambda kv: -len(kv[1])):
@@ -471,25 +472,25 @@ def fig_asym_gallery():
         def lines(ax, items, mark):
             y = -1.16
             if not items:
-                ax.text(0, y, "nothing marked", fontsize=5.6, color=MUTED, ha="center", va="top"); return
+                ax.text(0, y, "nothing marked", fontsize=5.6 * KG, color=MUTED, ha="center", va="top"); return
             for a in items:
                 ok = a in g["truth"]
                 if mark:
-                    ax.text(-0.5, y, r"$\checkmark$" if ok else r"$\times$", fontsize=6.4, ha="center", va="top",
+                    ax.text(-0.5, y, r"$\checkmark$" if ok else r"$\times$", fontsize=6.4 * KG, ha="center", va="top",
                             color=GREEN if ok else RED, weight="bold")
-                    ax.text(-0.34, y, disp(a), fontsize=6.0, ha="left", va="top", color=ACT_COL.get(a, INK))
+                    ax.text(-0.34, y, disp(a), fontsize=6.0 * KG, ha="left", va="top", color=ACT_COL.get(a, INK))
                 else:
-                    ax.text(0, y, disp(a), fontsize=6.0, ha="center", va="top", color=ACT_COL.get(a, INK))
+                    ax.text(0, y, disp(a), fontsize=6.0 * KG, ha="center", va="top", color=ACT_COL.get(a, INK))
                 y -= 0.3
         lines(axes[0, c], g["truth"], False)
         lines(axes[1, c], sorted(g["scan"]), True)
         lines(axes[2, c], sorted(g["final"]), True)
     fig.text(0.5, 0.005, r"$\checkmark$ true action of the object    $\times$ wrong action    (one colour per action; "
-             "Qwen2.5-VL 7B; 3D models never trained on these six types)", ha="center", fontsize=6.2,
+             "Qwen2.5-VL 7B; 3D models never trained on these six types)", ha="center", fontsize=6.2 * KG,
              color=MUTED)
     for r, t in enumerate(rows):
         axes[r, 0].text(-0.12, 0.5, t, transform=axes[r, 0].transAxes, rotation=90, ha="center", va="center",
-                        fontsize=7.0, weight="bold", color=MUTED)
+                        fontsize=7.0 * KG, weight="bold", color=MUTED)
     fig.savefig(FIG / "fig6_asym_gallery.png", dpi=300, bbox_inches="tight", pad_inches=0.03, facecolor="white")
     plt.close(fig)
     for n in ASYM_PICK:

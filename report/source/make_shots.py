@@ -7,7 +7,7 @@ PY = "python"
 SCR = Path(__file__).resolve().parent      # cup_run.txt: captured output of scripts/18 on cup_0091
 font = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 22)
 
-def shot(lines, path, title, width=110):
+def shot(lines, path, title, width=84):     # 84 characters a line: ~8.5 pt when printed at full text width
     out = []
     for l in lines:
         out += textwrap.wrap(l, width, replace_whitespace=False, drop_whitespace=False, subsequent_indent="    ") or [""]
@@ -32,8 +32,10 @@ resp = json.dumps(ans["response"], indent=2, ensure_ascii=False).splitlines()
 shot([f"model: {ans['llm_model']}   render: {ans['render']}   latency: {ans['seconds']} s", ""] + resp[:34],
      FIG / "shot_llm_answer.png", "cached LLM answer — outputs/unknown_affordance/cup_0091/llm/gemma3_4b/answer.json")
 ex = (SO / "outputs/unknown_affordance/cup_0091/explanations.txt").read_text().splitlines()
-shot([l for l in ex[2:36] if not l.startswith("=")], FIG / "shot_explanation.png", "decision-layer explanation — pour on the unseen cup")
+shot([l for l in ex[2:30] if not l.startswith("=")], FIG / "shot_explanation.png", "decision-layer explanation — pour on the unseen cup")
 t = subprocess.run([PY, "-m", "pytest", "tests/", "-v", "-p", "no:warnings", "--junitxml=outputs/logs/pytest_report.xml"], cwd=SO, capture_output=True, text=True).stdout.splitlines()
-shot(["$ python -m pytest tests/ -v"] + [l for l in t if "PASSED" in l or "passed" in l or l.startswith("platform")],
+import re as _re
+_short = lambda l: _re.sub(r"\s*\[\s*\d+%\]\s*$", "", l.replace("tests/", "")).replace("test_modules.py::", "modules::").replace("test_trust_decision.py::", "decision::")
+shot(["$ python -m pytest tests/ -v"] + [_short(l) for l in t if "PASSED" in l or "passed" in l],
      FIG / "shot_tests.png", "unit and integration tests (pytest)")
 print("ok")

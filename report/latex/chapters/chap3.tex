@@ -8,7 +8,7 @@ Figure 3.1 shows the framework. A DGCNN backbone describes the geometry around e
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.59\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_1_architecture.png}
+\includegraphics[width=1.00\linewidth,height=0.56\textheight,keepaspectratio]{figures/fig3_1_architecture.png}
 \caption[Overall system architecture]{Overall system architecture: shared backbone, three scoring heads, offset calibration, trust suite and decision layer, with the new unknown-object front end}
 \end{figure}
 
@@ -16,7 +16,7 @@ Figure 3.1 shows the framework. A DGCNN backbone describes the geometry around e
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_0_network.png}
+\includegraphics[width=1.00\linewidth,height=0.5\textheight,keepaspectratio]{figures/fig3_0_network.png}
 \caption[Network architecture of the three 3D affordance models]{Network architecture of the three 3D affordance models: the shared DGCNN encoder (top), the three scoring heads (a--c), offset calibration and the per-point output (example: sit on a chair)}
 \end{figure}
 
@@ -30,7 +30,7 @@ Figure 3.1 shows the framework. A DGCNN backbone describes the geometry around e
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.74\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_2_unknown_pipeline.png}
+\includegraphics[width=1.00\linewidth,height=0.48\textheight,keepaspectratio]{figures/fig3_2_unknown_pipeline.png}
 \caption[Unknown-object affordance discovery]{Unknown-object affordance discovery: render, ask a local vision LLM, turn words into actions, score points, judge with the unchanged trust layer}
 \end{figure}
 
@@ -38,7 +38,7 @@ Figure 3.1 shows the framework. A DGCNN backbone describes the geometry around e
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_3_decision_layer.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_3_decision_layer.png}
 \caption[Decision layer: from a request to a verdict with explanation]{Decision layer: from a request to a verdict with explanation}
 \end{figure}
 
@@ -52,7 +52,7 @@ At level 0 the system exchanges data with four external entities. At level 1 a c
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d1_dfd.png}
+\includegraphics[width=1.00\linewidth,height=0.55\textheight,keepaspectratio]{figures/fig3_d1_dfd.png}
 \caption[Data flow diagram:]{Data flow diagram: (a) level 0 context diagram, (b) level 1 processes and data stores}
 \end{figure}
 
@@ -62,7 +62,7 @@ The three models share one DGCNNEncoder built from three EdgeConv layers; the vi
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d2_class.png}
+\includegraphics[width=1.00\linewidth,height=0.55\textheight,keepaspectratio]{figures/fig3_d2_class.png}
 \caption[Class diagram of the main modules]{Class diagram of the main modules (composition, inheritance and use relations)}
 \end{figure}
 
@@ -72,7 +72,7 @@ Figure 3.7 follows one unknown object through scripts/18\_unknown\_affordance.py
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d3_sequence.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d3_sequence.png}
 \caption[Sequence diagram of the unknown-object pipeline]{Sequence diagram of the unknown-object pipeline}
 \end{figure}
 
@@ -82,7 +82,7 @@ Figure 3.8 is the verdict logic of evaluate\_request and classify. Mandatory che
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d4_activity.png}
+\includegraphics[width=1.00\linewidth,height=0.5\textheight,keepaspectratio]{figures/fig3_d4_activity.png}
 \caption[Activity diagram of a request in the decision layer]{Activity diagram of a request in the decision layer}
 \end{figure}
 
@@ -92,7 +92,7 @@ Everything runs on one laptop: PyTorch on the Apple GPU (MPS) for the models and
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.68\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d5_deployment.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_d5_deployment.png}
 \caption[Deployment diagram]{Deployment diagram}
 \end{figure}
 
@@ -106,7 +106,7 @@ Instead of learning one detector per action, the language-grounded model learns 
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.60\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_4_language_head.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_4_language_head.png}
 \caption[Words as detectors]{Words as detectors: the language-grounded head compares each point with frozen CLIP word vectors, so trained and new words are scored the same way}
 \end{figure}
 
@@ -116,7 +116,7 @@ The decision layer exposes one function, \emph{evaluate\_request(observation, ac
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.48\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_5_strategies.png}
+\includegraphics[width=1.00\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig3_5_strategies.png}
 \caption[Interchangeable action sources and LLM backends around one fixed decision-layer interface]{Interchangeable action sources and LLM backends around one fixed decision-layer interface}
 \end{figure}
 

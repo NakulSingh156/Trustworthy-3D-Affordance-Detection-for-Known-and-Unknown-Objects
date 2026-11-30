@@ -49,28 +49,28 @@ def render(sample: dict, out: Path) -> None:
     order = np.argsort(depth)                          # painter's algorithm
 
     n = len(active) + 1
-    fig, axes = plt.subplots(1, n, figsize=(3.1 * n, 3.4))
+    plt.rcParams.update({"font.family": "Times New Roman"})
+    fig, axes = plt.subplots(1, n, figsize=(1.6 * n, 1.55))   # print size: fonts below are page sizes
     if n == 1:
         axes = [axes]
 
-    axes[0].scatter(x[order], y[order], s=4, c="#b8c2cc", linewidths=0)
+    axes[0].scatter(x[order], y[order], s=1.5, c="#b8c2cc", linewidths=0)
     axes[0].set_title(f"{sample['category']}\n(geometry)", fontsize=10)
 
     for ax, c in zip(axes[1:], active):
         s = lab[:, c]
-        ax.scatter(x[order], y[order], s=4, c="#dfe4e8", linewidths=0)
+        ax.scatter(x[order], y[order], s=1.5, c="#dfe4e8", linewidths=0)
         hot = s > 0.1
         if hot.any():
             oh = order[hot[order]]
-            ax.scatter(x[oh], y[oh], s=7, c=s[oh], cmap="autumn_r", vmin=0, vmax=1, linewidths=0)
+            ax.scatter(x[oh], y[oh], s=3, c=s[oh], cmap="autumn_r", vmin=0, vmax=1, linewidths=0)
         ax.set_title(f"{AFFORDANCE_DISPLAY[AFFORDANCES[c]]}\n{100*(s>0.5).mean():.1f}% of points",
                      fontsize=10)
 
     for ax in axes:
         ax.set_aspect("equal"); ax.axis("off")
-    fig.suptitle(f"shape_id {sample['shape_id']}", fontsize=8, y=0.02, color="#7d8894")
     fig.tight_layout()
-    fig.savefig(out, dpi=130, bbox_inches="tight")
+    fig.savefig(out, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"  [saved] {out.name}")
 

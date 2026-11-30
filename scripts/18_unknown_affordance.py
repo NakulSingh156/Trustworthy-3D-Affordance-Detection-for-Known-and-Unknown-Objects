@@ -13,7 +13,7 @@ Inputs: .off / .obj meshes (points are sampled uniformly over the surface, area
 weighted), ASCII .ply, or .npy [N, >=3]. ModelNet40 meshes are z-up; our models
 are y-up — pass --up z for them.
 
-Usage (from the repository root; local Ollama model by default, no API key needed):
+Usage (from second-opinion/; local Ollama model by default, no API key needed):
     python scripts/18_unknown_affordance.py data/raw/modelnet40/demo/guitar_0176.off --up z
     python scripts/18_unknown_affordance.py object.off --llm gemini:gemini-3.8-flash
     python scripts/18_unknown_affordance.py object.npy --llm-json saved_answer.json    # offline
@@ -112,10 +112,12 @@ def map_figure(xyz: np.ndarray, items: list[dict], title: str, sub: str, path: P
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.family": "Times New Roman", "font.size": 12})
+    import textwrap as _tw
+    plt.rcParams.update({"font.family": "Times New Roman", "font.size": 10})
     deferred = deferred or []
     n = max(1, len(items)) + (1 if deferred else 0)
-    fig, axes = plt.subplots(1, n, figsize=(max(3.6 * n, 10.0), 4.4), squeeze=False)
+    # drawn near print size (about 6.5-7 in wide), so these font sizes are what a printed page shows
+    fig, axes = plt.subplots(1, n, figsize=(max(1.75 * n, 5.2), 3.3), squeeze=False)
     a, e = np.radians(-60), np.radians(20)
     ry = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
     rx = np.array([[1, 0, 0], [0, np.cos(e), -np.sin(e)], [0, np.sin(e), np.cos(e)]])
@@ -127,22 +129,22 @@ def map_figure(xyz: np.ndarray, items: list[dict], title: str, sub: str, path: P
         ax.set_aspect("equal"); ax.axis("off")
         if it == "deferred":
             ax.text(0.5, 0.5, "Proposed by the LLM,\nno 3D support:\n\n" + "\n".join(deferred)
-                    + "\n\n→ Insufficient Evidence\n(not drawn)", ha="center", va="center", fontsize=12,
+                    + "\n\n→ Insufficient\nEvidence (not drawn)", ha="center", va="center", fontsize=10,
                     color="#7D8894", transform=ax.transAxes)
             continue
         c = np.full(len(xyz), "#DDE3E9", dtype=object)
         if it and it["points"]:
             c[it["points"]] = col.get(it["verdict"], "#1B5C8A")
-        ax.scatter(p[o, 0], p[o, 1], c=list(c[o]), s=6, linewidths=0)
+        ax.scatter(p[o, 0], p[o, 1], c=list(c[o]), s=2.5, linewidths=0)
         if it:
-            note = f"\n{it['note']}" if it.get("note") else ""
-            ax.set_title(f"{it['label']}\ntrust {it['trust']:.1f} · {it['verdict']}{note}", fontsize=11,
+            note = ("\n" + _tw.fill(it["note"], 27)) if it.get("note") else ""
+            ax.set_title(f"{it['label']}\ntrust {it['trust']:.1f}\n{it['verdict']}{note}", fontsize=10,
                          color=col.get(it["verdict"], "#1F2933"))
         else:
-            ax.set_title("no action supported", fontsize=11)
-    fig.suptitle(f"{title}\n{sub}", fontsize=13)
-    fig.tight_layout(rect=(0, 0, 1, 0.86))
-    fig.savefig(path, dpi=160)
+            ax.set_title("no action supported", fontsize=10)
+    fig.suptitle(f"{title}\n" + _tw.fill(sub, int(fig.get_size_inches()[0] * 13)), fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.84))
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 
