@@ -662,7 +662,19 @@ def appendix(R: TexReport) -> None:
         out.append(r"\item[" + t + "] " + d)
     out.append(r"\end{description}}")
     out.append(r"\section{Plagiarism Report}")
-    out.append(r"\colorbox{yellow}{Attach the originality report here.}")
+    plag = WORD / "plagiarism_report.png"
+    if plag.exists():
+        shutil.copy(plag, FIGS / plag.name)
+        out.append(r"The report was checked for originality with Turnitin (submission ID \texttt{trn:oid:::3618:141575035}). "
+                   r"The overall similarity is 5\%, with the bibliography, quoted text and matches shorter than eight words "
+                   r"excluded, and no integrity flags were raised. Figure~\ref{fig:plagiarism} shows the integrity overview "
+                   r"of the originality report." + "\n")
+        out.append(r"\begin{figure}[!htbp]\centering" + "\n"
+                   + r"\includegraphics[width=0.9\linewidth,height=0.72\textheight,keepaspectratio]{figures/plagiarism_report.png}"
+                   + "\n" + r"\caption{Turnitin originality report: 5\% overall similarity}\label{fig:plagiarism}" + "\n"
+                   + r"\end{figure}")
+    else:
+        out.append(r"\colorbox{yellow}{Attach the originality report here.}")
     (CH / "app.tex").write_text("\n".join(out) + "\n")
 
 
